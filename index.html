@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>1Quarto Estúdio - Início</title>
+    <meta name="description" content="Espaço de Criação Coletiva 1Quarto Estúdio em São Paulo - Zona Sul. Produção musical, audiovisual, cultura periférica e portfólio de artistas independentes." />
+    <meta name="keywords" content="1Quarto Estúdio, 1Quarto, São Paulo - Zona Sul, produção musical, audiovisual, cultura periférica, Ponto de Cultura, artistas independentes" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://SEU_DOMINIO_FINAL/" />
+
+    <!-- FAVICON OFICIAL -->
+    <link rel="icon" type="image/png" href="imgs/logo1.png" />
+
+    <!-- METADADOS OPEN GRAPH / SEO SOCIAL -->
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="1Quarto Estúdio" />
+    <meta property="og:title" content="1Quarto Estúdio - Espaço de Criação Coletiva" />
+    <meta property="og:description" content="Espaço de Criação Coletiva independente em São Paulo - Zona Sul. Música, audiovisual e cultura periférica." />
+    <meta property="og:image" content="https://SEU_DOMINIO_FINAL/imgs/banner1.JPG" />
+    <meta property="og:url" content="https://SEU_DOMINIO_FINAL/" />
+    <meta property="og:type" content="website" />
+
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="1Quarto Estúdio - Espaço de Criação Coletiva" />
+    <meta name="twitter:description" content="Espaço de Criação Coletiva independente em São Paulo - Zona Sul. Música, audiovisual e cultura periférica." />
+    <meta name="twitter:image" content="https://SEU_DOMINIO_FINAL/imgs/banner1.JPG" />
+
+    <!-- DADOS ESTRUTURADOS (SCHEMA.ORG / SEO LOCAL) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "1Quarto Estúdio",
+      "alternateName": "Espaço de Criação Coletiva 1Quarto Estúdio",
+      "image": "https://SEU_DOMINIO_FINAL/imgs/logo1.png",
+      "@id": "https://SEU_DOMINIO_FINAL/",
+      "url": "https://SEU_DOMINIO_FINAL/",
+      "telephone": "+5511984215545",
+      "email": "umquarto.audiovisual@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "addressCountry": "BR",
+        "areaServed": "São Paulo - Zona Sul"
+      },
+      "sameAs": [
+        "https://www.instagram.com/1quarto_estudio/",
+        "https://www.youtube.com/@1quartoestudio"
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --cor-primaria: #61e239;
+            --cor-secundaria: #a020f0;
+            --fundo-gradiente: linear-gradient(135deg, #000000 0%, #020a05 50%, #002405 100%);
+            --secao-largura: 90vw;
+            --bg-header: rgba(5, 10, 5, 0.92);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ---------------- ACESSIBILIDADE: FOCO POR TECLADO ---------------- */
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--cor-primaria);
+            outline-offset: 3px;
+            box-shadow: 0 0 12px rgba(97, 226, 57, 0.6);
+            border-radius: 6px;
+        }
+        /* ------------------------------------------------------------------ */
+
+        body {
+            padding-top: 85px;
+            background: var(--fundo-gradiente);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            overflow-x: hidden;
+        }
+
+        section {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        /* ---------------- CABEÇALHO OTIMIZADO ---------------- */
+        .novo-cabecalho {
+            background-color: var(--bg-header);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--cor-secundaria);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-texto {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--cor-primaria);
+            text-shadow: 0 0 4px rgba(97, 226, 57, 0.3);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .logo-texto span.num-um {
+            font-size: 28px;
+            display: inline-block;
+            transform: scaleX(1.3);
+            margin-right: 4px;
+        }
+
+        .header-nav .nav-list {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .header-nav a:hover, .header-nav a.ativo {
+            color: var(--cor-primaria);
+        }
+        /* ---------------------------------------------------- */
+
+        /* BANNER PRINCIPAL COM O TEXTO ORIGINAL */
+        .banner-section {
+            position: relative;
+            width: 100%;
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            background-color: #050505;
+            overflow: hidden;
+            padding: 2rem 1rem;
+        }
+
+        .background-frame {
+            position: absolute;
+            inset: 0;
+            background-image: url('imgs/banner1.JPG');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            z-index: 0;
+        }
+
+        .modal {
+            position: relative;
+            z-index: 2;
+            background-color: rgba(10, 10, 10, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            padding: 3rem 2.5rem;
+            width: 90%;
+            max-width: 720px;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.85);
+            text-align: center;
+        }
+
+        .modal-video-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .modal::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.68);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .modal-conteudo {
+            position: relative;
+            z-index: 2;
+        }
+
+        .modal h1 {
+            font-size: 1.8rem;
+            color: var(--cor-primaria);
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 10px rgba(97, 226, 57, 0.35);
+        }
+
+        .modal p {
+            font-size: 1.1rem;
+            color: #eeeeee;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .botoes-home-wrapper {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #000000;
+            background-color: var(--cor-primaria);
+            border: none;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #7aff5c;
+            transform: scale(1.03);
+        }
+
+        .btn-espaco {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: var(--cor-secundaria);
+            border: none;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .btn-espaco:hover {
+            background-color: #b538ff;
+            transform: scale(1.03);
+        }
+
+        /* GRID DE FUNCIONALIDADES */
+        .feature-grid {
+            position: relative;
+            width: 100vw;
+            margin: 3rem auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+            padding: 3rem 2rem;
+            box-sizing: border-box;
+            z-index: 1;
+            background-color: #050505;
+            overflow: hidden;
+        }
+
+        .feature-grid::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                url('imgs/banner2.JPG') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .feature-grid > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .grid-item {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            background-color: rgba(20, 20, 20, 0.75);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(97, 226, 57, 0.2);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .grid-item .caption {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .grid-item h2,
+        .grid-item h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--cor-primaria);
+        }
+
+        /* SEÇÃO INFERIOR PADRONIZADA (ARTISTAS + WHATSAPP) */
+        .banner-section-wpp {
+            position: relative;
+            width: 100%;
+            min-height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 2rem;
+            overflow: hidden;
+            background-color: #050505;
+        }
+
+        .banner-section-wpp::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                url('imgs/banner3.JPG') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .wpp-duplo-wrapper {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1400px;
+            align-items: start;
+        }
+
+        /* FUNDO FIXO (PARALLAX) EM TELAS MAIORES */
+        @media (min-width: 768px) {
+            .background-frame,
+            .feature-grid::before,
+            .banner-section-wpp::before {
+                background-attachment: fixed;
+            }
+        }
+
+        /* RODAPÉ PROPORCIONAL E ELEGANTE */
+        .footer {
+            width: 100%;
+            background: linear-gradient(135deg, #000000 0%, #050505 100%);
+            border-top: 2px solid var(--cor-primaria);
+            padding: 2.5rem 1rem 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .footer-regiao {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #888888;
+            text-align: center;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-container {
+            width: var(--secao-largura);
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            justify-content: center;
+            gap: 2.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 2rem;
+            align-items: start;
+        }
+
+        .footer-col h4 {
+            color: var(--cor-primaria);
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .footer-col p, .footer-col ul {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.6;
+            list-style: none;
+            text-align: left;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--cor-primaria);
+        }
+
+        .footer-bottom {
+            width: var(--secao-largura);
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .footer-logo {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .footer-brand span {
+            font-size: 1.2rem;
+            color: var(--cor-primaria);
+            font-weight: bold;
+        }
+
+        .footer-copy {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #888888;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 950px) {
+            .novo-cabecalho {
+                flex-direction: column;
+                padding: 15px 20px;
+                gap: 15px;
+            }
+            body {
+                padding-top: 130px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .feature-grid,
+            .wpp-duplo-wrapper {
+                grid-template-columns: 1fr;
+                padding: 1.5rem 1rem;
+            }
+            .modal {
+                padding: 2rem 1.5rem;
+            }
+            .header-nav .nav-list {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ACESSIBILIDADE: SKIP LINK -->
+    <a href="#main-content" style="position: absolute; left: -9999px; z-index: 9999; padding: 1em; background: var(--cor-primaria); color: #000; text-decoration: none; font-weight: bold;" onfocus="this.style.left='20px'; this.style.top='20px';" onblur="this.style.left='-9999px';">Pular para o conteúdo principal</a>
+
+    <!-- CABEÇALHO DA HOME INTEGRADO -->
+    <header class="novo-cabecalho">
+        <a href="index.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
+            <img src="imgs/logo1.png" alt="Logotipo oficial do 1Quarto Estúdio" class="logo-img" width="50" height="50" onerror="this.style.display='none'">
+            <div class="logo-texto"><span class="num-um">1</span>Quarto Estúdio</div>
+        </a>
+
+        <nav class="header-nav" aria-label="Menu principal de navegação">
+            <ul class="nav-list">
+                <li><a href="index.html" class="ativo" aria-current="page">Início</a></li>
+                <li><a href="portfolio.html">Portfólio</a></li>
+                <li><a href="o-espaco.html">O Espaço</a></li>
+                <li><a href="localizacao.html">Localização</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="loja.html">Loja</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+
+        <!-- BANNER COM O TEXTO ORIGINAL E VÍDEO DE FUNDO NA CAIXA -->
+        <section class="banner-section" id="home">
+            <div class="background-frame"></div>
+            <div class="modal">
+                <video class="modal-video-bg" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+                    <source src="imgs/video1.mp4" type="video/mp4" />
+                </video>
+                <div class="modal-conteudo">
+                    <h1>Bem vindo ao</h1>
+                    <p>Espaço de Criação Coletiva 1Quarto Estúdio.</p>
+
+                    <div class="botoes-home-wrapper">
+                        <a href="https://wa.me/5511984215545" target="_blank" rel="noopener noreferrer" class="whatsapp-button" aria-label="Fale com a gente no WhatsApp oficial em nova aba">
+                            💬 Fale com a gente no WhatsApp
+                        </a>
+                        <a href="o-espaco.html" class="btn-espaco" aria-label="Conhecer a página O Espaço">
+                            🏛️ Conhecer O Espaço
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRID DE FUNCIONALIDADES (4 CARDS PRINCIPAIS) -->
+        <section class="feature-grid" id="portfolio">
+            <a href="o-espaco.html" class="grid-item" aria-label="Tudo que a arte permitir - Conhecer o espaço">
+                <img src="imgs/oquefazemos.png" alt="O que fazemos?" width="600" height="400" loading="lazy" onerror="this.src='imgs/banner2.JPG'" />
+                <div class="caption">
+                    <h2>Tudo que a arte permitir</h2>
+                </div>
+            </a>
+
+            <a href="portfolio.html?cat=musicas" class="grid-item" aria-label="Sonoridade imersiva para qualquer gênero - Ver portfólio de músicas">
+                <img src="imgs/musicas.png" alt="Música" width="600" height="400" loading="lazy" onerror="this.src='imgs/banner2.JPG'" />
+                <div class="caption">
+                    <h2>Sonoridade imersiva para qualquer gênero</h2>
+                </div>
+            </a>
+
+            <a href="portfolio.html?cat=audiovisual" class="grid-item" aria-label="Cenas criativas, impacto garantido - Ver portfólio de audiovisual">
+                <img src="imgs/audiovisual.png" alt="Audiovisual" width="600" height="400" loading="lazy" onerror="this.src='imgs/artesvisuais.png'" />
+                <div class="caption">
+                    <h2>Cenas criativas, impacto garantido</h2>
+                </div>
+            </a>
+
+            <a href="portfolio.html?cat=projetos" class="grid-item" aria-label="Sua ideia, nossa execução - Ver projetos">
+                <img src="imgs/projetos.png" alt="Projetos" width="600" height="400" loading="lazy" onerror="this.src='imgs/lives.png'" />
+                <div class="caption">
+                    <h2>Sua ideia, nossa execução.</h2>
+                </div>
+            </a>
+        </section>
+
+        <!-- BANNER INFERIOR DUPLO PADRONIZADO (ARTISTAS + WHATSAPP) -->
+        <section class="banner-section-wpp" id="espaco">
+            <div class="wpp-duplo-wrapper">
+
+                <!-- CARD DE ARTISTAS PADRONIZADO -->
+                <a href="portfolio.html?modo=artista" class="grid-item" aria-label="Acompanhe os trabalhos - Conhecer nossos artistas e criativos">
+                    <img src="imgs/artistas.png" alt="Artistas" width="600" height="400" loading="lazy" onerror="this.src='imgs/banner3.JPG'" />
+                    <div class="caption">
+                        <h2>Acompanhe os trabalhos</h2>
+                    </div>
+                </a>
+
+                <!-- CARD DE WHATSAPP PADRONIZADO -->
+                <a href="https://wa.me/5511984215545" target="_blank" rel="noopener noreferrer" class="grid-item" aria-label="Dá um salve no Whats - Fale com a gente no WhatsApp em nova aba">
+                    <img src="imgs/faleconosco.png" alt="Fale Conosco" width="600" height="400" loading="lazy" onerror="this.src='imgs/banner3.JPG'" />
+                    <div class="caption">
+                        <h2>Dá um salve no Whats</h2>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ INSTITUCIONAL E ESTRUTURADO -->
+    <footer class="footer">
+        <div class="footer-regiao">São Paulo - Zona Sul</div>
+
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>1Quarto Estúdio</h4>
+                <p>Espaço de Criação Coletiva independente. Fomento à arte, música, audiovisual e cultura periférica com rigor técnico e autonomia criativa.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Canais & Contato</h4>
+                <ul>
+                    <li>E-mail: <a href="mailto:umquarto.audiovisual@gmail.com">umquarto.audiovisual@gmail.com</a></li>
+                    <li><a href="https://www.instagram.com/1quarto_estudio/" target="_blank" rel="noopener noreferrer">Instagram: @1quarto_estudio</a></li>
+                    <li><a href="https://www.youtube.com/@1quartoestudio" target="_blank" rel="noopener noreferrer">Canal no YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-brand">
+                <img src="imgs/logo1.png" alt="Logotipo em miniatura do 1Quarto Estúdio" class="footer-logo" width="30" height="30" loading="lazy" />
+                <span>1Quarto Estúdio</span>
+            </div>
+
+            <div class="footer-copy">
+                &copy; 2026 1Quarto Estúdio. Todos os direitos reservados.<br>
+                Desenvolvido por 1Quarto Estúdio.
+            </div>
+
+            <div style="display: flex; gap: 15px; align-items: center; justify-content: center; flex-wrap: wrap; padding-top: 0.5rem;">
+                <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1" style="display: inline-block;">
+                    <img src="https://www.w3.org/WAI/wcag21/wcag21a-blue.svg" alt="WCAG 2.1 A Conforme" style="height: 34px; width: auto; opacity: 0.9;" />
+                </a>
+                <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras" style="display: inline-block;">
+                    <img src="https://vlibras.gov.br/app/assets/img/vlibras.svg" alt="Integrado ao VLibras" style="height: 34px; width: auto; background: #ffffff; padding: 3px 8px; border-radius: 4px; opacity: 0.9;" />
+                </a>
+                <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva" style="display: inline-block;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Cultura_Viva_-_Governo_Federal_do_Brasil.png" alt="Ponto de Cultura Cultura Viva" style="height: 34px; width: auto; background: #ffffff; padding: 2px 6px; border-radius: 4px; opacity: 0.9;" />
+                </a>
+                <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial" style="display: inline-block;">
+                    <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc.svg" alt="Creative Commons BY-NC" style="height: 28px; width: auto; border-radius: 3px; opacity: 0.9;" />
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VLIBRAS SCRIPT -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="plugin-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+</body>
+</html>
