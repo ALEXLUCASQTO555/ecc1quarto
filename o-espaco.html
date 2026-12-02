@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>1Quarto Estúdio - O Espaço</title>
+    <meta name="description" content="Conheça a infraestrutura, o release institucional e os documentos do Espaço de Criação Coletiva 1Quarto Estúdio em São Paulo - Zona Sul." />
+    <link rel="canonical" href="https://ecc1quarto.com.br/o-espaco.html" />
+
+    <!-- FAVICON OFICIAL -->
+    <link rel="icon" type="image/png" href="imgs/logo1.png" />
+
+    <!-- METADADOS OPEN GRAPH -->
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="1Quarto Estúdio" />
+    <meta property="og:title" content="1Quarto Estúdio - O Espaço" />
+    <meta property="og:description" content="Conheça a infraestrutura, o release institucional e os documentos do 1Quarto Estúdio em São Paulo - Zona Sul." />
+    <meta property="og:image" content="https://ecc1quarto.com.br/imgs/banner1.JPG" />
+    <meta property="og:url" content="https://ecc1quarto.com.br/o-espaco.html" />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-primaria: #61e239;
+            --cor-secundaria: #a020f0;
+            --fundo-gradiente: linear-gradient(135deg, #000000 0%, #020a05 50%, #002405 100%);
+            --secao-largura: 90vw;
+            --bg-header: rgba(5, 10, 5, 0.92);
+            --bg-card: #1a2e1a;
+            --neon: #00FF33;
+            --roxo: #9C27B0;
+            --laranja-edit: #FF9800;
+            --vermelho-gaveta: #ff2e4c;
+            --vermelho-gaveta-hover: #d91b38;
+            --erro: #ff5555;
+            --texto-secundario: #d0d0d0;
+            --texto-principal: #ececec;
+            --fonte-titulo: 'Orbitron', sans-serif;
+            --fonte-mono: 'Share Tech Mono', monospace;
+            --fonte-corpo: 'Inter', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--fonte-corpo);
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 3px solid var(--cor-primaria);
+            outline-offset: 3px;
+            box-shadow: 0 0 12px rgba(97, 226, 57, 0.6);
+            border-radius: 6px;
+        }
+
+        body {
+            padding-top: 85px;
+            background: var(--fundo-gradiente);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--texto-principal);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .oculto { display: none !important; }
+
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--roxo);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-family: var(--fonte-mono);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            z-index: 9999;
+        }
+        #toast.mostrar { transform: translateX(-50%) translateY(0); }
+        #toast.erro { background-color: var(--erro); }
+
+        #modal-login {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background-color: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            border: 2px solid var(--roxo);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        .login-box h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        /* LIGHTBOX ZOOM EM TELA CHEIA */
+        #lightbox-espaco {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            backdrop-filter: blur(6px);
+            z-index: 99990;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            gap: 14px;
+        }
+
+        #lightbox-espaco img {
+            max-width: 90vw;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 2px solid var(--cor-primaria);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+            background: #050505;
+        }
+
+        #lb-espaco-legenda {
+            font-family: var(--fonte-mono);
+            color: var(--texto-principal);
+            font-size: 0.95rem;
+            text-align: center;
+            max-width: 85vw;
+        }
+
+        #lb-espaco-fechar {
+            position: fixed;
+            top: 22px;
+            right: 32px;
+            z-index: 99995;
+            background: rgba(20, 20, 20, 0.85);
+            border: 1px solid var(--cor-primaria);
+            color: #ffffff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        #lb-espaco-fechar:hover {
+            background-color: var(--erro);
+            border-color: var(--erro);
+        }
+
+        .lb-espaco-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 99995;
+            background-color: var(--cor-secundaria);
+            color: #ffffff;
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.7);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .lb-espaco-nav:hover {
+            background-color: #b538ff;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        #lb-espaco-prev { left: 76px; }
+        #lb-espaco-next { right: 76px; }
+
+        /* CABEÇALHO UNIFICADO */
+        .novo-cabecalho {
+            background-color: var(--bg-header);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 15px 40px;
+            min-height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--cor-secundaria);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-texto {
+            font-family: var(--fonte-titulo);
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--cor-primaria);
+            text-shadow: 0 0 8px rgba(97, 226, 57, 0.25);
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: baseline;
+            white-space: nowrap;
+        }
+
+        .logo-texto span.num-um {
+            font-family: var(--fonte-titulo);
+            font-size: 26px;
+            font-weight: 800;
+            margin-right: 2px;
+            color: var(--cor-primaria);
+        }
+
+        .header-nav { display: flex; align-items: center; }
+
+        .header-nav .nav-list {
+            display: flex;
+            gap: 1.6rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: var(--fonte-titulo);
+            letter-spacing: 1px;
+            line-height: 1.2;
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .header-nav a:hover, .header-nav a.ativo {
+            color: var(--cor-primaria);
+        }
+
+        @keyframes rodarHelice {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn-logo-anim {
+            width: 0px;
+            height: 22px;
+            object-fit: contain;
+            opacity: 0;
+            transform-origin: center center;
+            transform-box: fill-box;
+            animation: rodarHelice 1s linear infinite;
+            transition: width 0.3s ease, opacity 0.3s ease, margin 0.3s ease, filter 0.25s ease;
+            flex-shrink: 0;
+            will-change: transform;
+        }
+
+        .voltar-gaveta-wrapper {
+            position: fixed;
+            top: 96px;
+            left: 0;
+            z-index: 950;
+            display: flex;
+            align-items: center;
+        }
+
+        .voltar-gaveta-trigger {
+            background-color: var(--neon);
+            color: #000000;
+            border: 2px solid var(--cor-primaria);
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            padding: 8px 14px;
+            font-family: var(--fonte-corpo);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.75), 0 0 10px rgba(0, 255, 51, 0.3);
+            transition: padding 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+            max-width: 340px;
+        }
+
+        .voltar-gaveta-sinal {
+            font-family: var(--fonte-titulo);
+            font-size: 1.35rem;
+            line-height: 1;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .voltar-gaveta-label {
+            max-width: 0;
+            opacity: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            font-family: var(--fonte-corpo);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            margin-right: 0;
+            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-right 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .voltar-gaveta-trigger:hover,
+        .voltar-gaveta-trigger:focus-visible {
+            background-color: #00cc29;
+            padding-left: 18px;
+            box-shadow: 6px 6px 22px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 255, 51, 0.55);
+        }
+
+        .voltar-gaveta-trigger:hover .voltar-gaveta-sinal,
+        .voltar-gaveta-trigger:focus-visible .voltar-gaveta-sinal {
+            transform: translateX(-3px);
+        }
+
+        .voltar-gaveta-trigger:hover .voltar-gaveta-label,
+        .voltar-gaveta-trigger:focus-visible .voltar-gaveta-label {
+            max-width: 260px;
+            opacity: 1;
+            margin-right: 8px;
+        }
+
+        .voltar-gaveta-trigger:hover .btn-logo-anim,
+        .voltar-gaveta-trigger:focus-visible .btn-logo-anim {
+            width: 22px;
+            opacity: 1;
+            filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+        }
+
+        .admin-gaveta-wrapper {
+            position: fixed;
+            top: 96px;
+            right: 0;
+            z-index: 950;
+            display: flex;
+            align-items: center;
+        }
+
+        .admin-gaveta-trigger {
+            background-color: var(--neon);
+            color: #000000;
+            border: 2px solid var(--cor-primaria);
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            padding: 8px 14px;
+            font-family: var(--fonte-corpo);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.75), 0 0 10px rgba(0, 255, 51, 0.3);
+            transition: padding 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+            max-width: 340px;
+        }
+
+        .admin-gaveta-sinal {
+            font-family: var(--fonte-titulo);
+            font-size: 1.35rem;
+            line-height: 1;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .admin-gaveta-label {
+            max-width: 0;
+            opacity: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            font-family: var(--fonte-corpo);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            margin-left: 0;
+            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-left 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .admin-gaveta-trigger:hover,
+        .admin-gaveta-trigger:focus-visible {
+            background-color: #00cc29;
+            padding-right: 18px;
+            box-shadow: -6px 6px 22px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 255, 51, 0.55);
+        }
+
+        .admin-gaveta-trigger:hover .admin-gaveta-sinal,
+        .admin-gaveta-trigger:focus-visible .admin-gaveta-sinal {
+            transform: rotate(90deg);
+        }
+
+        .admin-gaveta-trigger:hover .admin-gaveta-label,
+        .admin-gaveta-trigger:focus-visible .admin-gaveta-label {
+            max-width: 260px;
+            opacity: 1;
+            margin-left: 8px;
+        }
+
+        .admin-gaveta-trigger:hover .btn-logo-anim,
+        .admin-gaveta-trigger:focus-visible .btn-logo-anim {
+            width: 22px;
+            opacity: 1;
+            filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+        }
+
+        .admin-sair-gaveta-wrapper {
+            position: fixed;
+            top: 150px;
+            right: 0;
+            z-index: 949;
+            display: flex;
+            align-items: center;
+        }
+
+        .admin-sair-gaveta-trigger {
+            background-color: var(--vermelho-gaveta);
+            color: #ffffff;
+            border: 2px solid #ff6b81;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            padding: 8px 14px;
+            font-family: var(--fonte-corpo);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+            box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.75), 0 0 10px rgba(255, 46, 76, 0.35);
+            transition: padding 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+            max-width: 340px;
+        }
+
+        .admin-sair-gaveta-sinal {
+            font-family: var(--fonte-titulo);
+            font-size: 1.35rem;
+            line-height: 1;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .admin-sair-gaveta-label {
+            max-width: 0;
+            opacity: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            font-family: var(--fonte-corpo);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            margin-left: 0;
+            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-left 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .admin-sair-gaveta-trigger:hover,
+        .admin-sair-gaveta-trigger:focus-visible {
+            background-color: var(--vermelho-gaveta-hover);
+            padding-right: 18px;
+            box-shadow: -6px 6px 22px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 46, 76, 0.6);
+        }
+
+        .admin-sair-gaveta-trigger:hover .admin-sair-gaveta-sinal,
+        .admin-sair-gaveta-trigger:focus-visible .admin-sair-gaveta-sinal {
+            transform: scale(1.15);
+        }
+
+        .admin-sair-gaveta-trigger:hover .admin-sair-gaveta-label,
+        .admin-sair-gaveta-trigger:focus-visible .admin-sair-gaveta-label {
+            max-width: 260px;
+            opacity: 1;
+            margin-left: 8px;
+        }
+
+        .admin-sair-gaveta-trigger:hover .btn-logo-anim,
+        .admin-sair-gaveta-trigger:focus-visible .btn-logo-anim {
+            width: 22px;
+            opacity: 1;
+            filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 6px rgba(0, 0, 0, 0.95));
+        }
+
+        main {
+            width: var(--secao-largura);
+            max-width: 1200px;
+            margin: 3rem auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+            flex-grow: 1;
+        }
+
+        .topo-espaco {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .barra-voltar-edicao {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: -1rem;
+        }
+
+        .titulo-secao {
+            font-family: var(--fonte-titulo);
+            font-size: 2.2rem;
+            color: var(--cor-primaria);
+            text-align: center;
+            text-shadow: 0 0 10px rgba(97, 226, 57, 0.3);
+            margin-bottom: 0.2rem;
+        }
+
+        .subtitulo-secao {
+            font-size: 1.1rem;
+            color: var(--texto-secundario);
+            text-align: center;
+            font-family: var(--fonte-corpo);
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-acao-primaria {
+            background-color: var(--cor-primaria);
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-family: var(--fonte-titulo);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .btn-acao-primaria:hover,
+        .btn-acao-primaria:focus-visible {
+            background-color: #7aff5c;
+            transform: translateY(-2px);
+        }
+        .btn-acao-primaria:hover .btn-logo-anim,
+        .btn-acao-primaria:focus-visible .btn-logo-anim {
+            width: 22px;
+            opacity: 1;
+            filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+        }
+
+        .btn-acao-roxa {
+            background-color: var(--cor-secundaria);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 18px;
+            font-family: var(--fonte-titulo);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+            filter: contrast(1.08) saturate(1.1);
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, background-color 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-acao-roxa:hover,
+        .btn-acao-roxa:focus-visible {
+            background-color: #b538ff;
+            transform: translateY(-2px);
+            filter: contrast(1.14) saturate(1.16);
+            box-shadow: 0 0 18px rgba(160, 32, 240, 0.72), 0 0 0 2px rgba(255, 255, 255, 0.18);
+        }
+        .btn-acao-roxa:hover .btn-logo-anim,
+        .btn-acao-roxa:focus-visible .btn-logo-anim {
+            width: 22px;
+            opacity: 1;
+            filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 6px rgba(0, 0, 0, 0.95)) contrast(1.2);
+        }
+
+        .btn-acao-perigo {
+            background-color: var(--erro);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: var(--fonte-corpo);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-acao-perigo:hover .btn-logo-anim,
+        .btn-acao-perigo:focus-visible .btn-logo-anim {
+            width: 22px;
+            opacity: 1;
+        }
+
+        .espaco-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        .release-card, .galeria-section, .painel-edicao-espaco {
+            background-color: rgba(10, 10, 10, 0.85);
+            border: 2px solid var(--cor-primaria);
+            border-radius: 16px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .painel-edicao-espaco {
+            border-color: var(--cor-secundaria);
+        }
+
+        .release-card h3, .galeria-section h3, .painel-edicao-espaco h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-primaria);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .release-texto {
+            font-family: var(--fonte-corpo);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--texto-principal);
+            white-space: pre-line;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .midia-item {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .midia-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--cor-primaria);
+        }
+
+        .midia-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-secundario);
+            font-family: var(--fonte-corpo);
+        }
+
+        .midia-preview-img {
+            cursor: zoom-in;
+            transition: transform 0.25s ease;
+        }
+
+        .midia-item:hover .midia-preview-img {
+            transform: scale(1.03);
+        }
+
+        .midia-legenda {
+            padding: 1rem;
+            font-family: var(--fonte-corpo);
+            font-size: 0.95rem;
+            color: var(--texto-principal);
+            text-align: center;
+        }
+
+        .midia-acoes-edicao {
+            padding: 0 1rem 1rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .grupo-form {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .grupo-form label {
+            display: block;
+            color: var(--cor-primaria);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-padrao {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background-color: rgba(20, 20, 20, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--texto-principal);
+            font-family: var(--fonte-corpo);
+            font-size: 0.95rem;
+        }
+
+        .input-padrao:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+        }
+
+        .aviso-lote {
+            font-size: 0.82rem;
+            color: var(--texto-secundario);
+            margin-top: 0.4rem;
+            display: block;
+            font-family: var(--fonte-mono);
+        }
+
+        .aviso-lote.erro-fila {
+            color: var(--erro);
+        }
+
+        .footer {
+            width: 100%;
+            background: linear-gradient(135deg, #000000 0%, #050505 100%);
+            border-top: 2px solid var(--cor-primaria);
+            padding: 2.5rem 1rem 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            margin-top: auto;
+        }
+        .footer-regiao {
+            font-family: var(--fonte-corpo);
+            font-size: 0.85rem;
+            color: #888888;
+            text-align: center;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        .footer-container {
+            width: var(--secao-largura);
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 2rem;
+            align-items: start;
+        }
+        .footer-col h4 {
+            color: var(--cor-primaria);
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            font-family: var(--fonte-titulo);
+        }
+        .footer-col p, .footer-col ul {
+            font-family: var(--fonte-corpo);
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.6;
+            list-style: none;
+            text-align: left;
+        }
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-col ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .footer-col ul li a:hover {
+            color: var(--cor-primaria);
+        }
+        .footer-bottom {
+            width: var(--secao-largura);
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        .footer-logo { width: 30px; height: 30px; object-fit: contain; }
+        .footer-brand span {
+            font-family: var(--fonte-titulo);
+            font-size: 1.2rem;
+            color: var(--cor-primaria);
+            font-weight: 800;
+        }
+        .footer-copy {
+            font-family: var(--fonte-corpo);
+            font-size: 0.85rem;
+            color: #888888;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 900px) {
+            .novo-cabecalho { flex-direction: column; padding: 15px 20px; gap: 15px; }
+            body { padding-top: 130px; }
+            .voltar-gaveta-wrapper, .admin-gaveta-wrapper { top: 145px; }
+            .admin-sair-gaveta-wrapper { top: 199px; }
+        }
+        @media (max-width: 700px) {
+            .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+            .lb-espaco-nav { width: 38px; height: 38px; font-size: 18px; }
+            #lb-espaco-prev { left: 12px; }
+            #lb-espaco-next { right: 12px; }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div id="toast">Aviso</div>
+
+    <!-- LIGHTBOX ZOOM PARA QUALQUER VISITANTE -->
+    <div id="lightbox-espaco" class="oculto" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
+        <button type="button" id="lb-espaco-fechar" aria-label="Fechar imagem ampliada">&times;</button>
+        <button type="button" id="lb-espaco-prev" class="lb-espaco-nav" aria-label="Imagem anterior">&#10094;</button>
+        <img id="lb-espaco-img" src="" alt="Imagem ampliada do 1Quarto Estúdio" />
+        <button type="button" id="lb-espaco-next" class="lb-espaco-nav" aria-label="Próxima imagem">&#10095;</button>
+        <div id="lb-espaco-legenda"></div>
+    </div>
+
+    <div id="modal-login" class="oculto">
+        <div class="login-box">
+            <h3>Área Restrita - Admin</h3>
+            <div class="grupo-form">
+                <label for="login-user">E-mail do Admin</label>
+                <input type="email" id="login-user" class="input-padrao" placeholder="umquarto.audiovisual@gmail.com">
+            </div>
+            <div class="grupo-form">
+                <label for="login-pass">Senha</label>
+                <input type="password" id="login-pass" class="input-padrao" placeholder="••••••••">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="button" id="btn-cancelar-login" class="btn-acao-roxa" style="flex: 1;">
+                    <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Cancelar
+                </button>
+                <button type="button" id="btn-efetuar-login" class="btn-acao-primaria" style="flex: 1;">
+                    <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Entrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="novo-cabecalho">
+        <a href="index.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
+            <img src="imgs/logo1.png" alt="Logotipo oficial do 1Quarto Estúdio" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo-texto"><span class="num-um">1</span>Quarto Estúdio</div>
+        </a>
+
+        <nav class="header-nav" aria-label="Menu principal de navegação">
+            <ul class="nav-list">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="portfolio.html">Portfólio</a></li>
+                <li><a href="o-espaco.html" class="ativo">O Espaço</a></li>
+                <li><a href="localizacao.html">Localização</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="loja.html">Loja</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="voltar-gaveta-wrapper">
+        <button type="button" id="btn-gaveta-voltar" class="voltar-gaveta-trigger" title="Voltar" aria-label="Voltar para a página ou posição anterior">
+            <span class="voltar-gaveta-label">
+                <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Voltar
+            </span>
+            <span class="voltar-gaveta-sinal" aria-hidden="true">←</span>
+        </button>
+    </div>
+
+    <div class="admin-gaveta-wrapper">
+        <button type="button" id="btn-alternar-edicao" class="admin-gaveta-trigger" title="Editar Release & Espaço" aria-label="Editar Release e Espaço">
+            <span class="admin-gaveta-sinal" aria-hidden="true">+</span>
+            <span class="admin-gaveta-label">
+                <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Editar Release &amp; Espaço
+            </span>
+        </button>
+    </div>
+
+    <div class="admin-sair-gaveta-wrapper oculto" id="wrapper-gaveta-sair-admin">
+        <button type="button" id="btn-gaveta-sair-admin" class="admin-sair-gaveta-trigger" title="Sair do Admin" aria-label="Sair do modo administrativo">
+            <span class="admin-sair-gaveta-sinal" aria-hidden="true">-</span>
+            <span class="admin-sair-gaveta-label">
+                <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Sair do Admin
+            </span>
+        </button>
+    </div>
+
+    <main>
+        <div class="topo-espaco">
+            <h1 class="titulo-secao">O Espaço</h1>
+            <p class="subtitulo-secao">Conheça a infraestrutura, o manifesto e os documentos do 1Quarto Estúdio.</p>
+        </div>
+
+        <div id="barra-voltar-edicao" class="barra-voltar-edicao oculto">
+            <button type="button" id="btn-voltar-edicao-espaco" class="btn-acao-roxa">
+                <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> ⬅ Voltar para o Espaço
+            </button>
+        </div>
+
+        <section id="painel-edicao" class="painel-edicao-espaco oculto" style="width: 100%;">
+            <h3>Modo Edição — O Espaço</h3>
+
+            <div class="grupo-form">
+                <label for="inp-subtitulo-espaco">Subtítulo da Página</label>
+                <input type="text" id="inp-subtitulo-espaco" class="input-padrao">
+            </div>
+
+            <div class="grupo-form">
+                <label for="inp-titulo-release">Título do Release</label>
+                <input type="text" id="inp-titulo-release" class="input-padrao">
+            </div>
+
+            <div class="grupo-form">
+                <label for="inp-texto-release">Texto do Release Institucional</label>
+                <textarea id="inp-texto-release" class="input-padrao" rows="7"></textarea>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 1.5rem 0;">
+
+            <h4 style="color: var(--cor-primaria); margin-bottom: 1rem;">Adicionar Fotos (Cloudinary) ou Documentos PDF (Supabase)</h4>
+
+            <div class="grupo-form">
+                <label for="inp-legenda-midia">Legenda (opcional no envio em lote — se vazio, usa o nome de cada arquivo)</label>
+                <input type="text" id="inp-legenda-midia" class="input-padrao" placeholder="Ex: Sala de Gravação Acústica (deixe vazio para usar o nome de cada foto)">
+            </div>
+
+            <div class="grupo-form">
+                <label for="inp-arquivo-midia">Selecionar Uma ou Várias Imagens / PDFs</label>
+                <input type="file" id="inp-arquivo-midia" class="input-padrao" multiple accept="image/*,application/pdf,.pdf">
+                <span class="aviso-lote" id="info-arquivos-selecionados">Nenhum arquivo selecionado. Você pode marcar várias fotos de uma só vez.</span>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.2rem;">
+                <button type="button" id="btn-salvar-espaco" class="btn-acao-primaria">
+                    <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> 💾 Salvar
+                </button>
+                <button type="button" id="btn-restaurar-espaco" class="btn-acao-perigo">
+                    <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> ↺ Restaurar Padrão
+                </button>
+            </div>
+        </section>
+
+        <div class="espaco-container">
+            <section class="release-card">
+                <h3 id="tituloReleaseCard">Release Institucional & Manifesto</h3>
+                <div class="release-texto" id="outputRelease">
+                    Fundado em 2018 no Capão Redondo, Zona Sul de São Paulo, o 1Quarto Estúdio consolida-se como um Ponto de Cultura e espaço de criação coletiva independente. Nossa missão é fomentar a produção artística periférica, unindo música, audiovisual, design e projetos culturais com rigor técnico e autonomia criativa.
+                </div>
+            </section>
+
+            <section class="galeria-section">
+                <h3>Documentos & Portfólio em PDF / Imagens</h3>
+                <div class="galeria-grid" id="galeriaEspacoGrid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-regiao">São Paulo - Zona Sul</div>
+
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>1Quarto Estúdio</h4>
+                <p>Espaço de Criação Coletiva independente. Fomento à arte, música, audiovisual e cultura periférica com rigor técnico e autonomia criativa.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Canais & Contato</h4>
+                <ul>
+                    <li>E-mail: <a href="mailto:umquarto.audiovisual@gmail.com">umquarto.audiovisual@gmail.com</a></li>
+                    <li><a href="https://www.instagram.com/1quarto_estudio/" target="_blank" rel="noopener noreferrer">Instagram: @1quarto_estudio</a></li>
+                    <li><a href="https://www.youtube.com/@1quartoestudio" target="_blank" rel="noopener noreferrer">Canal no YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-brand">
+                <img src="imgs/logo1.png" alt="Logotipo em miniatura do 1Quarto Estúdio" class="footer-logo" width="30" height="30" loading="lazy" />
+                <span>1Quarto Estúdio</span>
+            </div>
+
+            <div class="footer-copy">
+                &copy; 2026 1Quarto Estúdio. Todos os direitos reservados.<br>
+                Desenvolvido por 1Quarto Estúdio.
+            </div>
+
+            <div style="display: flex; gap: 15px; align-items: center; justify-content: center; flex-wrap: wrap; padding-top: 0.5rem;">
+                <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1" style="display: inline-block;">
+                    <img src="https://www.w3.org/WAI/wcag21/wcag21a-blue.svg" alt="WCAG 2.1 A Conforme" style="height: 34px; width: auto; opacity: 0.9;" />
+                </a>
+                <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras" style="display: inline-block;">
+                    <img src="https://vlibras.gov.br/app/assets/img/vlibras.svg" alt="Integrado ao VLibras" style="height: 34px; width: auto; background: #ffffff; padding: 3px 8px; border-radius: 4px; opacity: 0.9;" />
+                </a>
+                <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva" style="display: inline-block;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Cultura_Viva_-_Governo_Federal_do_Brasil.png" alt="Ponto de Cultura Cultura Viva" style="height: 34px; width: auto; background: #ffffff; padding: 2px 6px; border-radius: 4px; opacity: 0.9;" />
+                </a>
+                <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial" style="display: inline-block;">
+                    <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc.svg" alt="Creative Commons BY-NC" style="height: 28px; width: auto; border-radius: 3px; opacity: 0.9;" />
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const SUPABASE_URL = 'https://iakcjzcheztimyknzxsp.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_UfA29o2ShTAkaNz4haeX8w_N1DTEbXz';
+        const CLOUDINARY_CLOUD = 'wv2y4smk';
+        const CLOUDINARY_PRESET = '1quarto_upload';
+        const BUCKET_PDFS = 'documentos';
+
+        const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+        const dadosPadraoEspaco = {
+            subtitulo: 'Conheça a infraestrutura, o manifesto e os documentos do 1Quarto Estúdio.',
+            tituloRelease: 'Release Institucional & Manifesto',
+            textoRelease: 'Fundado em 2018 no Capão Redondo, Zona Sul de São Paulo, o 1Quarto Estúdio consolida-se como um Ponto de Cultura e espaço de criação coletiva independente. Nossa missão é fomentar a produção artística periférica, unindo música, audiovisual, design e projetos culturais com rigor técnico e autonomia criativa.',
+            midias: []
+        };
+
+        let estadoEspaco = { ...dadosPadraoEspaco, midias: [] };
+        let modoEdicaoAtivo = false;
+        let usuarioLogado = false;
+        let arquivosSelecionadosEspaco = [];
+        let indiceLightboxAtual = 0;
+
+        function mostrarAviso(msg, isErro = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = isErro ? 'erro mostrar' : 'mostrar';
+            setTimeout(() => toast.classList.remove('mostrar'), 4200);
+        }
+
+        function estaLogadoAdmin() {
+            return usuarioLogado;
+        }
+
+        async function sincronizarSessaoSupabase() {
+            if (!db) {
+                usuarioLogado = false;
+                atualizarControlesSessao();
+                return;
+            }
+            try {
+                const { data } = await db.auth.getSession();
+                usuarioLogado = Boolean(data && data.session);
+            } catch (e) {
+                usuarioLogado = false;
+            }
+            atualizarControlesSessao();
+            renderizarGaleriaEspaco();
+        }
+
+        function abrirModalLogin() {
+            const modal = document.getElementById('modal-login');
+            modal.classList.remove('oculto');
+            setTimeout(() => document.getElementById('login-user').focus(), 50);
+        }
+
+        function fecharModalLogin() {
+            document.getElementById('modal-login').classList.add('oculto');
+            document.getElementById('login-user').value = '';
+            document.getElementById('login-pass').value = '';
+        }
+
+        function atualizarControlesSessao() {
+            const wrapperSair = document.getElementById('wrapper-gaveta-sair-admin');
+            const painel = document.getElementById('painel-edicao');
+            const barraVoltar = document.getElementById('barra-voltar-edicao');
+            if (estaLogadoAdmin()) {
+                wrapperSair.classList.remove('oculto');
+                if (modoEdicaoAtivo) {
+                    painel.classList.remove('oculto');
+                    barraVoltar.classList.remove('oculto');
+                } else {
+                    barraVoltar.classList.add('oculto');
+                }
+            } else {
+                wrapperSair.classList.add('oculto');
+                painel.classList.add('oculto');
+                barraVoltar.classList.add('oculto');
+                modoEdicaoAtivo = false;
+            }
+        }
+
+        function fecharPainelEdicao() {
+            modoEdicaoAtivo = false;
+            document.getElementById('painel-edicao').classList.add('oculto');
+            document.getElementById('barra-voltar-edicao').classList.add('oculto');
+            renderizarGaleriaEspaco();
+        }
+
+        async function encerrarSessaoAdmin() {
+            if (db) {
+                try { await db.auth.signOut(); } catch (e) {}
+            }
+            usuarioLogado = false;
+            modoEdicaoAtivo = false;
+            atualizarControlesSessao();
+            renderizarGaleriaEspaco();
+            mostrarAviso('Sessão administrativa encerrada.');
+        }
+
+        function otimizarUrlCloudinary(url) {
+            if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
+                return url;
+            }
+            if (url.includes('/upload/f_auto,q_auto:best/')) return url;
+            return url.replace('/image/upload/', '/image/upload/f_auto,q_auto:best/');
+        }
+
+        function obterImagensGaleria() {
+            return estadoEspaco.midias.filter(m => m.tipo === 'image');
+        }
+
+        function renderizarSlideLightbox() {
+            const imagens = obterImagensGaleria();
+            if (!imagens.length) return;
+            if (indiceLightboxAtual < 0) indiceLightboxAtual = imagens.length - 1;
+            if (indiceLightboxAtual >= imagens.length) indiceLightboxAtual = 0;
+
+            const atual = imagens[indiceLightboxAtual];
+            document.getElementById('lb-espaco-img').src = otimizarUrlCloudinary(atual.url);
+            document.getElementById('lb-espaco-img').alt = atual.legenda;
+            document.getElementById('lb-espaco-legenda').textContent =
+                `${atual.legenda} (${indiceLightboxAtual + 1} de ${imagens.length})`;
+
+            const mostrarSetas = imagens.length > 1;
+            document.getElementById('lb-espaco-prev').classList.toggle('oculto', !mostrarSetas);
+            document.getElementById('lb-espaco-next').classList.toggle('oculto', !mostrarSetas);
+        }
+
+        window.abrirLightboxEspaco = function(idMidia) {
+            const imagens = obterImagensGaleria();
+            const idx = imagens.findIndex(m => m.id === idMidia);
+            if (idx === -1) return;
+            indiceLightboxAtual = idx;
+            renderizarSlideLightbox();
+            document.getElementById('lightbox-espaco').classList.remove('oculto');
+        };
+
+        function fecharLightboxEspaco() {
+            document.getElementById('lightbox-espaco').classList.add('oculto');
+            document.getElementById('lb-espaco-img').src = '';
+        }
+
+        document.getElementById('lb-espaco-fechar').addEventListener('click', fecharLightboxEspaco);
+        document.getElementById('lb-espaco-prev').addEventListener('click', (e) => {
+            e.stopPropagation();
+            indiceLightboxAtual -= 1;
+            renderizarSlideLightbox();
+        });
+        document.getElementById('lb-espaco-next').addEventListener('click', (e) => {
+            e.stopPropagation();
+            indiceLightboxAtual += 1;
+            renderizarSlideLightbox();
+        });
+        document.getElementById('lightbox-espaco').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox-espaco') fecharLightboxEspaco();
+        });
+        document.addEventListener('keydown', (e) => {
+            const lb = document.getElementById('lightbox-espaco');
+            if (lb.classList.contains('oculto')) return;
+            if (e.key === 'Escape') fecharLightboxEspaco();
+            if (e.key === 'ArrowLeft') { indiceLightboxAtual -= 1; renderizarSlideLightbox(); }
+            if (e.key === 'ArrowRight') { indiceLightboxAtual += 1; renderizarSlideLightbox(); }
+        });
+
+        async function uploadImagemCloudinary(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', CLOUDINARY_PRESET);
+            formData.append('folder', '1quarto/espaco');
+
+            const resp = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!resp.ok) {
+                throw new Error(`Falha ao carregar a imagem "${file.name}" no Cloudinary.`);
+            }
+            const json = await resp.json();
+            if (!json || !json.secure_url) {
+                throw new Error(`Resposta inválida ao carregar "${file.name}".`);
+            }
+            return {
+                url: otimizarUrlCloudinary(json.secure_url),
+                public_id: json.public_id
+            };
+        }
+
+        async function uploadPdfSupabase(file) {
+            const nomeLimpo = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+            const caminho = `espaco/${Date.now()}_${Math.random().toString(36).slice(2, 6)}_${nomeLimpo}`;
+
+            const { error } = await db.storage
+                .from(BUCKET_PDFS)
+                .upload(caminho, file, { contentType: 'application/pdf', upsert: false });
+
+            if (error) {
+                throw new Error(`Falha ao carregar o PDF "${file.name}": ` + error.message);
+            }
+
+            const { data } = db.storage.from(BUCKET_PDFS).getPublicUrl(caminho);
+            return { url: data.publicUrl, public_id: caminho };
+        }
+
+        async function carregarDadosEspacoNuvem() {
+            if (!db) return;
+            const { data: configRow } = await db
+                .from('site_config')
+                .select('valor')
+                .eq('chave', 'o_espaco')
+                .maybeSingle();
+
+            if (configRow && configRow.valor) {
+                estadoEspaco.subtitulo = configRow.valor.subtitulo || dadosPadraoEspaco.subtitulo;
+                estadoEspaco.tituloRelease = configRow.valor.tituloRelease || dadosPadraoEspaco.tituloRelease;
+                estadoEspaco.textoRelease = configRow.valor.textoRelease || dadosPadraoEspaco.textoRelease;
+            }
+
+            const { data: midiasRows } = await db
+                .from('espaco_midias')
+                .select('*')
+                .order('ordem', { ascending: true })
+                .order('criado_em', { ascending: true });
+
+            if (Array.isArray(midiasRows)) {
+                estadoEspaco.midias = midiasRows.map(m => ({
+                    id: m.id,
+                    tipo: m.tipo,
+                    url: m.url,
+                    public_id: m.public_id || '',
+                    legenda: m.titulo || 'Item do Espaço'
+                }));
+            }
+
+            renderizarEspaco();
+        }
+
+        function renderizarEspaco() {
+            document.querySelector('.subtitulo-secao').textContent = estadoEspaco.subtitulo;
+            document.getElementById('tituloReleaseCard').textContent = estadoEspaco.tituloRelease;
+            document.getElementById('outputRelease').textContent = estadoEspaco.textoRelease;
+            renderizarGaleriaEspaco();
+        }
+
+        function renderizarGaleriaEspaco() {
+            const grid = document.getElementById('galeriaEspacoGrid');
+            const fragment = document.createDocumentFragment();
+
+            if (!estadoEspaco.midias.length) {
+                grid.innerHTML = '<p style="color: var(--texto-secundario); grid-column: 1 / -1;">Nenhuma mídia ou PDF cadastrado ainda.</p>';
+                return;
+            }
+
+            estadoEspaco.midias.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'midia-item';
+
+                const previewHtml = item.tipo === 'pdf'
+                    ? `
+                        <div class="midia-preview" style="background: #222; flex-direction: column; gap: 0.5rem;">
+                            <span>📄 Documento PDF</span>
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer" aria-label="Abrir documento PDF em tela cheia" style="color: var(--cor-primaria); font-size: 0.85rem;">Abrir em tela cheia</a>
+                        </div>
+                    `
+                    : `<img src="${otimizarUrlCloudinary(item.url)}" alt="${item.legenda}" class="midia-preview midia-preview-img" loading="lazy" title="Clique para ampliar" onclick="abrirLightboxEspaco('${item.id}')" />`;
+
+                const botaoExcluir = (estaLogadoAdmin() && modoEdicaoAtivo)
+                    ? `<div class="midia-acoes-edicao"><button type="button" class="btn-acao-perigo" onclick="removerMidiaEspaco('${item.id}')"><img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Excluir Item</button></div>`
+                    : '';
+
+                card.innerHTML = `
+                    ${previewHtml}
+                    <div class="midia-legenda">${item.legenda}</div>
+                    ${botaoExcluir}
+                `;
+
+                fragment.appendChild(card);
+            });
+
+            grid.replaceChildren(fragment);
+        }
+
+        window.removerMidiaEspaco = async function(id) {
+            if (!estaLogadoAdmin()) return mostrarAviso('Faça login como ADM primeiro.', true);
+            const alvo = estadoEspaco.midias.find(m => m.id === id);
+
+            const { error } = await db.from('espaco_midias').delete().eq('id', id);
+            if (error) {
+                return mostrarAviso('Erro ao excluir item: ' + error.message, true);
+            }
+
+            if (alvo && alvo.tipo === 'pdf' && alvo.public_id) {
+                await db.storage.from(BUCKET_PDFS).remove([alvo.public_id]);
+            }
+
+            estadoEspaco.midias = estadoEspaco.midias.filter(m => m.id !== id);
+            renderizarGaleriaEspaco();
+            mostrarAviso('Item excluído da nuvem.');
+        };
+
+        function atualizarStatusArquivos(mensagemErro = '') {
+            const infoEl = document.getElementById('info-arquivos-selecionados');
+            if (mensagemErro) {
+                infoEl.textContent = mensagemErro;
+                infoEl.classList.add('erro-fila');
+                return;
+            }
+            infoEl.classList.remove('erro-fila');
+            if (!arquivosSelecionadosEspaco.length) {
+                infoEl.textContent = 'Nenhum arquivo selecionado. Você pode marcar várias fotos de uma só vez.';
+            } else if (arquivosSelecionadosEspaco.length === 1) {
+                infoEl.textContent = `1 arquivo pronto para salvar: ${arquivosSelecionadosEspaco[0].name}`;
+            } else {
+                infoEl.textContent = `${arquivosSelecionadosEspaco.length} arquivos prontos para salvar.`;
+            }
+        }
+
+        function abrirPainelEdicao() {
+            modoEdicaoAtivo = true;
+            document.getElementById('inp-subtitulo-espaco').value = estadoEspaco.subtitulo;
+            document.getElementById('inp-titulo-release').value = estadoEspaco.tituloRelease;
+            document.getElementById('inp-texto-release').value = estadoEspaco.textoRelease;
+            atualizarStatusArquivos();
+            document.getElementById('painel-edicao').classList.remove('oculto');
+            document.getElementById('barra-voltar-edicao').classList.remove('oculto');
+            atualizarControlesSessao();
+            renderizarGaleriaEspaco();
+        }
+
+        document.getElementById('btn-alternar-edicao').addEventListener('click', async () => {
+            if (!estaLogadoAdmin() && db) {
+                try {
+                    const { data } = await db.auth.getSession();
+                    usuarioLogado = Boolean(data && data.session);
+                } catch (e) {
+                    usuarioLogado = false;
+                }
+            }
+
+            if (estaLogadoAdmin()) {
+                if (modoEdicaoAtivo) {
+                    fecharPainelEdicao();
+                } else {
+                    abrirPainelEdicao();
+                }
+            } else {
+                abrirModalLogin();
+            }
+        });
+
+        document.getElementById('btn-voltar-edicao-espaco').addEventListener('click', fecharPainelEdicao);
+        document.getElementById('btn-cancelar-login').addEventListener('click', fecharModalLogin);
+
+        document.getElementById('login-pass').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('btn-efetuar-login').click();
+        });
+
+        document.getElementById('btn-efetuar-login').addEventListener('click', async () => {
+            if (!db) {
+                return mostrarAviso('Biblioteca do Supabase não carregou. Verifique sua conexão.', true);
+            }
+            const email = document.getElementById('login-user').value.trim();
+            const password = document.getElementById('login-pass').value.trim();
+
+            if (!email || !password) {
+                return mostrarAviso('Informe e-mail e senha cadastrados no Supabase Auth.', true);
+            }
+
+            const { data, error } = await db.auth.signInWithPassword({ email, password });
+            if (error || !data.session) {
+                return mostrarAviso('Falha no login: verifique e-mail e senha.', true);
+            }
+
+            usuarioLogado = true;
+            fecharModalLogin();
+            atualizarControlesSessao();
+            mostrarAviso('Login efetuado com sucesso!');
+            abrirPainelEdicao();
+        });
+
+        document.getElementById('btn-gaveta-sair-admin').addEventListener('click', encerrarSessaoAdmin);
+
+        document.getElementById('inp-arquivo-midia').addEventListener('change', e => {
+            arquivosSelecionadosEspaco = Array.from(e.target.files || []);
+            atualizarStatusArquivos();
+        });
+
+        document.getElementById('btn-salvar-espaco').addEventListener('click', async () => {
+            if (!estaLogadoAdmin()) return mostrarAviso('Acesso restrito ao ADM.', true);
+            if (!db) return mostrarAviso('Supabase indisponível no momento.', true);
+
+            const btnSalvar = document.getElementById('btn-salvar-espaco');
+            btnSalvar.disabled = true;
+
+            const novoSubtitulo = document.getElementById('inp-subtitulo-espaco').value.trim() || dadosPadraoEspaco.subtitulo;
+            const novoTituloRelease = document.getElementById('inp-titulo-release').value.trim() || dadosPadraoEspaco.tituloRelease;
+            const novoTextoRelease = document.getElementById('inp-texto-release').value.trim();
+            const legendaBase = document.getElementById('inp-legenda-midia').value.trim();
+
+            const houveAlteracaoTexto =
+                novoSubtitulo !== estadoEspaco.subtitulo ||
+                novoTituloRelease !== estadoEspaco.tituloRelease ||
+                novoTextoRelease !== estadoEspaco.textoRelease;
+
+            const filaPendente = [...arquivosSelecionadosEspaco];
+            const totalArquivos = filaPendente.length;
+            const itensNovosSalvos = [];
+
+            try {
+                for (let i = 0; i < totalArquivos; i++) {
+                    const file = filaPendente[i];
+                    mostrarAviso(`Carregando ${i + 1} de ${totalArquivos}: ${file.name}...`);
+
+                    const ehPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+                    const nomeSemExtensao = file.name.replace(/\.[^/.]+$/, '');
+                    const legendaItem = legendaBase
+                        ? (totalArquivos > 1 ? `${legendaBase} (${i + 1})` : legendaBase)
+                        : nomeSemExtensao;
+
+                    const uploadInfo = ehPdf
+                        ? await uploadPdfSupabase(file)
+                        : await uploadImagemCloudinary(file);
+
+                    const { data: inserido, error: erroMidia } = await db
+                        .from('espaco_midias')
+                        .insert({
+                            titulo: legendaItem,
+                            tipo: ehPdf ? 'pdf' : 'image',
+                            url: uploadInfo.url,
+                            public_id: uploadInfo.public_id,
+                            ordem: estadoEspaco.midias.length + itensNovosSalvos.length
+                        })
+                        .select()
+                        .single();
+
+                    if (erroMidia || !inserido) {
+                        throw new Error(`Erro ao registrar "${file.name}": ${erroMidia ? erroMidia.message : 'falha no banco'}`);
+                    }
+
+                    itensNovosSalvos.push({
+                        id: inserido.id,
+                        tipo: inserido.tipo,
+                        url: inserido.url,
+                        public_id: inserido.public_id,
+                        legenda: inserido.titulo
+                    });
+                }
+
+                if (itensNovosSalvos.length) {
+                    estadoEspaco.midias.push(...itensNovosSalvos);
+                    renderizarGaleriaEspaco();
+                }
+
+                if (houveAlteracaoTexto || itensNovosSalvos.length > 0) {
+                    const { error: erroConfig } = await db
+                        .from('site_config')
+                        .upsert({
+                            chave: 'o_espaco',
+                            valor: {
+                                subtitulo: novoSubtitulo,
+                                tituloRelease: novoTituloRelease,
+                                textoRelease: novoTextoRelease
+                            },
+                            atualizado_em: new Date().toISOString()
+                        });
+
+                    if (erroConfig) {
+                        throw new Error('Erro ao salvar textos: ' + erroConfig.message);
+                    }
+
+                    estadoEspaco.subtitulo = novoSubtitulo;
+                    estadoEspaco.tituloRelease = novoTituloRelease;
+                    estadoEspaco.textoRelease = novoTextoRelease;
+                    renderizarEspaco();
+                }
+
+                arquivosSelecionadosEspaco = [];
+                document.getElementById('inp-arquivo-midia').value = '';
+                document.getElementById('inp-legenda-midia').value = '';
+                atualizarStatusArquivos();
+
+                if (!houveAlteracaoTexto && !itensNovosSalvos.length) {
+                    mostrarAviso('Nenhuma alteração ou arquivo novo para salvar.');
+                } else {
+                    mostrarAviso('Alterações salvas com sucesso!');
+                }
+            } catch (err) {
+                const restantes = filaPendente.slice(itensNovosSalvos.length);
+                arquivosSelecionadosEspaco = restantes;
+                document.getElementById('inp-arquivo-midia').value = '';
+
+                if (itensNovosSalvos.length) {
+                    estadoEspaco.midias.push(...itensNovosSalvos);
+                    renderizarGaleriaEspaco();
+                }
+
+                const msgErro = err.message || 'Erro ao carregar arquivo. Revise ou remova a imagem com falha antes de salvar.';
+                atualizarStatusArquivos(`Atenção: ${msgErro} Selecione novamente o(s) arquivo(s) pendente(s) ou remova para salvar.`);
+                mostrarAviso(`${msgErro} Nada digitado foi descartado.`, true);
+            } finally {
+                btnSalvar.disabled = false;
+            }
+        });
+
+        document.getElementById('btn-restaurar-espaco').addEventListener('click', async () => {
+            if (!estaLogadoAdmin()) return mostrarAviso('Acesso restrito ao ADM.', true);
+            document.getElementById('inp-subtitulo-espaco').value = dadosPadraoEspaco.subtitulo;
+            document.getElementById('inp-titulo-release').value = dadosPadraoEspaco.tituloRelease;
+            document.getElementById('inp-texto-release').value = dadosPadraoEspaco.textoRelease;
+            mostrarAviso('Campos restaurados no formulário. Clique em Salvar para gravar no banco.');
+        });
+
+        (function () {
+            const chaveScroll = 'scroll_1quarto_' + window.location.pathname;
+
+            function obterScrollAtual() {
+                return String(window.scrollY || window.pageYOffset || 0);
+            }
+
+            function salvarPosicaoPagina() {
+                sessionStorage.setItem(chaveScroll, obterScrollAtual());
+            }
+
+            document.getElementById('btn-gaveta-voltar').addEventListener('click', () => {
+                salvarPosicaoPagina();
+                if (window.history.length > 1 && document.referrer) {
+                    window.history.back();
+                } else {
+                    window.location.href = 'index.html';
+                }
+            });
+
+            window.addEventListener('beforeunload', salvarPosicaoPagina);
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href]');
+                if (link && !link.target && !link.href.startsWith('mailto:') && !link.href.startsWith('#')) {
+                    salvarPosicaoPagina();
+                }
+            });
+
+            window.addEventListener('DOMContentLoaded', async () => {
+                renderizarEspaco();
+                await sincronizarSessaoSupabase();
+                await carregarDadosEspacoNuvem();
+
+                const salva = sessionStorage.getItem(chaveScroll);
+                if (salva !== null) {
+                    const y = parseInt(salva, 10);
+                    if (!Number.isNaN(y) && y > 0) {
+                        requestAnimationFrame(() => {
+                            window.scrollTo({ top: y, behavior: 'instant' });
+                        });
+                    }
+                }
+            });
+        })();
+    </script>
+
+    <!-- VLIBRAS SCRIPT -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="plugin-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+</body>
+</html>
