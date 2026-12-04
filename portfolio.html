@@ -65,7 +65,7 @@
       --cor-primaria: #61e239;
       --cor-secundaria: #a020f0;
       --bg-musgo: linear-gradient(135deg, #000000 0%, #020a05 50%, #002405 100%);
-      --bg-header: rgba(5, 10, 5, 0.92);
+      --bg-header: rgba(5, 10, 5, 0.94);
       --bg-card: #1a2e1a;
       --neon: #00FF33;
       --roxo: #9C27B0;
@@ -79,6 +79,7 @@
       --fonte-mono: 'Share Tech Mono', monospace;
       --fonte-corpo: 'Inter', sans-serif;
       --secao-largura: 90vw;
+      --altura-header: 82px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--fonte-corpo); }
@@ -96,7 +97,7 @@
       color: var(--texto);
       line-height: 1.6;
       min-height: 100vh;
-      padding-top: 85px;
+      padding-top: var(--altura-header);
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
@@ -126,13 +127,10 @@
     }
     .login-box h3 { font-family: var(--fonte-titulo); color: var(--neon); margin-bottom: 20px; font-size: 22px; }
 
-    /* CABEÇALHO UNIFICADO */
+    /* CABEÇALHO PADRONIZADO COM O INDEX.HTML */
     .novo-cabecalho {
       background-color: var(--bg-header);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       padding: 15px 40px;
-      min-height: 85px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -145,21 +143,39 @@
       z-index: 1000;
     }
 
-    .logo-container { display: flex; align-items: center; gap: 14px; text-decoration: none; flex-shrink: 0; }
+    .logo-container { display: flex; align-items: center; gap: 15px; text-decoration: none; flex-shrink: 0; }
     .logo-img { height: 50px; width: auto; object-fit: contain; }
     .logo-texto {
-      font-family: var(--fonte-titulo); font-size: 26px; font-weight: 800; line-height: 1.1;
-      color: var(--cor-primaria); text-shadow: 0 0 8px rgba(97, 226, 57, 0.25);
-      letter-spacing: 1px; display: inline-flex; align-items: baseline; white-space: nowrap;
+      font-family: var(--fonte-titulo);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--cor-primaria);
+      text-shadow: 0 0 4px rgba(97, 226, 57, 0.3);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
     }
-    .logo-texto span.num-um { font-family: var(--fonte-titulo); font-size: 26px; font-weight: 800; margin-right: 2px; color: var(--cor-primaria); }
+    .logo-texto span.num-um {
+      font-family: var(--fonte-titulo);
+      font-size: 28px;
+      font-weight: 800;
+      display: inline-block;
+      transform: scaleX(1.3);
+      margin-right: 4px;
+      color: var(--cor-primaria);
+    }
 
-    .header-nav { display: flex; align-items: center; }
-    .header-nav .nav-list { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
+    .header-nav .nav-list { display: flex; gap: 2rem; list-style: none; align-items: center; }
     .header-nav a {
-      color: #ffffff; text-decoration: none; font-size: 0.95rem; font-weight: 600;
-      font-family: var(--fonte-titulo); letter-spacing: 1px; line-height: 1.2;
-      white-space: nowrap; transition: color 0.3s ease;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--fonte-titulo);
+      letter-spacing: 1px;
+      white-space: nowrap;
+      transition: color 0.25s ease;
     }
     .header-nav a:hover, .header-nav a.ativo { color: var(--cor-primaria); }
 
@@ -177,10 +193,10 @@
       flex-shrink: 0;
     }
 
-    /* GAVETA VOLTAR "←" VERDE FIXA NA PONTA ESQUERDA */
+    /* GAVETA VOLTAR "←" VERDE FIXA NA PONTA ESQUERDA ABAIXO DO CABEÇALHO */
     .voltar-gaveta-wrapper {
       position: fixed;
-      top: 96px;
+      top: calc(var(--altura-header) + 12px);
       left: 0;
       z-index: 950;
       display: flex;
@@ -263,7 +279,7 @@
     /* GAVETA ADMIN "+" VERDE FIXA NA PONTA DIREITA ABAIXO DO CABEÇALHO */
     .admin-gaveta-wrapper {
       position: fixed;
-      top: 96px;
+      top: calc(var(--altura-header) + 12px);
       right: 0;
       z-index: 950;
       display: flex;
@@ -346,7 +362,7 @@
     /* GAVETA ADMIN "-" VERMELHA FIXA ABAIXO DO "+" */
     .admin-sair-gaveta-wrapper {
       position: fixed;
-      top: 150px;
+      top: calc(var(--altura-header) + 64px);
       right: 0;
       z-index: 949;
       display: flex;
@@ -518,7 +534,7 @@
       filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 6px rgba(0, 0, 0, 0.95)) contrast(1.2);
     }
 
-    main { padding: 40px 20px; max-width: 1200px; margin: 0 auto; flex-grow: 1; width: 100%; }
+    main { padding: 36px 20px 40px 20px; max-width: 1200px; margin: 0 auto; flex-grow: 1; width: 100%; }
 
     .main-switcher { display: flex; gap: 15px; justify-content: center; margin-bottom: 25px; flex-wrap: wrap; }
     .main-switcher .btn-aba { padding: 10px 25px; font-size: 16px; }
@@ -807,15 +823,44 @@
         color: #888888;
         line-height: 1.5;
     }
+    .selos-rodape {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding-top: 0.5rem;
+    }
+    .selos-rodape a {
+        display: inline-flex;
+        align-items: center;
+    }
+    .selos-rodape img {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+        border-radius: 4px;
+        opacity: 0.92;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .selos-rodape img:hover {
+        opacity: 1;
+        transform: scale(1.04);
+    }
 
     @media (max-width: 950px) {
-      .novo-cabecalho { flex-direction: column; padding: 15px 20px; gap: 15px; }
-      body { padding-top: 130px; }
-      .voltar-gaveta-wrapper, .admin-gaveta-wrapper { top: 145px; }
-      .admin-sair-gaveta-wrapper { top: 199px; }
+      :root { --altura-header: 132px; }
+      .novo-cabecalho { flex-direction: column; padding: 12px 20px; gap: 12px; }
     }
     @media (max-width: 700px) {
-      .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+      :root { --altura-header: 148px; }
+      .novo-cabecalho { padding: 10px 14px; gap: 10px; }
+      .logo-img { height: 40px; }
+      .logo-texto { font-size: 22px; }
+      .logo-texto span.num-um { font-size: 24px; }
+      .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+      .header-nav a { font-size: 0.9rem; }
+      main { padding-top: 56px; }
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -860,7 +905,7 @@
     </div>
   </div>
 
-  <header class="novo-cabecalho">
+  <header class="novo-cabecalho" id="cabecalho-principal">
     <a href="index.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
       <img src="imgs/logo1.png" alt="Logotipo oficial do 1Quarto Estúdio" class="logo-img" onerror="this.style.display='none'">
       <div class="logo-texto"><span class="num-um">1</span>Quarto Estúdio</div>
@@ -1063,7 +1108,7 @@
 
       <div class="footer-bottom">
           <div class="footer-brand">
-              <img src="imgs/logo1.png" alt="Logotipo em miniatura do 1Quarto Estúdio" class="footer-logo" width="30" height="30" loading="lazy" />
+              <img src="imgs/logo1.png" alt="Logotipo em miniatura do 1Quarto Estúdio" class="footer-logo" width="30" height="30" onerror="this.style.display='none'" />
               <span>1Quarto Estúdio</span>
           </div>
 
@@ -1072,24 +1117,43 @@
               Desenvolvido por 1Quarto Estúdio.
           </div>
 
-          <div style="display: flex; gap: 15px; align-items: center; justify-content: center; flex-wrap: wrap; padding-top: 0.5rem;">
-              <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1" style="display: inline-block;">
-                  <img src="https://www.w3.org/WAI/wcag21/wcag21a-blue.svg" alt="WCAG 2.1 A Conforme" style="height: 34px; width: auto; opacity: 0.9;" />
+          <!-- SELOS VIA PASTA LOCAL imgs/ -->
+          <div class="selos-rodape">
+              <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1">
+                  <img src="imgs/selo-wcag.png" alt="WCAG 2.1 A Conforme" onerror="this.parentElement.style.display='none'" />
               </a>
-              <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras" style="display: inline-block;">
-                  <img src="https://vlibras.gov.br/app/assets/img/vlibras.svg" alt="Integrado ao VLibras" style="height: 34px; width: auto; background: #ffffff; padding: 3px 8px; border-radius: 4px; opacity: 0.9;" />
+              <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras">
+                  <img src="imgs/selo-vlibras.png" alt="Integrado ao VLibras" onerror="this.parentElement.style.display='none'" />
               </a>
-              <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva" style="display: inline-block;">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Cultura_Viva_-_Governo_Federal_do_Brasil.png" alt="Ponto de Cultura Cultura Viva" style="height: 34px; width: auto; background: #ffffff; padding: 2px 6px; border-radius: 4px; opacity: 0.9;" />
+              <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva">
+                  <img src="imgs/selo-cultura-viva.png" alt="Ponto de Cultura Cultura Viva" onerror="this.parentElement.style.display='none'" />
               </a>
-              <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial" style="display: inline-block;">
-                  <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc.svg" alt="Creative Commons BY-NC" style="height: 28px; width: auto; border-radius: 3px; opacity: 0.9;" />
+              <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial">
+                  <img src="imgs/selo-cc.png" alt="Creative Commons BY-NC" onerror="this.parentElement.style.display='none'" />
               </a>
           </div>
       </div>
   </footer>
 
   <script>
+    (function sincronizarAlturaHeader() {
+      const header = document.getElementById('cabecalho-principal');
+      if (!header) return;
+
+      function atualizarVariavelHeader() {
+        const altura = header.offsetHeight;
+        if (altura > 0) {
+          document.documentElement.style.setProperty('--altura-header', altura + 'px');
+        }
+      }
+
+      atualizarVariavelHeader();
+      window.addEventListener('resize', atualizarVariavelHeader, { passive: true });
+      if (window.ResizeObserver) {
+        new ResizeObserver(atualizarVariavelHeader).observe(header);
+      }
+    })();
+
     const SUPABASE_URL = 'https://iakcjzcheztimyknzxsp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_UfA29o2ShTAkaNz4haeX8w_N1DTEbXz';
     const CLOUDINARY_CLOUD = 'wv2y4smk';
@@ -1194,7 +1258,17 @@
 
     function salvarCacheLocal() {
       try {
-        localStorage.setItem('portfolio_1quarto_itens', JSON.stringify(projetos));
+        const versaoCacheLeve = projetos.map(p => ({
+          ...p,
+          capaUrl: p.capaUrl && p.capaUrl.startsWith('data:') ? '' : p.capaUrl,
+          arquivos: Array.isArray(p.arquivos)
+            ? p.arquivos.map(a => ({
+                ...a,
+                url: a.url && a.url.startsWith('data:') ? '' : a.url
+              }))
+            : []
+        }));
+        localStorage.setItem('portfolio_1quarto_itens', JSON.stringify(versaoCacheLeve));
       } catch (e) {}
     }
 
@@ -1484,7 +1558,7 @@
       }
     });
 
-    window.mudarModo = function(modo) {
+    window.mudarModo = function(modo, filtroInicial = 'todos') {
       modoAtual = modo;
 
       const btnProj = document.getElementById('btn-modo-projeto');
@@ -1500,14 +1574,14 @@
       if (containerAbas) {
         if (modo === 'projeto') {
           containerAbas.innerHTML = `
-            <button type="button" class="btn-aba ativo" data-filtro="todos"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Todos</button>
+            <button type="button" class="btn-aba" data-filtro="todos"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Todos</button>
             <button type="button" class="btn-aba" data-filtro="audiovisual"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Audiovisual</button>
             <button type="button" class="btn-aba" data-filtro="musicas"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Músicas</button>
             <button type="button" class="btn-aba" data-filtro="projetos"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Projetos</button>
           `;
         } else {
           containerAbas.innerHTML = `
-            <button type="button" class="btn-aba ativo" data-filtro="todos"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Todos</button>
+            <button type="button" class="btn-aba" data-filtro="todos"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Todos</button>
             <button type="button" class="btn-aba" data-filtro="audiovisual"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Audiovisual</button>
             <button type="button" class="btn-aba" data-filtro="artes_plasticas"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Artes Plásticas</button>
             <button type="button" class="btn-aba" data-filtro="musica"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Música</button>
@@ -1516,6 +1590,9 @@
         }
 
         const novasAbas = document.querySelectorAll('#container-abas .btn-aba');
+        const abaAlvo = Array.from(novasAbas).find(b => b.dataset.filtro === filtroInicial) || novasAbas[0];
+        if (abaAlvo) abaAlvo.classList.add('ativo');
+
         novasAbas.forEach(b => {
           b.addEventListener('click', (e) => {
             novasAbas.forEach(x => x.classList.remove('ativo'));
@@ -1568,7 +1645,7 @@
         const div = document.createElement('div');
         div.className = 'cartao';
         const capaSrc = otimizarUrlCloudinary(proj.capaUrl);
-        let capaHtml = capaSrc ? `<img src="${escaparHtml(capaSrc)}" alt="${escaparHtml(proj.titulo)}" loading="lazy">` : '🎬';
+        let capaHtml = capaSrc ? `<img src="${escaparHtml(capaSrc)}" alt="${escaparHtml(proj.titulo)}">` : '🎬';
         let dataFormatada = proj.data ? new Date(proj.data + 'T00:00:00').toLocaleDateString('pt-BR') : '';
 
         div.innerHTML = `
@@ -1678,7 +1755,7 @@
       } else if (tipo === 'pdf') {
         palcoMidiaHtml = `<div class="palco-audio-container"><div class="palco-audio-icone">📄</div><div class="palco-audio-nome">${escaparHtml(itemAtual.name)}</div><button type="button" class="btn-neon" onclick="document.getElementById('frame-pdf').src='${escaparHtml(urlMidia)}'; document.getElementById('modal-pdf').classList.remove('oculto');" aria-label="Ler arquivo PDF em tela cheia"><img src="imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Ler Arquivo PDF</button></div>`;
       } else {
-        palcoMidiaHtml = `<img src="${escaparHtml(urlMidia)}" alt="${escaparHtml(itemAtual.name)}" onclick="abrirLightbox('${escaparHtml(urlMidia)}')" loading="lazy">`;
+        palcoMidiaHtml = `<img src="${escaparHtml(urlMidia)}" alt="${escaparHtml(itemAtual.name)}" onclick="abrirLightbox('${escaparHtml(urlMidia)}')">`;
       }
 
       let thumbsHtml = arquivosProjetoAtual.map((arq, idx) => {
@@ -1693,7 +1770,7 @@
         } else if (t === 'pdf') {
           thumbMedia = `<div class="thumb-audio-placeholder" style="background:#4a205a;">📄</div><span class="badge-midia-mini" style="background:var(--roxo);">PDF</span>`;
         } else {
-          thumbMedia = `<img src="${escaparHtml(thumbUrl)}" alt="${escaparHtml(arq.name)}" loading="lazy">`;
+          thumbMedia = `<img src="${escaparHtml(thumbUrl)}" alt="${escaparHtml(arq.name)}">`;
         }
         return `<div class="revista-thumb-item ${ativoCls}" onclick="mudarFotoRevista(${idx})" title="Selecionar ${escaparHtml(arq.name)}">${thumbMedia}</div>`;
       }).join('');
@@ -1983,26 +2060,15 @@
       });
 
       window.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        const modo = params.get('modo') === 'artista' ? 'artista' : 'projeto';
+        const cat = params.get('cat') || 'todos';
+
+        mudarModo(modo, cat);
+
         await sincronizarSessaoSupabase();
         await carregarPortfolioNuvem();
-
-        const params = new URLSearchParams(window.location.search);
-        const modo = params.get('modo');
-        const cat = params.get('cat');
-
-        if (modo === 'artista') {
-          mudarModo('artista');
-        } else {
-          mudarModo('projeto');
-          if (cat) {
-            setTimeout(() => {
-              const botaoFiltro = document.querySelector(`#container-abas .btn-aba[data-filtro="${cat}"]`);
-              if (botaoFiltro) {
-                botaoFiltro.click();
-              }
-            }, 50);
-          }
-        }
+        renderVitrine();
 
         const salva = sessionStorage.getItem(chaveScroll);
         if (salva !== null) {
@@ -2026,7 +2092,9 @@
   </div>
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
   <script>
-      new window.VLibras.Widget('https://vlibras.gov.br/app');
+      if (window.VLibras) {
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+      }
   </script>
 </body>
 </html>

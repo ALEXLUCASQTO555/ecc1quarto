@@ -11,14 +11,22 @@
     <!-- FAVICON OFICIAL -->
     <link rel="icon" type="image/png" href="imgs/logo1.png" />
 
-    <!-- METADADOS OPEN GRAPH -->
+    <!-- METADADOS OPEN GRAPH / SEO SOCIAL -->
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="1Quarto Estúdio" />
     <meta property="og:title" content="1Quarto Estúdio - Loja Online" />
-    <meta property="og:description" content="Loja oficial do Espaço de Criação Coletiva 1Quarto Estúdio em São Paulo - Zona Sul." />
-    <meta property="og:image" content="https://ecc1quarto.com.br/imgs/banner1.JPG" />
+    <meta property="og:description" content="Loja oficial do Espaço de Criação Coletiva 1Quarto Estúdio em São Paulo - Zona Sul. Merch independente, beats e produções." />
+    <meta property="og:image" content="https://ecc1quarto.com.br/imgs/logo1.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Logotipo oficial do 1Quarto Estúdio" />
     <meta property="og:url" content="https://ecc1quarto.com.br/loja.html" />
     <meta property="og:type" content="website" />
+
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="1Quarto Estúdio - Loja Online" />
+    <meta name="twitter:description" content="Loja oficial do Espaço de Criação Coletiva 1Quarto Estúdio em São Paulo - Zona Sul. Merch independente, beats e produções." />
+    <meta name="twitter:image" content="https://ecc1quarto.com.br/imgs/logo1.png" />
 
     <script type="application/ld+json">
     {
@@ -46,7 +54,7 @@
             --cor-secundaria: #a020f0;
             --fundo-gradiente: linear-gradient(135deg, #000000 0%, #020a05 50%, #002405 100%);
             --secao-largura: 90vw;
-            --bg-header: rgba(5, 10, 5, 0.92);
+            --bg-header: rgba(5, 10, 5, 0.94);
             --bg-card: #1a2e1a;
             --neon: #00FF33;
             --roxo: #9C27B0;
@@ -56,6 +64,7 @@
             --fonte-titulo: 'Orbitron', sans-serif;
             --fonte-mono: 'Share Tech Mono', monospace;
             --fonte-corpo: 'Inter', sans-serif;
+            --altura-header: 82px;
         }
 
         *, *::before, *::after {
@@ -72,7 +81,7 @@
         }
 
         body {
-            padding-top: 85px;
+            padding-top: var(--altura-header);
             background: var(--fundo-gradiente);
             background-attachment: fixed;
             min-height: 100vh;
@@ -104,12 +113,10 @@
         #toast.mostrar { transform: translateX(-50%) translateY(0); }
         #toast.erro { background-color: var(--erro); }
 
+        /* CABEÇALHO PADRONIZADO */
         .novo-cabecalho {
             background-color: var(--bg-header);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
             padding: 15px 40px;
-            min-height: 85px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -125,7 +132,7 @@
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 15px;
             text-decoration: none;
             flex-shrink: 0;
         }
@@ -140,20 +147,21 @@
             font-family: var(--fonte-titulo);
             font-size: 26px;
             font-weight: 800;
-            line-height: 1.1;
             color: var(--cor-primaria);
-            text-shadow: 0 0 8px rgba(97, 226, 57, 0.25);
+            text-shadow: 0 0 4px rgba(97, 226, 57, 0.3);
             letter-spacing: 1px;
-            display: inline-flex;
+            display: flex;
             align-items: baseline;
             white-space: nowrap;
         }
 
         .logo-texto span.num-um {
             font-family: var(--fonte-titulo);
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 800;
-            margin-right: 2px;
+            display: inline-block;
+            transform: scaleX(1.3);
+            margin-right: 4px;
             color: var(--cor-primaria);
         }
 
@@ -161,7 +169,7 @@
 
         .header-nav .nav-list {
             display: flex;
-            gap: 1.6rem;
+            gap: 2rem;
             list-style: none;
             align-items: center;
         }
@@ -170,12 +178,11 @@
             color: #ffffff;
             text-decoration: none;
             font-family: var(--fonte-titulo);
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 600;
-            line-height: 1.2;
             letter-spacing: 1px;
             white-space: nowrap;
-            transition: color 0.3s ease;
+            transition: color 0.25s ease;
         }
 
         .header-nav a:hover, .header-nav a.ativo {
@@ -203,7 +210,7 @@
         /* GAVETA VOLTAR "←" VERDE NA PONTA ESQUERDA */
         .voltar-gaveta-wrapper {
             position: fixed;
-            top: 96px;
+            top: calc(var(--altura-header) + 12px);
             left: 0;
             z-index: 950;
             display: flex;
@@ -286,7 +293,7 @@
         /* GAVETA ADMIN "+" VERDE (SÓ APARECE QUANDO LOGADO) */
         .admin-gaveta-wrapper {
             position: fixed;
-            top: 96px;
+            top: calc(var(--altura-header) + 12px);
             right: 0;
             z-index: 950;
             display: flex;
@@ -737,14 +744,44 @@
             color: #888888;
             line-height: 1.5;
         }
+        .selos-rodape {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding-top: 0.5rem;
+        }
+        .selos-rodape a {
+            display: inline-flex;
+            align-items: center;
+        }
+        .selos-rodape img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 4px;
+            opacity: 0.92;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .selos-rodape img:hover {
+            opacity: 1;
+            transform: scale(1.04);
+        }
 
         @media (max-width: 950px) {
-            .novo-cabecalho { flex-direction: column; padding: 15px 20px; gap: 15px; }
-            body { padding-top: 130px; }
-            .voltar-gaveta-wrapper, .admin-gaveta-wrapper { top: 145px; }
+            :root { --altura-header: 132px; }
+            .novo-cabecalho { flex-direction: column; padding: 12px 20px; gap: 12px; }
         }
         @media (max-width: 700px) {
-            .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+            :root { --altura-header: 148px; }
+            .novo-cabecalho { padding: 10px 14px; gap: 10px; }
+            .logo-img { height: 40px; }
+            .logo-texto { font-size: 22px; }
+            .logo-texto span.num-um { font-size: 24px; }
+            .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+            .header-nav a { font-size: 0.9rem; }
+            main { margin-top: 2rem; }
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -753,8 +790,8 @@
 <body>
     <div id="toast">Aviso</div>
 
-    <!-- CABEÇALHO UNIFICADO -->
-    <header class="novo-cabecalho">
+    <!-- CABEÇALHO PADRONIZADO -->
+    <header class="novo-cabecalho" id="cabecalho-principal">
         <a href="index.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
             <img src="imgs/logo1.png" alt="Logotipo oficial do 1Quarto Estúdio" class="logo-img" onerror="this.style.display='none'">
             <div class="logo-texto"><span class="num-um">1</span>Quarto Estúdio</div>
@@ -888,24 +925,43 @@
                 Desenvolvido por 1Quarto Estúdio.
             </div>
 
-            <div style="display: flex; gap: 15px; align-items: center; justify-content: center; flex-wrap: wrap; padding-top: 0.5rem;">
-                <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1" style="display: inline-block;">
-                    <img src="https://www.w3.org/WAI/wcag21/wcag21a-blue.svg" alt="WCAG 2.1 A Conforme" style="height: 34px; width: auto; opacity: 0.9;" />
+            <!-- SELOS VIA PASTA LOCAL imgs/ -->
+            <div class="selos-rodape">
+                <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1">
+                    <img src="imgs/selo-wcag.png" alt="WCAG 2.1 A Conforme" />
                 </a>
-                <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras" style="display: inline-block;">
-                    <img src="https://vlibras.gov.br/app/assets/img/vlibras.svg" alt="Integrado ao VLibras" style="height: 34px; width: auto; background: #ffffff; padding: 3px 8px; border-radius: 4px; opacity: 0.9;" />
+                <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras">
+                    <img src="imgs/selo-vlibras.png" alt="Integrado ao VLibras" />
                 </a>
-                <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva" style="display: inline-block;">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Cultura_Viva_-_Governo_Federal_do_Brasil.png" alt="Ponto de Cultura Cultura Viva" style="height: 34px; width: auto; background: #ffffff; padding: 2px 6px; border-radius: 4px; opacity: 0.9;" />
+                <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva">
+                    <img src="imgs/selo-cultura-viva.png" alt="Ponto de Cultura Cultura Viva" />
                 </a>
-                <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial" style="display: inline-block;">
-                    <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-nc.svg" alt="Creative Commons BY-NC" style="height: 28px; width: auto; border-radius: 3px; opacity: 0.9;" />
+                <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial">
+                    <img src="imgs/selo-cc.png" alt="Creative Commons BY-NC" />
                 </a>
             </div>
         </div>
     </footer>
 
     <script>
+        (function sincronizarAlturaHeader() {
+            const header = document.getElementById('cabecalho-principal');
+            if (!header) return;
+
+            function atualizarVariavelHeader() {
+                const altura = header.offsetHeight;
+                if (altura > 0) {
+                    document.documentElement.style.setProperty('--altura-header', altura + 'px');
+                }
+            }
+
+            atualizarVariavelHeader();
+            window.addEventListener('resize', atualizarVariavelHeader, { passive: true });
+            if (window.ResizeObserver) {
+                new ResizeObserver(atualizarVariavelHeader).observe(header);
+            }
+        })();
+
         const SUPABASE_URL_LOJA = 'https://iakcjzcheztimyknzxsp.supabase.co';
         const SUPABASE_KEY_LOJA = 'sb_publishable_UfA29o2ShTAkaNz4haeX8w_N1DTEbXz';
         const sbLoja = window.supabase ? window.supabase.createClient(SUPABASE_URL_LOJA, SUPABASE_KEY_LOJA) : null;
@@ -1265,6 +1321,7 @@
             });
 
             window.addEventListener('DOMContentLoaded', async () => {
+                renderizarProdutosLoja();
                 await verificarSessaoSupabaseLoja();
 
                 const salva = sessionStorage.getItem(chaveScroll);
