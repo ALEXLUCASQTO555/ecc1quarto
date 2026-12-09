@@ -8,21 +8,19 @@
     <meta name="description" content="Conheça a infraestrutura, o release institucional e os documentos do Espaço de Criação Coletiva 1Quarto Estúdio em São Paulo - Zona Sul." />
     <link rel="canonical" href="https://ecc1quarto.com.br/o-espaco.html" />
 
-    <!-- FAVICON OFICIAL -->
     <link rel="icon" type="image/png" href="imgs/logo1.png" />
 
-    <!-- METADADOS OPEN GRAPH / SEO SOCIAL -->
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="1Quarto Estúdio" />
     <meta property="og:title" content="1Quarto Estúdio - O Espaço" />
     <meta property="og:description" content="Conheça a infraestrutura, o release institucional e os documentos do 1Quarto Estúdio em São Paulo - Zona Sul." />
     <meta property="og:image" content="https://ecc1quarto.com.br/imgs/logo1.png" />
+    <meta property="og:image:secure_url" content="https://ecc1quarto.com.br/imgs/logo1.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="Logotipo oficial do 1Quarto Estúdio" />
     <meta property="og:url" content="https://ecc1quarto.com.br/o-espaco.html" />
     <meta property="og:type" content="website" />
 
-    <!-- TWITTER CARD -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="1Quarto Estúdio - O Espaço" />
     <meta name="twitter:description" content="Conheça a infraestrutura, o release institucional e os documentos do 1Quarto Estúdio em São Paulo - Zona Sul." />
@@ -36,12 +34,11 @@
             --cor-primaria: #61e239;
             --cor-secundaria: #a020f0;
             --fundo-gradiente: linear-gradient(135deg, #000000 0%, #020a05 50%, #002405 100%);
-            --secao-largura: 90vw;
+            --secao-largura: 92vw;
             --bg-header: rgba(5, 10, 5, 0.94);
             --bg-card: #1a2e1a;
             --neon: #00FF33;
             --roxo: #9C27B0;
-            --laranja-edit: #FF9800;
             --vermelho-gaveta: #ff2e4c;
             --vermelho-gaveta-hover: #d91b38;
             --erro: #ff5555;
@@ -60,6 +57,11 @@
             font-family: var(--fonte-corpo);
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
             outline: 3px solid var(--cor-primaria);
             outline-offset: 3px;
@@ -70,13 +72,12 @@
         body {
             padding-top: var(--altura-header);
             background: var(--fundo-gradiente);
-            background-attachment: fixed;
+            background-attachment: scroll;
             min-height: 100vh;
             color: var(--texto-principal);
             display: flex;
             flex-direction: column;
             align-items: center;
-            overflow-x: hidden;
         }
 
         .oculto { display: none !important; }
@@ -95,16 +96,15 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.5);
             transition: transform 0.3s ease;
             z-index: 9999;
+            max-width: 92vw;
+            text-align: center;
         }
         #toast.mostrar { transform: translateX(-50%) translateY(0); }
         #toast.erro { background-color: var(--erro); }
 
         #modal-login {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(0,0,0,0.85);
             backdrop-filter: blur(5px);
             z-index: 3000;
@@ -132,7 +132,6 @@
             font-size: 1.3rem;
         }
 
-        /* LIGHTBOX ZOOM EM TELA CHEIA */
         #lightbox-espaco {
             position: fixed;
             inset: 0;
@@ -215,10 +214,9 @@
             transform: translateY(-50%) scale(1.08);
         }
 
-        #lb-espaco-prev { left: 76px; }
-        #lb-espaco-next { right: 76px; }
+        #lb-espaco-prev { left: 24px; }
+        #lb-espaco-next { right: 24px; }
 
-        /* CABEÇALHO PADRONIZADO */
         .novo-cabecalho {
             background-color: var(--bg-header);
             padding: 15px 40px;
@@ -270,7 +268,7 @@
             color: var(--cor-primaria);
         }
 
-        .header-nav { display: flex; align-items: center; }
+        .header-nav { display: flex; align-items: center; max-width: 100%; }
 
         .header-nav .nav-list {
             display: flex;
@@ -310,88 +308,6 @@
             transition: width 0.3s ease, opacity 0.3s ease, margin 0.3s ease, filter 0.25s ease;
             flex-shrink: 0;
             will-change: transform;
-        }
-
-        .voltar-gaveta-wrapper {
-            position: fixed;
-            top: calc(var(--altura-header) + 12px);
-            left: 0;
-            z-index: 950;
-            display: flex;
-            align-items: center;
-        }
-
-        .voltar-gaveta-trigger {
-            background-color: var(--neon);
-            color: #000000;
-            border: 2px solid var(--cor-primaria);
-            border-left: none;
-            border-radius: 0 10px 10px 0;
-            padding: 8px 14px;
-            font-family: var(--fonte-corpo);
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0;
-            box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.75), 0 0 10px rgba(0, 255, 51, 0.3);
-            transition: padding 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
-            overflow: hidden;
-            max-width: 340px;
-        }
-
-        .voltar-gaveta-sinal {
-            font-family: var(--fonte-titulo);
-            font-size: 1.35rem;
-            line-height: 1;
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.3s ease;
-        }
-
-        .voltar-gaveta-label {
-            max-width: 0;
-            opacity: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            font-family: var(--fonte-corpo);
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 0.3px;
-            margin-right: 0;
-            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-right 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .voltar-gaveta-trigger:hover,
-        .voltar-gaveta-trigger:focus-visible {
-            background-color: #00cc29;
-            padding-left: 18px;
-            box-shadow: 6px 6px 22px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 255, 51, 0.55);
-        }
-
-        .voltar-gaveta-trigger:hover .voltar-gaveta-sinal,
-        .voltar-gaveta-trigger:focus-visible .voltar-gaveta-sinal {
-            transform: translateX(-3px);
-        }
-
-        .voltar-gaveta-trigger:hover .voltar-gaveta-label,
-        .voltar-gaveta-trigger:focus-visible .voltar-gaveta-label {
-            max-width: 260px;
-            opacity: 1;
-            margin-right: 8px;
-        }
-
-        .voltar-gaveta-trigger:hover .btn-logo-anim,
-        .voltar-gaveta-trigger:focus-visible .btn-logo-anim {
-            width: 22px;
-            opacity: 1;
-            filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
         }
 
         .admin-gaveta-wrapper {
@@ -559,14 +475,113 @@
             filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 6px rgba(0, 0, 0, 0.95));
         }
 
+        /* VLIBRAS EM CIMA; VOZ POSICIONADO DINAMICAMENTE LOGO ABAIXO DO VLIBRAS */
+        div[vw].enabled {
+            position: fixed !important;
+            top: calc(var(--altura-header) + 122px) !important;
+            right: 12px !important;
+            left: auto !important;
+            bottom: auto !important;
+            margin: 0 !important;
+            z-index: 986 !important;
+        }
+
+        .leitor-voz-widget {
+            position: fixed;
+            top: calc(var(--altura-header) + 170px);
+            right: 12px;
+            z-index: 985;
+            display: flex;
+            flex-direction: row-reverse;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .leitor-voz-painel {
+            background: rgba(10, 18, 10, 0.96);
+            border: 2px solid var(--cor-primaria);
+            border-radius: 10px;
+            padding: 6px 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(8px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .leitor-voz-widget:hover .leitor-voz-painel,
+        .leitor-voz-widget:focus-within .leitor-voz-painel,
+        .leitor-voz-painel.aberto {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .leitor-voz-btn {
+            background: rgba(156, 39, 176, 0.28);
+            border: 1px solid var(--cor-secundaria);
+            color: #ffffff;
+            border-radius: 7px;
+            padding: 5px 9px;
+            font-family: var(--fonte-mono);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .leitor-voz-btn:hover,
+        .leitor-voz-btn.ativo {
+            background: var(--cor-primaria);
+            color: #000000;
+            border-color: var(--cor-primaria);
+            font-weight: 700;
+        }
+
+        .leitor-voz-trigger {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(10, 18, 10, 0.96);
+            border: 2px solid var(--cor-primaria);
+            color: var(--cor-primaria);
+            font-family: var(--fonte-titulo);
+            font-size: 0.64rem;
+            font-weight: 800;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .leitor-voz-trigger:hover,
+        .leitor-voz-trigger.ativo {
+            background: var(--cor-primaria);
+            color: #000000;
+        }
+
+        .trecho-lendo-destaque {
+            outline: 2px solid var(--cor-primaria);
+            background-color: rgba(97, 226, 57, 0.12);
+            border-radius: 6px;
+        }
+
         main {
             width: var(--secao-largura);
             max-width: 1200px;
-            margin: 3rem auto;
+            margin: 2.5rem auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2.5rem;
+            gap: 2.2rem;
             flex-grow: 1;
         }
 
@@ -600,6 +615,7 @@
             text-align: center;
             font-family: var(--fonte-corpo);
             margin-bottom: 0.5rem;
+            max-width: 100%;
         }
 
         .btn-acao-primaria {
@@ -685,8 +701,8 @@
 
         .espaco-container {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 2.2rem;
             width: 100%;
         }
 
@@ -694,9 +710,11 @@
             background-color: rgba(10, 10, 10, 0.85);
             border: 2px solid var(--cor-primaria);
             border-radius: 16px;
-            padding: 2.5rem;
+            padding: 2.2rem;
             backdrop-filter: blur(10px);
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+            width: 100%;
+            max-width: 100%;
         }
 
         .painel-edicao-espaco {
@@ -706,10 +724,11 @@
         .release-card h3, .galeria-section h3, .painel-edicao-espaco h3 {
             font-family: var(--fonte-titulo);
             color: var(--cor-primaria);
-            font-size: 1.4rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.35rem;
+            margin-bottom: 1.4rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 0.5rem;
+            overflow-wrap: break-word;
         }
 
         .release-texto {
@@ -718,12 +737,14 @@
             line-height: 1.8;
             color: var(--texto-principal);
             white-space: pre-line;
+            overflow-wrap: break-word;
         }
 
         .galeria-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             gap: 1.5rem;
+            width: 100%;
         }
 
         .midia-item {
@@ -734,6 +755,7 @@
             display: flex;
             flex-direction: column;
             transition: transform 0.2s ease, border-color 0.2s ease;
+            min-width: 0;
         }
 
         .midia-item:hover {
@@ -768,6 +790,7 @@
             font-size: 0.95rem;
             color: var(--texto-principal);
             text-align: center;
+            overflow-wrap: break-word;
         }
 
         .midia-acoes-edicao {
@@ -790,6 +813,7 @@
 
         .input-padrao {
             width: 100%;
+            max-width: 100%;
             padding: 0.85rem 1rem;
             background-color: rgba(20, 20, 20, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -840,7 +864,7 @@
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 2.5rem;
             text-align: left;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -860,6 +884,7 @@
             line-height: 1.6;
             list-style: none;
             text-align: left;
+            overflow-wrap: break-word;
         }
         .footer-col ul li {
             margin-bottom: 0.5rem;
@@ -927,21 +952,28 @@
         }
 
         @media (max-width: 900px) {
-            :root { --altura-header: 132px; }
-            .novo-cabecalho { flex-direction: column; padding: 12px 20px; gap: 12px; }
+            :root { --altura-header: 128px; }
+            .novo-cabecalho { flex-direction: column; padding: 12px 16px; gap: 10px; }
         }
         @media (max-width: 700px) {
-            :root { --altura-header: 148px; }
-            .novo-cabecalho { padding: 10px 14px; gap: 10px; }
-            .logo-img { height: 40px; }
-            .logo-texto { font-size: 22px; }
-            .logo-texto span.num-um { font-size: 24px; }
-            .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
-            .header-nav a { font-size: 0.9rem; }
-            main { margin-top: 2rem; }
+            :root { --altura-header: 142px; --secao-largura: 94vw; }
+            .novo-cabecalho { padding: 10px 12px; gap: 8px; }
+            .logo-img { height: 38px; }
+            .logo-texto { font-size: 20px; }
+            .logo-texto span.num-um { font-size: 22px; }
+            .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 0.55rem 0.85rem; }
+            .header-nav a { font-size: 0.82rem; letter-spacing: 0.5px; }
+            main { margin: 1.5rem auto; gap: 1.5rem; }
+            .titulo-secao { font-size: 1.75rem; }
+            .subtitulo-secao { font-size: 0.98rem; }
+            .release-card, .galeria-section, .painel-edicao-espaco { padding: 1.25rem; border-radius: 12px; }
+            .release-texto { font-size: 0.98rem; line-height: 1.7; }
+            .galeria-grid { grid-template-columns: 1fr; gap: 1rem; }
             .lb-espaco-nav { width: 38px; height: 38px; font-size: 18px; }
-            #lb-espaco-prev { left: 12px; }
-            #lb-espaco-next { right: 12px; }
+            #lb-espaco-prev { left: 10px; }
+            #lb-espaco-next { right: 10px; }
+            div[vw].enabled { right: 10px !important; }
+            .leitor-voz-widget { right: 10px; }
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -950,7 +982,6 @@
 <body>
     <div id="toast">Aviso</div>
 
-    <!-- LIGHTBOX ZOOM PARA QUALQUER VISITANTE -->
     <div id="lightbox-espaco" class="oculto" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
         <button type="button" id="lb-espaco-fechar" aria-label="Fechar imagem ampliada">&times;</button>
         <button type="button" id="lb-espaco-prev" class="lb-espaco-nav" aria-label="Imagem anterior">&#10094;</button>
@@ -982,31 +1013,22 @@
     </div>
 
     <header class="novo-cabecalho" id="cabecalho-principal">
-        <a href="index.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
+        <a href="inicio.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
             <img src="imgs/logo1.png" alt="Logotipo oficial do 1Quarto Estúdio" class="logo-img" onerror="this.style.display='none'">
             <div class="logo-texto"><span class="num-um">1</span>Quarto Estúdio</div>
         </a>
 
         <nav class="header-nav" aria-label="Menu principal de navegação">
             <ul class="nav-list">
-                <li><a href="index.html">Início</a></li>
+                <li><a href="inicio.html">Início</a></li>
                 <li><a href="portfolio.html">Portfólio</a></li>
-                <li><a href="o-espaco.html" class="ativo">O Espaço</a></li>
+                <li><a href="o-espaco.html" class="ativo" aria-current="page">O Espaço</a></li>
                 <li><a href="localizacao.html">Localização</a></li>
                 <li><a href="contato.html">Contato</a></li>
                 <li><a href="loja.html">Loja</a></li>
             </ul>
         </nav>
     </header>
-
-    <div class="voltar-gaveta-wrapper">
-        <button type="button" id="btn-gaveta-voltar" class="voltar-gaveta-trigger" title="Voltar" aria-label="Voltar para a página ou posição anterior">
-            <span class="voltar-gaveta-label">
-                <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Voltar
-            </span>
-            <span class="voltar-gaveta-sinal" aria-hidden="true">←</span>
-        </button>
-    </div>
 
     <div class="admin-gaveta-wrapper">
         <button type="button" id="btn-alternar-edicao" class="admin-gaveta-trigger" title="Editar Release & Espaço" aria-label="Editar Release e Espaço">
@@ -1024,6 +1046,20 @@
                 <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Sair do Admin
             </span>
         </button>
+    </div>
+
+    <div class="leitor-voz-widget" id="widget-leitor-voz" aria-label="Controle de leitura em voz alta">
+        <button
+            type="button"
+            class="leitor-voz-trigger"
+            id="btn-toggle-leitor-voz"
+            title="Leitura em voz alta"
+            aria-label="Abrir ou fechar opções de leitura em voz alta"
+        >VOZ</button>
+        <div class="leitor-voz-painel" id="painel-leitor-voz" role="region" aria-label="Opções de leitura em voz alta">
+            <button type="button" class="leitor-voz-btn" id="btn-iniciar-voz">Iniciar</button>
+            <button type="button" class="leitor-voz-btn" id="btn-parar-voz">Parar</button>
+        </div>
     </div>
 
     <main>
@@ -1128,19 +1164,18 @@
                 Desenvolvido por 1Quarto Estúdio.
             </div>
 
-            <!-- SELOS VIA PASTA LOCAL imgs/ -->
             <div class="selos-rodape">
                 <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1">
-                    <img src="imgs/selo-wcag.png" alt="WCAG 2.1 A Conforme" />
+                    <img src="imgs/selo-wcag.png" alt="WCAG 2.1 A Conforme" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
                 </a>
                 <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras">
-                    <img src="imgs/selo-vlibras.png" alt="Integrado ao VLibras" />
+                    <img src="imgs/selo-vlibras.png" alt="Integrado ao VLibras" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
                 </a>
                 <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva">
-                    <img src="imgs/selo-cultura-viva.png" alt="Ponto de Cultura Cultura Viva" />
+                    <img src="imgs/selo-cultura-viva.png" alt="Ponto de Cultura Cultura Viva" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
                 </a>
                 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial">
-                    <img src="imgs/selo-cc.png" alt="Creative Commons BY-NC" />
+                    <img src="imgs/selo-cc.png" alt="Creative Commons BY-NC" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
                 </a>
             </div>
         </div>
@@ -1711,8 +1746,171 @@
             mostrarAviso('Campos restaurados no formulário. Clique em Salvar para gravar no banco.');
         });
 
+        (function configurarNavegacaoCabecalho() {
+            const pagAtual = (window.location.pathname.split('/').pop() || 'inicio.html').toLowerCase();
+
+            function chaveDaPagina(href) {
+                const limpo = (href.split('?')[0].split('#')[0].split('/').pop() || 'inicio.html').toLowerCase();
+                return 'scroll_1quarto_' + limpo;
+            }
+
+            function ehMesmaPagina(href) {
+                const limpo = (href.split('?')[0].split('#')[0].split('/').pop() || 'inicio.html').toLowerCase();
+                if (limpo === pagAtual) return true;
+                if ((pagAtual === 'index.html' && limpo === 'inicio.html') || (pagAtual === 'inicio.html' && limpo === 'index.html')) {
+                    return true;
+                }
+                return false;
+            }
+
+            const linksCabecalho = document.querySelectorAll('#cabecalho-principal a[href]');
+            linksCabecalho.forEach((link) => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('mailto:')) return;
+
+                let timerClique = null;
+
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    sessionStorage.setItem('scroll_1quarto_' + pagAtual, String(window.scrollY || window.pageYOffset || 0));
+
+                    if (timerClique) clearTimeout(timerClique);
+                    timerClique = setTimeout(() => {
+                        timerClique = null;
+                        if (ehMesmaPagina(href)) {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        } else {
+                            window.location.href = href;
+                        }
+                    }, 220);
+                });
+
+                link.addEventListener('dblclick', (e) => {
+                    e.preventDefault();
+                    if (timerClique) {
+                        clearTimeout(timerClique);
+                        timerClique = null;
+                    }
+                    sessionStorage.setItem(chaveDaPagina(href), '0');
+                    if (ehMesmaPagina(href)) {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        const separador = href.includes('?') ? '&' : '?';
+                        window.location.href = href + separador + 'topo=1';
+                    }
+                });
+            });
+        })();
+
+        /* LEITURA EM VOZ ALTA ALINHADA AO VLIBRAS SEM SOBREPOSIÇÃO */
+        (function configurarLeitorVozAlinhado() {
+            const widgetVoz = document.getElementById('widget-leitor-voz');
+            const btnToggle = document.getElementById('btn-toggle-leitor-voz');
+            const painel = document.getElementById('painel-leitor-voz');
+            const btnIniciar = document.getElementById('btn-iniciar-voz');
+            const btnParar = document.getElementById('btn-parar-voz');
+
+            if (!widgetVoz || !btnToggle || !painel || !btnIniciar || !btnParar) return;
+
+            function alinharAbaixoDoVLibras() {
+                const vwBtn = document.querySelector('div[vw].enabled [vw-access-button]') || document.querySelector('div[vw].enabled');
+                if (!vwBtn) return;
+
+                const rect = vwBtn.getBoundingClientRect();
+                if (!rect || rect.height === 0) return;
+
+                const tamanho = Math.max(36, Math.min(48, Math.round(rect.width || rect.height || 40)));
+                btnToggle.style.width = tamanho + 'px';
+                btnToggle.style.height = tamanho + 'px';
+                widgetVoz.style.top = Math.round(rect.bottom + 8) + 'px';
+                widgetVoz.style.right = Math.max(8, Math.round(window.innerWidth - rect.right)) + 'px';
+            }
+
+            alinharAbaixoDoVLibras();
+            window.addEventListener('resize', alinharAbaixoDoVLibras, { passive: true });
+            window.addEventListener('load', alinharAbaixoDoVLibras);
+            const obs = new MutationObserver(alinharAbaixoDoVLibras);
+            obs.observe(document.body, { childList: true, subtree: true });
+            setTimeout(() => {
+                alinharAbaixoDoVLibras();
+                obs.disconnect();
+            }, 6000);
+
+            const suportaVoz = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+            let elementoDestacado = null;
+
+            function limparDestaque() {
+                if (elementoDestacado) {
+                    elementoDestacado.classList.remove('trecho-lendo-destaque');
+                    elementoDestacado = null;
+                }
+            }
+
+            function pararFala() {
+                if (suportaVoz) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                }
+                limparDestaque();
+            }
+
+            function falarTexto(texto, alvoVisual = null) {
+                if (!suportaVoz) {
+                    mostrarAviso('Leitura em voz alta não suportada neste navegador.', true);
+                    return;
+                }
+                const limpo = String(texto || '').replace(/\s+/g, ' ').trim();
+                if (!limpo) return;
+
+                pararFala();
+                if (alvoVisual) {
+                    alvoVisual.classList.add('trecho-lendo-destaque');
+                    elementoDestacado = alvoVisual;
+                }
+
+                const fala = new SpeechSynthesisUtterance(limpo);
+                fala.lang = 'pt-BR';
+                fala.rate = 1;
+                fala.onend = limparDestaque;
+                fala.onerror = limparDestaque;
+                window.speechSynthesis.speak(fala);
+            }
+
+            function obterTextoSelecionadoUsuario() {
+                const sel = window.getSelection ? window.getSelection() : null;
+                if (!sel || sel.isCollapsed) return '';
+                return String(sel.toString() || '').trim();
+            }
+
+            widgetVoz.addEventListener('mouseenter', () => {
+                painel.classList.add('aberto');
+                btnToggle.classList.add('ativo');
+            });
+
+            widgetVoz.addEventListener('mouseleave', () => {
+                painel.classList.remove('aberto');
+                btnToggle.classList.remove('ativo');
+            });
+
+            btnToggle.addEventListener('click', () => {
+                const aberto = painel.classList.toggle('aberto');
+                btnToggle.classList.toggle('ativo', aberto);
+            });
+
+            btnIniciar.addEventListener('click', () => {
+                const selecionado = obterTextoSelecionadoUsuario();
+                if (selecionado) {
+                    falarTexto(selecionado);
+                    return;
+                }
+                const mainEl = document.querySelector('main');
+                falarTexto(mainEl ? mainEl.innerText : '', mainEl);
+            });
+
+            btnParar.addEventListener('click', pararFala);
+        })();
+
         (function () {
-            const chaveScroll = 'scroll_1quarto_' + window.location.pathname;
+            const chaveScroll = 'scroll_1quarto_' + (window.location.pathname.split('/').pop() || 'o-espaco.html').toLowerCase();
 
             function obterScrollAtual() {
                 return String(window.scrollY || window.pageYOffset || 0);
@@ -1721,15 +1919,6 @@
             function salvarPosicaoPagina() {
                 sessionStorage.setItem(chaveScroll, obterScrollAtual());
             }
-
-            document.getElementById('btn-gaveta-voltar').addEventListener('click', () => {
-                salvarPosicaoPagina();
-                if (window.history.length > 1 && document.referrer) {
-                    window.history.back();
-                } else {
-                    window.location.href = 'index.html';
-                }
-            });
 
             window.addEventListener('beforeunload', salvarPosicaoPagina);
             document.addEventListener('click', (e) => {
@@ -1752,6 +1941,12 @@
                 ]);
                 renderizarEspaco();
 
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('topo') === '1') {
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    return;
+                }
+
                 const salva = sessionStorage.getItem(chaveScroll);
                 if (salva !== null) {
                     const y = parseInt(salva, 10);
@@ -1765,7 +1960,6 @@
         })();
     </script>
 
-    <!-- VLIBRAS SCRIPT -->
     <div vw class="enabled">
         <div vw-access-button class="active"></div>
         <div vw-plugin-wrapper>

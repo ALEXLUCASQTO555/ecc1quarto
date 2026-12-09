@@ -17,6 +17,7 @@
     <meta property="og:title" content="1Quarto Estúdio - Loja Online" />
     <meta property="og:description" content="Loja oficial do Espaço de Criação Coletiva 1Quarto Estúdio em São Paulo - Zona Sul. Merch independente, beats e produções." />
     <meta property="og:image" content="https://ecc1quarto.com.br/imgs/logo1.png" />
+    <meta property="og:image:secure_url" content="https://ecc1quarto.com.br/imgs/logo1.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="Logotipo oficial do 1Quarto Estúdio" />
     <meta property="og:url" content="https://ecc1quarto.com.br/loja.html" />
@@ -73,6 +74,11 @@
             padding: 0;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
             outline: 3px solid var(--cor-primaria);
             outline-offset: 3px;
@@ -83,14 +89,13 @@
         body {
             padding-top: var(--altura-header);
             background: var(--fundo-gradiente);
-            background-attachment: fixed;
+            background-attachment: scroll;
             min-height: 100vh;
             color: var(--texto-principal);
             display: flex;
             flex-direction: column;
             align-items: center;
             font-family: var(--fonte-titulo);
-            overflow-x: hidden;
         }
 
         .oculto { display: none !important; }
@@ -109,6 +114,8 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.5);
             transition: transform 0.3s ease;
             z-index: 9999;
+            max-width: 92vw;
+            text-align: center;
         }
         #toast.mostrar { transform: translateX(-50%) translateY(0); }
         #toast.erro { background-color: var(--erro); }
@@ -165,7 +172,7 @@
             color: var(--cor-primaria);
         }
 
-        .header-nav { display: flex; align-items: center; }
+        .header-nav { display: flex; align-items: center; max-width: 100%; }
 
         .header-nav .nav-list {
             display: flex;
@@ -207,87 +214,103 @@
             will-change: transform;
         }
 
-        /* GAVETA VOLTAR "←" VERDE NA PONTA ESQUERDA */
-        .voltar-gaveta-wrapper {
-            position: fixed;
-            top: calc(var(--altura-header) + 12px);
-            left: 0;
-            z-index: 950;
-            display: flex;
-            align-items: center;
+        /* VLIBRAS EM CIMA E VOZ ALINHADO LOGO ABAIXO SEM SOBREPOSIÇÃO */
+        div[vw].enabled {
+            position: fixed !important;
+            top: calc(var(--altura-header) + 122px) !important;
+            right: 12px !important;
+            left: auto !important;
+            bottom: auto !important;
+            margin: 0 !important;
+            z-index: 986 !important;
         }
 
-        .voltar-gaveta-trigger {
-            background-color: var(--neon);
-            color: #000000;
+        .leitor-voz-widget {
+            position: fixed;
+            top: calc(var(--altura-header) + 170px);
+            right: 12px;
+            z-index: 985;
+            display: flex;
+            flex-direction: row-reverse;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .leitor-voz-painel {
+            background: rgba(10, 18, 10, 0.96);
             border: 2px solid var(--cor-primaria);
-            border-left: none;
-            border-radius: 0 10px 10px 0;
-            padding: 8px 14px;
-            font-family: var(--fonte-corpo);
+            border-radius: 10px;
+            padding: 6px 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(8px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .leitor-voz-widget:hover .leitor-voz-painel,
+        .leitor-voz-widget:focus-within .leitor-voz-painel,
+        .leitor-voz-painel.aberto {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .leitor-voz-btn {
+            background: rgba(160, 32, 240, 0.28);
+            border: 1px solid var(--cor-secundaria);
+            color: #ffffff;
+            border-radius: 7px;
+            padding: 5px 9px;
+            font-family: var(--fonte-mono);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .leitor-voz-btn:hover,
+        .leitor-voz-btn.ativo {
+            background: var(--cor-primaria);
+            color: #000000;
+            border-color: var(--cor-primaria);
             font-weight: 700;
-            font-size: 1rem;
+        }
+
+        .leitor-voz-trigger {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(10, 18, 10, 0.96);
+            border: 2px solid var(--cor-primaria);
+            color: var(--cor-primaria);
+            font-family: var(--fonte-titulo);
+            font-size: 0.64rem;
+            font-weight: 800;
+            line-height: 1;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0;
-            box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.75), 0 0 10px rgba(0, 255, 51, 0.3);
-            transition: padding 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
-            overflow: hidden;
-            max-width: 340px;
-        }
-
-        .voltar-gaveta-sinal {
-            font-family: var(--fonte-titulo);
-            font-size: 1.35rem;
-            line-height: 1;
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
             justify-content: center;
-            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
         }
 
-        .voltar-gaveta-label {
-            max-width: 0;
-            opacity: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            font-family: var(--fonte-corpo);
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 0.3px;
-            margin-right: 0;
-            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-right 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+        .leitor-voz-trigger:hover,
+        .leitor-voz-trigger.ativo {
+            background: var(--cor-primaria);
+            color: #000000;
         }
 
-        .voltar-gaveta-trigger:hover,
-        .voltar-gaveta-trigger:focus-visible {
-            background-color: #00cc29;
-            padding-left: 18px;
-            box-shadow: 6px 6px 22px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 255, 51, 0.55);
-        }
-
-        .voltar-gaveta-trigger:hover .voltar-gaveta-sinal,
-        .voltar-gaveta-trigger:focus-visible .voltar-gaveta-sinal {
-            transform: translateX(-3px);
-        }
-
-        .voltar-gaveta-trigger:hover .voltar-gaveta-label,
-        .voltar-gaveta-trigger:focus-visible .voltar-gaveta-label {
-            max-width: 260px;
-            opacity: 1;
-            margin-right: 8px;
-        }
-
-        .voltar-gaveta-trigger:hover .btn-logo-anim,
-        .voltar-gaveta-trigger:focus-visible .btn-logo-anim {
-            width: 22px;
-            opacity: 1;
-            filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+        .trecho-lendo-destaque {
+            outline: 2px solid var(--cor-primaria);
+            background-color: rgba(97, 226, 57, 0.12);
+            border-radius: 6px;
         }
 
         /* GAVETA ADMIN "+" VERDE (SÓ APARECE QUANDO LOGADO) */
@@ -422,7 +445,7 @@
 
         .form-grid-loja {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 1.2rem;
             margin-bottom: 1.2rem;
         }
@@ -442,6 +465,7 @@
 
         .input-padrao {
             width: 100%;
+            max-width: 100%;
             padding: 0.8rem 1rem;
             background-color: rgba(20, 20, 20, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -556,6 +580,7 @@
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
             display: flex;
             flex-direction: column;
+            min-width: 0;
             transition: transform 0.3s ease, border-color 0.3s ease;
         }
 
@@ -607,6 +632,7 @@
             color: #ffffff;
             margin-bottom: 0.5rem;
             font-family: var(--fonte-titulo);
+            overflow-wrap: break-word;
         }
 
         .produto-desc {
@@ -615,6 +641,7 @@
             color: var(--texto-secundario);
             margin-bottom: 1.2rem;
             line-height: 1.5;
+            overflow-wrap: break-word;
         }
 
         .produto-preco {
@@ -708,6 +735,7 @@
             line-height: 1.6;
             list-style: none;
             text-align: left;
+            overflow-wrap: break-word;
         }
         .footer-col ul li {
             margin-bottom: 0.5rem;
@@ -770,18 +798,24 @@
         }
 
         @media (max-width: 950px) {
-            :root { --altura-header: 132px; }
-            .novo-cabecalho { flex-direction: column; padding: 12px 20px; gap: 12px; }
+            :root { --altura-header: 128px; }
+            .novo-cabecalho { flex-direction: column; padding: 12px 16px; gap: 10px; }
         }
         @media (max-width: 700px) {
-            :root { --altura-header: 148px; }
-            .novo-cabecalho { padding: 10px 14px; gap: 10px; }
-            .logo-img { height: 40px; }
-            .logo-texto { font-size: 22px; }
-            .logo-texto span.num-um { font-size: 24px; }
-            .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
-            .header-nav a { font-size: 0.9rem; }
-            main { margin-top: 2rem; }
+            :root { --altura-header: 142px; --secao-largura: 94vw; }
+            .novo-cabecalho { padding: 10px 12px; gap: 8px; }
+            .logo-img { height: 38px; }
+            .logo-texto { font-size: 20px; }
+            .logo-texto span.num-um { font-size: 22px; }
+            .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 0.55rem 0.85rem; }
+            .header-nav a { font-size: 0.82rem; letter-spacing: 0.5px; }
+            main { margin: 1.8rem auto; gap: 1.8rem; }
+            .titulo-secao { font-size: 1.75rem; }
+            .subtitulo-secao { font-size: 0.98rem; }
+            .painel-edicao-loja { padding: 1.35rem; border-radius: 12px; }
+            .loja-grid { grid-template-columns: 1fr; gap: 1.35rem; }
+            div[vw].enabled { right: 10px !important; }
+            .leitor-voz-widget { right: 10px; }
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -792,31 +826,36 @@
 
     <!-- CABEÇALHO PADRONIZADO -->
     <header class="novo-cabecalho" id="cabecalho-principal">
-        <a href="index.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
+        <a href="inicio.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
             <img src="imgs/logo1.png" alt="Logotipo oficial do 1Quarto Estúdio" class="logo-img" onerror="this.style.display='none'">
             <div class="logo-texto"><span class="num-um">1</span>Quarto Estúdio</div>
         </a>
 
         <nav class="header-nav" aria-label="Menu principal de navegação">
             <ul class="nav-list">
-                <li><a href="index.html">Início</a></li>
+                <li><a href="inicio.html">Início</a></li>
                 <li><a href="portfolio.html">Portfólio</a></li>
                 <li><a href="o-espaco.html">O Espaço</a></li>
                 <li><a href="localizacao.html">Localização</a></li>
                 <li><a href="contato.html">Contato</a></li>
-                <li><a href="loja.html" class="ativo">Loja</a></li>
+                <li><a href="loja.html" class="ativo" aria-current="page">Loja</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- GAVETA RETRÁTIL "←" VERDE NA PONTA ESQUERDA -->
-    <div class="voltar-gaveta-wrapper">
-        <button type="button" id="btn-gaveta-voltar" class="voltar-gaveta-trigger" title="Voltar" aria-label="Voltar para a página ou posição anterior">
-            <span class="voltar-gaveta-label">
-                <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Voltar
-            </span>
-            <span class="voltar-gaveta-sinal" aria-hidden="true">←</span>
-        </button>
+    <!-- VOZ ALINHADO LOGO ABAIXO DO VLIBRAS -->
+    <div class="leitor-voz-widget" id="widget-leitor-voz" aria-label="Controle de leitura em voz alta">
+        <button
+            type="button"
+            class="leitor-voz-trigger"
+            id="btn-toggle-leitor-voz"
+            title="Leitura em voz alta"
+            aria-label="Abrir ou fechar opções de leitura em voz alta"
+        >VOZ</button>
+        <div class="leitor-voz-painel" id="painel-leitor-voz" role="region" aria-label="Opções de leitura em voz alta">
+            <button type="button" class="leitor-voz-btn" id="btn-iniciar-voz">Iniciar</button>
+            <button type="button" class="leitor-voz-btn" id="btn-parar-voz">Parar</button>
+        </div>
     </div>
 
     <!-- GAVETA RETRÁTIL "+" VERDE (EXIBIDA SOMENTE APÓS LOGIN EM PORTFÓLIO OU O ESPAÇO) -->
@@ -829,7 +868,7 @@
         </button>
     </div>
 
-    <main>
+    <main id="main-content">
         <div>
             <h1 class="titulo-secao">Loja 1Quarto</h1>
             <p class="subtitulo-secao">Adquira itens oficiais do selo, merch independente, beats exclusivos e apoie a cultura da Zona Sul.</p>
@@ -916,7 +955,7 @@
 
         <div class="footer-bottom">
             <div class="footer-brand">
-                <img src="imgs/logo1.png" alt="Logotipo em miniatura do 1Quarto Estúdio" class="footer-logo" width="30" height="30" loading="lazy" />
+                <img src="imgs/logo1.png" alt="Logotipo em miniatura do 1Quarto Estúdio" class="footer-logo" width="30" height="30" loading="lazy" onerror="this.style.display='none'" />
                 <span>1Quarto Estúdio</span>
             </div>
 
@@ -925,19 +964,19 @@
                 Desenvolvido por 1Quarto Estúdio.
             </div>
 
-            <!-- SELOS VIA PASTA LOCAL imgs/ -->
+            <!-- SELOS PRONTOS NA PASTA imgs/ E OCULTOS AUTOMATICAMENTE SE AINDA NÃO HOUVER IMAGEM -->
             <div class="selos-rodape">
                 <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1">
-                    <img src="imgs/selo-wcag.png" alt="WCAG 2.1 A Conforme" />
+                    <img src="imgs/selo-wcag.png" alt="WCAG 2.1 A Conforme" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
                 </a>
                 <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras">
-                    <img src="imgs/selo-vlibras.png" alt="Integrado ao VLibras" />
+                    <img src="imgs/selo-vlibras.png" alt="Integrado ao VLibras" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
                 </a>
                 <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva">
-                    <img src="imgs/selo-cultura-viva.png" alt="Ponto de Cultura Cultura Viva" />
+                    <img src="imgs/selo-cultura-viva.png" alt="Ponto de Cultura Cultura Viva" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
                 </a>
                 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial">
-                    <img src="imgs/selo-cc.png" alt="Creative Commons BY-NC" />
+                    <img src="imgs/selo-cc.png" alt="Creative Commons BY-NC" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
                 </a>
             </div>
         </div>
@@ -1291,28 +1330,101 @@
             }
         });
 
-        // MEMÓRIA DE ROLAGEM ENTRE PÁGINAS E GAVETA "←"
-        (function () {
-            const chaveScroll = 'scroll_1quarto_' + window.location.pathname;
+        /* NAVEGAÇÃO DO CABEÇALHO UNIFICADA (1 CLIQUE MEMORIZADO / CLICAR NA MESMA PÁGINA VAI AO TOPO / 2 CLIQUES VAI AO TOPO E ZERA) */
+        (function configurarNavegacaoCabecalho() {
+            const pagBruta = (window.location.pathname.split('/').pop() || 'loja.html').toLowerCase();
+            const pagAtual = pagBruta === 'inicio.html' ? 'index.html' : pagBruta;
 
-            function obterScrollAtual() {
-                return String(window.scrollY || window.pageYOffset || 0);
+            function normalizarPagina(href) {
+                const limpo = (href.split('?')[0].split('#')[0].split('/').pop() || 'index.html').toLowerCase();
+                return limpo === 'inicio.html' ? 'index.html' : limpo;
             }
+
+            function chaveDaPagina(href) {
+                return 'scroll_1quarto_' + normalizarPagina(href);
+            }
+
+            function ehMesmaPagina(href) {
+                return normalizarPagina(href) === pagAtual;
+            }
+
+            function scrollAtual() {
+                return window.scrollY || window.pageYOffset || 0;
+            }
+
+            function lerAlturaSalva(chave) {
+                const bruto = sessionStorage.getItem(chave);
+                const y = bruto !== null ? parseInt(bruto, 10) : 0;
+                return Number.isNaN(y) || y < 0 ? 0 : y;
+            }
+
+            const linksCabecalho = document.querySelectorAll('#cabecalho-principal a[href]');
+            linksCabecalho.forEach((link) => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('mailto:')) return;
+
+                let timerClique = null;
+
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const posAtual = Math.round(scrollAtual());
+                    if (posAtual > 0) {
+                        sessionStorage.setItem('scroll_1quarto_' + pagAtual, String(posAtual));
+                    }
+
+                    if (timerClique) clearTimeout(timerClique);
+                    timerClique = setTimeout(() => {
+                        timerClique = null;
+                        const chaveDestino = chaveDaPagina(href);
+                        const alturaSalvaDestino = lerAlturaSalva(chaveDestino);
+
+                        if (ehMesmaPagina(href)) {
+                            if (posAtual > 10) {
+                                sessionStorage.setItem(chaveDestino, '0');
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            } else if (alturaSalvaDestino > 10) {
+                                window.scrollTo({ top: alturaSalvaDestino, behavior: 'smooth' });
+                            } else {
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }
+                        } else {
+                            window.location.href = href;
+                        }
+                    }, 220);
+                });
+
+                link.addEventListener('dblclick', (e) => {
+                    e.preventDefault();
+                    if (timerClique) {
+                        clearTimeout(timerClique);
+                        timerClique = null;
+                    }
+                    const chaveDestino = chaveDaPagina(href);
+                    sessionStorage.setItem(chaveDestino, '0');
+                    if (ehMesmaPagina(href)) {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        const separador = href.includes('?') ? '&' : '?';
+                        window.location.href = href + separador + 'topo=1';
+                    }
+                });
+            });
+        })();
+
+        /* MEMÓRIA DE POSIÇÃO DE ROLAGEM DA PÁGINA */
+        (function configurarMemoriaScrollPagina() {
+            const pagBruta = (window.location.pathname.split('/').pop() || 'loja.html').toLowerCase();
+            const pagNormalizada = pagBruta === 'inicio.html' ? 'index.html' : pagBruta;
+            const chaveScroll = 'scroll_1quarto_' + pagNormalizada;
 
             function salvarPosicaoPagina() {
-                sessionStorage.setItem(chaveScroll, obterScrollAtual());
+                const y = Math.round(window.scrollY || window.pageYOffset || 0);
+                sessionStorage.setItem(chaveScroll, String(y));
             }
 
-            document.getElementById('btn-gaveta-voltar').addEventListener('click', () => {
-                salvarPosicaoPagina();
-                if (window.history.length > 1 && document.referrer) {
-                    window.history.back();
-                } else {
-                    window.location.href = 'index.html';
-                }
-            });
-
+            window.addEventListener('scroll', salvarPosicaoPagina, { passive: true });
             window.addEventListener('beforeunload', salvarPosicaoPagina);
+            window.addEventListener('pagehide', salvarPosicaoPagina);
             document.addEventListener('click', (e) => {
                 const link = e.target.closest('a[href]');
                 if (link && !link.target && !link.href.startsWith('mailto:') && !link.href.startsWith('#')) {
@@ -1323,6 +1435,13 @@
             window.addEventListener('DOMContentLoaded', async () => {
                 renderizarProdutosLoja();
                 await verificarSessaoSupabaseLoja();
+
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('topo') === '1') {
+                    sessionStorage.setItem(chaveScroll, '0');
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    return;
+                }
 
                 const salva = sessionStorage.getItem(chaveScroll);
                 if (salva !== null) {
@@ -1335,6 +1454,113 @@
                 }
             });
         })();
+
+        /* LEITURA EM VOZ ALTA ALINHADA AO VLIBRAS SEM SOBREPOSIÇÃO */
+        (function configurarLeitorVozAlinhado() {
+            const widgetVoz = document.getElementById('widget-leitor-voz');
+            const btnToggle = document.getElementById('btn-toggle-leitor-voz');
+            const painel = document.getElementById('painel-leitor-voz');
+            const btnIniciar = document.getElementById('btn-iniciar-voz');
+            const btnParar = document.getElementById('btn-parar-voz');
+
+            if (!widgetVoz || !btnToggle || !painel || !btnIniciar || !btnParar) return;
+
+            function alinharAbaixoDoVLibras() {
+                const vwBtn = document.querySelector('div[vw].enabled [vw-access-button]') || document.querySelector('div[vw].enabled');
+                if (!vwBtn) return;
+
+                const rect = vwBtn.getBoundingClientRect();
+                if (!rect || rect.height === 0) return;
+
+                const tamanho = Math.max(36, Math.min(48, Math.round(rect.width || rect.height || 40)));
+                btnToggle.style.width = tamanho + 'px';
+                btnToggle.style.height = tamanho + 'px';
+                widgetVoz.style.top = Math.round(rect.bottom + 8) + 'px';
+                widgetVoz.style.right = Math.max(8, Math.round(window.innerWidth - rect.right)) + 'px';
+            }
+
+            alinharAbaixoDoVLibras();
+            window.addEventListener('resize', alinharAbaixoDoVLibras, { passive: true });
+            window.addEventListener('load', alinharAbaixoDoVLibras);
+            const obs = new MutationObserver(alinharAbaixoDoVLibras);
+            obs.observe(document.body, { childList: true, subtree: true });
+            setTimeout(() => {
+                alinharAbaixoDoVLibras();
+                obs.disconnect();
+            }, 6000);
+
+            const suportaVoz = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+            let elementoDestacado = null;
+
+            function limparDestaque() {
+                if (elementoDestacado) {
+                    elementoDestacado.classList.remove('trecho-lendo-destaque');
+                    elementoDestacado = null;
+                }
+            }
+
+            function pararFala() {
+                if (suportaVoz) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                }
+                limparDestaque();
+            }
+
+            function falarTexto(texto, alvoVisual = null) {
+                if (!suportaVoz) {
+                    mostrarAviso('Leitura em voz alta não suportada neste navegador.', true);
+                    return;
+                }
+                const limpo = String(texto || '').replace(/\s+/g, ' ').trim();
+                if (!limpo) return;
+
+                pararFala();
+                if (alvoVisual) {
+                    alvoVisual.classList.add('trecho-lendo-destaque');
+                    elementoDestacado = alvoVisual;
+                }
+
+                const fala = new SpeechSynthesisUtterance(limpo);
+                fala.lang = 'pt-BR';
+                fala.rate = 1;
+                fala.onend = limparDestaque;
+                fala.onerror = limparDestaque;
+                window.speechSynthesis.speak(fala);
+            }
+
+            function obterTextoSelecionadoUsuario() {
+                const sel = window.getSelection ? window.getSelection() : null;
+                if (!sel || sel.isCollapsed) return '';
+                return String(sel.toString() || '').trim();
+            }
+
+            widgetVoz.addEventListener('mouseenter', () => {
+                painel.classList.add('aberto');
+                btnToggle.classList.add('ativo');
+            });
+
+            widgetVoz.addEventListener('mouseleave', () => {
+                painel.classList.remove('aberto');
+                btnToggle.classList.remove('ativo');
+            });
+
+            btnToggle.addEventListener('click', () => {
+                const aberto = painel.classList.toggle('aberto');
+                btnToggle.classList.toggle('ativo', aberto);
+            });
+
+            btnIniciar.addEventListener('click', () => {
+                const selecionado = obterTextoSelecionadoUsuario();
+                if (selecionado) {
+                    falarTexto(selecionado);
+                    return;
+                }
+                const mainEl = document.querySelector('main');
+                falarTexto(mainEl ? mainEl.innerText : '', mainEl);
+            });
+
+            btnParar.addEventListener('click', pararFala);
+        })();
     </script>
 
     <!-- VLIBRAS SCRIPT -->
@@ -1346,7 +1572,9 @@
     </div>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
     <script>
-        new window.VLibras.Widget('https://vlibras.gov.br/app');
+        if (window.VLibras) {
+            new window.VLibras.Widget('https://vlibras.gov.br/app');
+        }
     </script>
 </body>
 </html>

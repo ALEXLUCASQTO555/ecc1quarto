@@ -1,803 +1,110 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>1Quarto Estúdio - Início</title>
-    <meta name="description" content="Espaço de Criação Coletiva 1Quarto Estúdio em São Paulo - Zona Sul. Produção musical, audiovisual, cultura periférica e portfólio de artistas independentes." />
-    <meta name="keywords" content="1Quarto Estúdio, 1Quarto, São Paulo - Zona Sul, produção musical, audiovisual, cultura periférica, Ponto de Cultura, artistas independentes" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://ecc1quarto.com.br/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>1Quarto Estúdio</title>
+  <link rel="icon" type="image/png" href="imgs/logo1.png" />
 
-    <!-- FAVICON OFICIAL -->
-    <link rel="icon" type="image/png" href="imgs/logo1.png" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="1Quarto Estúdio" />
+  <meta property="og:title" content="1Quarto Estúdio" />
+  <meta property="og:description" content="Espaço de Criação Coletiva independente em São Paulo - Zona Sul." />
+  <meta property="og:image" content="https://ecc1quarto.com.br/imgs/logo1.png" />
+  <meta property="og:image:secure_url" content="https://ecc1quarto.com.br/imgs/logo1.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:url" content="https://ecc1quarto.com.br/" />
+  <meta property="og:type" content="website" />
 
-    <!-- METADADOS OPEN GRAPH / SEO SOCIAL -->
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="1Quarto Estúdio" />
-    <meta property="og:title" content="1Quarto Estúdio - Espaço de Criação Coletiva" />
-    <meta property="og:description" content="Espaço de Criação Coletiva independente em São Paulo - Zona Sul. Música, audiovisual e cultura periférica." />
-    <meta property="og:image" content="https://ecc1quarto.com.br/imgs/logo1.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Logotipo oficial do 1Quarto Estúdio" />
-    <meta property="og:url" content="https://ecc1quarto.com.br/" />
-    <meta property="og:type" content="website" />
-
-    <!-- TWITTER CARD -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="1Quarto Estúdio - Espaço de Criação Coletiva" />
-    <meta name="twitter:description" content="Espaço de Criação Coletiva independente em São Paulo - Zona Sul. Música, audiovisual e cultura periférica." />
-    <meta name="twitter:image" content="https://ecc1quarto.com.br/imgs/logo1.png" />
-
-    <!-- DADOS ESTRUTURADOS (SCHEMA.ORG / SEO LOCAL) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "1Quarto Estúdio",
-      "alternateName": "Espaço de Criação Coletiva 1Quarto Estúdio",
-      "image": "https://ecc1quarto.com.br/imgs/logo1.png",
-      "@id": "https://ecc1quarto.com.br/",
-      "url": "https://ecc1quarto.com.br/",
-      "telephone": "+5511984215545",
-      "email": "umquarto.audiovisual@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "São Paulo",
-        "addressRegion": "SP",
-        "addressCountry": "BR",
-        "areaServed": "São Paulo - Zona Sul"
-      },
-      "sameAs": [
-        "https://www.instagram.com/1quarto_estudio/",
-        "https://www.youtube.com/@1quartoestudio"
-      ]
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
-    <style>
-        :root {
-            --cor-primaria: #61e239;
-            --cor-secundaria: #a020f0;
-            --fundo-gradiente: linear-gradient(135deg, #000000 0%, #020a05 50%, #002405 100%);
-            --secao-largura: 90vw;
-            --bg-header: rgba(5, 10, 5, 0.94);
-            --altura-header: 82px;
-        }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #000000;
+    }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* ---------------- ACESSIBILIDADE: FOCO POR TECLADO ---------------- */
-        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-            outline: 3px solid var(--cor-primaria);
-            outline-offset: 3px;
-            box-shadow: 0 0 12px rgba(97, 226, 57, 0.6);
-            border-radius: 6px;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
-
-        body {
-            padding-top: var(--altura-header);
-            background: var(--fundo-gradiente);
-            min-height: 100vh;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font-family: 'Orbitron', sans-serif;
-            overflow-x: hidden;
-        }
-
-        section {
-            border-bottom: 2px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 2rem;
-            margin-bottom: 2rem;
-            width: 100%;
-        }
-
-        /* ---------------- CABEÇALHO OTIMIZADO ---------------- */
-        .novo-cabecalho {
-            background-color: var(--bg-header);
-            padding: 15px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--cor-secundaria);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            text-decoration: none;
-        }
-
-        .logo-img {
-            height: 50px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .logo-texto {
-            font-size: 26px;
-            font-weight: 800;
-            color: var(--cor-primaria);
-            text-shadow: 0 0 4px rgba(97, 226, 57, 0.3);
-            letter-spacing: 1px;
-            display: flex;
-            align-items: baseline;
-        }
-
-        .logo-texto span.num-um {
-            font-size: 28px;
-            display: inline-block;
-            transform: scaleX(1.3);
-            margin-right: 4px;
-        }
-
-        .header-nav .nav-list {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .header-nav a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 1rem;
-            letter-spacing: 1px;
-            transition: color 0.25s ease;
-        }
-
-        .header-nav a:hover, .header-nav a.ativo {
-            color: var(--cor-primaria);
-        }
-
-        /* BANNER PRINCIPAL */
-        .banner-section {
-            position: relative;
-            width: 100%;
-            min-height: 78vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 2rem;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-            background-color: #050505;
-            overflow: hidden;
-            padding: 2rem 1rem;
-        }
-
-        .background-frame {
-            position: absolute;
-            inset: 0;
-            background-image: url('imgs/banner1.JPG');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.25;
-            z-index: 0;
-        }
-
-        .modal {
-            position: relative;
-            z-index: 2;
-            background-color: rgba(10, 10, 10, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 12px;
-            padding: 1.8rem 2.5rem;
-            min-height: 355px;
-            width: 90%;
-            max-width: 720px;
-            display: flex;
-            align-items: stretch;
-            justify-content: center;
-            overflow: hidden;
-            box-shadow: 0 0 25px rgba(0, 0, 0, 0.85);
-            text-align: center;
-        }
-
-        .modal-video-bg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .modal::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(5, 5, 5, 0.68);
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .modal-conteudo {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            min-height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-topo {
-            width: 100%;
-            margin-top: auto;
-        }
-
-        .modal h1 {
-            font-size: 1.8rem;
-            color: var(--cor-primaria);
-            margin-bottom: 0.5rem;
-            text-shadow: 0 0 10px rgba(97, 226, 57, 0.35);
-        }
-
-        .modal p {
-            font-size: 1.1rem;
-            color: #eeeeee;
-            font-family: 'Inter', sans-serif;
-            margin-bottom: 0;
-            line-height: 1.5;
-        }
-
-        .botoes-home-wrapper {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(220px, 1fr));
-            gap: 15px;
-            width: 100%;
-            max-width: 560px;
-            margin-top: auto;
-            margin-bottom: 0.15rem;
-            align-items: stretch;
-        }
-
-        .whatsapp-button,
-        .btn-espaco {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            min-height: 50px;
-            padding: 0.85rem 1.5rem;
-            font-size: 0.96rem;
-            font-weight: bold;
-            border: none;
-            border-radius: 12px;
-            text-decoration: none;
-            text-align: center;
-            box-shadow: 0 0 15px rgba(0,0,0,0.4);
-            transition: transform 0.2s ease, background-color 0.2s ease;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .whatsapp-button {
-            color: #000000;
-            background-color: var(--cor-primaria);
-        }
-
-        .whatsapp-button:hover {
-            background-color: #7aff5c;
-            transform: scale(1.02);
-        }
-
-        .btn-espaco {
-            color: #ffffff;
-            background-color: var(--cor-secundaria);
-        }
-
-        .btn-espaco:hover {
-            background-color: #b538ff;
-            transform: scale(1.02);
-        }
-
-        /* GRID UNIFICADO COM DISTÂNCIA VERTICAL E HORIZONTAL PADRONIZADA */
-        .feature-grid {
-            position: relative;
-            width: 100%;
-            margin: 0 auto 2rem auto;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            row-gap: 1.75rem;
-            column-gap: 1.75rem;
-            align-items: stretch;
-            padding: 3rem 2.5rem;
-            z-index: 1;
-            background-color: #050505;
-        }
-
-        .feature-grid::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)),
-                url('imgs/banner2.JPG') center/cover no-repeat;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .feature-grid > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .grid-item {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            text-decoration: none;
-            cursor: pointer;
-            background-color: rgba(16, 16, 16, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
-            will-change: transform;
-            transition: box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-
-        .grid-item:hover {
-            border-color: rgba(97, 226, 57, 0.5);
-            box-shadow: 0 0 22px rgba(97, 226, 57, 0.22);
-        }
-
-        /* ARTE INTEIRA SEM CORTES */
-        .grid-item img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .grid-item .caption {
-            padding: 1.15rem 1rem;
-            text-align: center;
-            margin-top: auto;
-        }
-
-        .grid-item h2,
-        .grid-item h3 {
-            margin: 0;
-            font-size: 1.15rem;
-            color: var(--cor-primaria);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .grid-item {
-                transform: none !important;
-                will-change: auto;
-            }
-        }
-
-        /* RODAPÉ PROPORCIONAL E ELEGANTE */
-        .footer {
-            width: 100%;
-            background: linear-gradient(135deg, #000000 0%, #050505 100%);
-            border-top: 2px solid var(--cor-primaria);
-            padding: 2.5rem 1rem 1.5rem 1rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.2rem;
-        }
-
-        .footer-regiao {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            color: #888888;
-            text-align: center;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-container {
-            width: var(--secao-largura);
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(220px, 1fr));
-            justify-content: center;
-            gap: 2.5rem;
-            text-align: left;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 2rem;
-            align-items: start;
-        }
-
-        .footer-col h4 {
-            color: var(--cor-primaria);
-            font-size: 1.05rem;
-            margin-bottom: 0.8rem;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .footer-col p, .footer-col ul {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            color: #b0b0b0;
-            line-height: 1.6;
-            list-style: none;
-            text-align: left;
-        }
-
-        .footer-col ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-col ul li a {
-            color: #b0b0b0;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .footer-col ul li a:hover {
-            color: var(--cor-primaria);
-        }
-
-        .footer-bottom {
-            width: var(--secao-largura);
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-            text-align: center;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            justify-content: center;
-        }
-
-        .footer-logo {
-            width: 30px;
-            height: 30px;
-            object-fit: contain;
-        }
-
-        .footer-brand span {
-            font-size: 1.2rem;
-            color: var(--cor-primaria);
-            font-weight: bold;
-        }
-
-        .footer-copy {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            color: #888888;
-            line-height: 1.5;
-        }
-
-        .selos-rodape {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            padding-top: 0.5rem;
-        }
-
-        .selos-rodape a {
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .selos-rodape img {
-            height: 36px;
-            width: auto;
-            object-fit: contain;
-            border-radius: 4px;
-            opacity: 0.92;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .selos-rodape img:hover {
-            opacity: 1;
-            transform: scale(1.04);
-        }
-
-        @media (max-width: 950px) {
-            :root { --altura-header: 132px; }
-            .novo-cabecalho {
-                flex-direction: column;
-                padding: 12px 20px;
-                gap: 12px;
-            }
-        }
-
-        @media (max-width: 700px) {
-            :root { --altura-header: 148px; }
-            .feature-grid {
-                grid-template-columns: 1fr;
-                row-gap: 1.5rem;
-                column-gap: 1.5rem;
-                padding: 1.75rem 1rem;
-            }
-            .modal {
-                padding: 1.5rem 1.4rem;
-                min-height: 320px;
-                width: 90%;
-            }
-            .botoes-home-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .header-nav .nav-list {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 0.75rem 1rem;
-            }
-            .footer-container {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    #video-abertura {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      transform: scale(0.92);
+      transform-origin: center center;
+      display: block;
+      background: #000000;
+    }
+  </style>
 </head>
-
 <body>
-    <!-- ACESSIBILIDADE: SKIP LINK -->
-    <a href="#main-content" style="position: absolute; left: -9999px; z-index: 9999; padding: 1em; background: var(--cor-primaria); color: #000; text-decoration: none; font-weight: bold;" onfocus="this.style.left='20px'; this.style.top='20px';" onblur="this.style.left='-9999px';">Pular para o conteúdo principal</a>
+  <video
+    id="video-abertura"
+    playsinline
+    muted
+    autoplay
+    preload="auto"
+  >
+    <source src="imgs/abertura-logo.mp4.mp4" type="video/mp4">
+    <source src="https://raw.githubusercontent.com/ALEXLUCASQTO555/ecc1quarto/main/imgs/abertura-logo.mp4.mp4" type="video/mp4">
+  </video>
 
-    <!-- CABEÇALHO DA HOME INTEGRADO -->
-    <header class="novo-cabecalho" id="cabecalho-principal">
-        <a href="index.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
-            <img src="imgs/logo1.png" alt="Logotipo oficial do 1Quarto Estúdio" class="logo-img" width="50" height="50" onerror="this.style.display='none'">
-            <div class="logo-texto"><span class="num-um">1</span>Quarto Estúdio</div>
-        </a>
+  <script>
+    (function () {
+      const video = document.getElementById('video-abertura');
+      const DURACAO_FINAL = 1.5;
+      let indo = false;
+      let posicionado = false;
 
-        <nav class="header-nav" aria-label="Menu principal de navegação">
-            <ul class="nav-list">
-                <li><a href="index.html" class="ativo" aria-current="page">Início</a></li>
-                <li><a href="portfolio.html">Portfólio</a></li>
-                <li><a href="o-espaco.html">O Espaço</a></li>
-                <li><a href="localizacao.html">Localização</a></li>
-                <li><a href="contato.html">Contato</a></li>
-                <li><a href="loja.html">Loja</a></li>
-            </ul>
-        </nav>
-    </header>
+      function irParaInicio() {
+        if (indo) return;
+        indo = true;
+        window.location.replace('inicio.html');
+      }
 
-    <main id="main-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      function iniciarTrechoFinal() {
+        if (!video || posicionado) return;
+        const duracao = video.duration;
+        if (!Number.isFinite(duracao) || duracao <= 0) return;
 
-        <!-- BANNER COM O TEXTO ORIGINAL E VÍDEO DE FUNDO NA CAIXA -->
-        <section class="banner-section" id="home">
-            <div class="background-frame"></div>
-            <div class="modal">
-                <video class="modal-video-bg" autoplay loop muted playsinline preload="metadata" aria-hidden="true">
-                    <source src="https://res.cloudinary.com/wv2y4smk/video/upload/v1796176529/video1.mp4" type="video/mp4" />
-                </video>
-                <div class="modal-conteudo">
-                    <div class="modal-topo">
-                        <h1>Bem vindo ao</h1>
-                        <p>Espaço de Criação Coletiva 1Quarto Estúdio.</p>
-                    </div>
+        posicionado = true;
+        const pontoInicial = Math.max(0, duracao - DURACAO_FINAL);
 
-                    <div class="botoes-home-wrapper">
-                        <a href="https://wa.me/5511984215545" target="_blank" rel="noopener noreferrer" class="whatsapp-button" aria-label="Fale Conosco no WhatsApp oficial em nova aba">
-                            💬 Fale Conosco
-                        </a>
-                        <a href="o-espaco.html" class="btn-espaco" aria-label="Conhecer a página O Espaço">
-                            &nbsp;&nbsp;🏛️ Conhecer O Espaço&nbsp;&nbsp;
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+        const tocar = () => {
+          const p = video.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => setTimeout(irParaInicio, 1500));
+          }
+        };
 
-        <!-- GRID UNIFICADO COM TODOS OS 6 BANNERS NA MESMA ÁREA -->
-        <section class="feature-grid" id="portfolio">
-            <a href="o-espaco.html" class="grid-item" aria-label="Tudo que a arte permitir - Conhecer o espaço">
-                <img src="imgs/oquefazemos.png" alt="O que fazemos?" onerror="this.src='imgs/banner2.JPG'" />
-                <div class="caption">
-                    <h2>Tudo que a arte permitir</h2>
-                </div>
-            </a>
+        try {
+          video.currentTime = pontoInicial;
+        } catch (_) {}
 
-            <a href="portfolio.html?cat=musicas" class="grid-item" aria-label="Sonoridade imersiva para qualquer gênero - Ver portfólio de músicas">
-                <img src="imgs/musicas.png" alt="Música" onerror="this.src='imgs/banner2.JPG'" />
-                <div class="caption">
-                    <h2>Sonoridade imersiva para qualquer gênero</h2>
-                </div>
-            </a>
+        video.addEventListener('seeked', tocar, { once: true });
+        setTimeout(tocar, 200);
+      }
 
-            <a href="portfolio.html?cat=audiovisual" class="grid-item" aria-label="Cenas criativas, impacto garantido - Ver portfólio de audiovisual">
-                <img src="imgs/audiovisual.png" alt="Audiovisual" onerror="this.src='imgs/artesvisuais.png'" />
-                <div class="caption">
-                    <h2>Cenas criativas, impacto garantido</h2>
-                </div>
-            </a>
+      if (video) {
+        video.addEventListener('loadedmetadata', iniciarTrechoFinal);
+        video.addEventListener('durationchange', iniciarTrechoFinal);
+        video.addEventListener('ended', irParaInicio);
+        video.addEventListener('error', () => setTimeout(irParaInicio, 400));
 
-            <a href="portfolio.html?cat=projetos" class="grid-item" aria-label="Sua ideia, nossa execução - Ver projetos">
-                <img src="imgs/projetos.png" alt="Projetos" onerror="this.src='imgs/lives.png'" />
-                <div class="caption">
-                    <h2>Sua ideia, nossa execução.</h2>
-                </div>
-            </a>
-
-            <a href="portfolio.html?modo=artista" class="grid-item" aria-label="Acompanhe os trabalhos - Conhecer nossos artistas e criativos">
-                <img src="imgs/artistas.png" alt="Artistas" onerror="this.src='imgs/banner3.JPG'" />
-                <div class="caption">
-                    <h2>Acompanhe os trabalhos</h2>
-                </div>
-            </a>
-
-            <a href="https://wa.me/5511984215545" target="_blank" rel="noopener noreferrer" class="grid-item" aria-label="Dá um salve no Whats - Fale com a gente no WhatsApp em nova aba">
-                <img src="imgs/faleconosco.png" alt="Fale Conosco" onerror="this.src='imgs/banner3.JPG'" />
-                <div class="caption">
-                    <h2>Dá um salve no Whats</h2>
-                </div>
-            </a>
-        </section>
-
-    </main>
-
-    <!-- RODAPÉ INSTITUCIONAL E ESTRUTURADO -->
-    <footer class="footer">
-        <div class="footer-regiao">São Paulo - Zona Sul</div>
-
-        <div class="footer-container">
-            <div class="footer-col">
-                <h4>1Quarto Estúdio</h4>
-                <p>Espaço de Criação Coletiva independente. Fomento à arte, música, audiovisual e cultura periférica com rigor técnico e autonomia criativa.</p>
-            </div>
-
-            <div class="footer-col">
-                <h4>Canais & Contato</h4>
-                <ul>
-                    <li>E-mail: <a href="mailto:umquarto.audiovisual@gmail.com">umquarto.audiovisual@gmail.com</a></li>
-                    <li><a href="https://www.instagram.com/1quarto_estudio/" target="_blank" rel="noopener noreferrer">Instagram: @1quarto_estudio</a></li>
-                    <li><a href="https://www.youtube.com/@1quartoestudio" target="_blank" rel="noopener noreferrer">Canal no YouTube</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div class="footer-brand">
-                <img src="imgs/logo1.png" alt="Logotipo em miniatura do 1Quarto Estúdio" class="footer-logo" width="30" height="30" onerror="this.style.display='none'" />
-                <span>1Quarto Estúdio</span>
-            </div>
-
-            <div class="footer-copy">
-                &copy; 2026 1Quarto Estúdio. Todos os direitos reservados.<br>
-                Desenvolvido por 1Quarto Estúdio.
-            </div>
-
-            <!-- SELOS CARREGADOS DA PASTA LOCAL imgs/ -->
-            <div class="selos-rodape">
-                <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1">
-                    <img src="imgs/selo-wcag.png" alt="WCAG 2.1 A Conforme" />
-                </a>
-                <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer" aria-label="Selo de integração com a ferramenta VLibras">
-                    <img src="imgs/selo-vlibras.png" alt="Integrado ao VLibras" />
-                </a>
-                <a href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Selo Ponto de Cultura e Rede Cultura Viva">
-                    <img src="imgs/selo-cultura-viva.png" alt="Ponto de Cultura Cultura Viva" />
-                </a>
-                <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licença Creative Commons Atribuição NãoComercial">
-                    <img src="imgs/selo-cc.png" alt="Creative Commons BY-NC" />
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- VLIBRAS SCRIPT -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div class="plugin-wrapper"></div>
-        </div>
-    </div>
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>
-        if (window.VLibras) {
-            new window.VLibras.Widget('https://vlibras.gov.br/app');
+        if (video.readyState >= 1) {
+          iniciarTrechoFinal();
         }
+      }
 
-        (function sincronizarAlturaHeader() {
-            const header = document.getElementById('cabecalho-principal');
-            if (!header) return;
-
-            function atualizarVariavelHeader() {
-                const altura = header.offsetHeight;
-                if (altura > 0) {
-                    document.documentElement.style.setProperty('--altura-header', altura + 'px');
-                }
-            }
-
-            atualizarVariavelHeader();
-            window.addEventListener('resize', atualizarVariavelHeader, { passive: true });
-            if (window.ResizeObserver) {
-                new ResizeObserver(atualizarVariavelHeader).observe(header);
-            }
-        })();
-
-        // Monta vindo das laterais ao descer; não desmonta ao subir e rearma ao sair da tela ou voltar ao topo
-        (function () {
-            const prefereReduzido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const banners = Array.from(document.querySelectorAll('.feature-grid .grid-item'));
-            if (!banners.length || prefereReduzido) return;
-
-            const picoMontagem = new Array(banners.length).fill(0);
-            let agendado = false;
-
-            function atualizarMovimento() {
-                agendado = false;
-                const alturaTela = window.innerHeight || document.documentElement.clientHeight;
-                const larguraTela = window.innerWidth || document.documentElement.clientWidth;
-                const scrollY = window.scrollY || window.pageYOffset || 0;
-                const isMobile = larguraTela <= 700;
-                const alcance = isMobile ? Math.min(larguraTela * 0.22, 110) : Math.min(larguraTela * 0.26, 320);
-
-                banners.forEach((banner, idx) => {
-                    const rect = banner.getBoundingClientRect();
-
-                    const saiuPorBaixo = rect.top >= alturaTela * 0.90;
-                    const saiuPorCima = rect.bottom < -40;
-                    const noTopoComPrimeiro = idx === 0 && scrollY <= 50;
-
-                    if (saiuPorBaixo || saiuPorCima || noTopoComPrimeiro) {
-                        picoMontagem[idx] = 0;
-                    } else {
-                        const inicio = alturaTela * 0.92;
-                        const fim = alturaTela * 0.45;
-                        let progressoAtual = (inicio - rect.top) / (inicio - fim);
-                        if (progressoAtual < 0) progressoAtual = 0;
-                        if (progressoAtual > 1) progressoAtual = 1;
-
-                        if (progressoAtual > picoMontagem[idx]) {
-                            picoMontagem[idx] = progressoAtual;
-                        }
-                    }
-
-                    const suavizado = 1 - Math.pow(1 - picoMontagem[idx], 2.4);
-                    const restante = 1 - suavizado;
-                    const direcao = idx % 2 === 0 ? -1 : 1;
-                    const deslocamentoX = direcao * alcance * restante;
-
-                    banner.style.transform = `translate3d(${deslocamentoX.toFixed(2)}px, 0, 0)`;
-                });
-            }
-
-            function solicitarAtualizacao() {
-                if (!agendado) {
-                    agendado = true;
-                    window.requestAnimationFrame(atualizarMovimento);
-                }
-            }
-
-            window.addEventListener('scroll', solicitarAtualizacao, { passive: true });
-            window.addEventListener('resize', solicitarAtualizacao, { passive: true });
-            atualizarMovimento();
-        })();
-    </script>
+      setTimeout(irParaInicio, 6000);
+    })();
+  </script>
 </body>
 </html>
