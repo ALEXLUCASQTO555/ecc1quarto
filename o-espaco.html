@@ -102,36 +102,6 @@
         #toast.mostrar { transform: translateX(-50%) translateY(0); }
         #toast.erro { background-color: var(--erro); }
 
-        #modal-login {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(5px);
-            z-index: 3000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .login-box {
-            background-color: var(--bg-card);
-            padding: 35px;
-            border-radius: 12px;
-            border: 2px solid var(--roxo);
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            text-align: center;
-        }
-
-        .login-box h3 {
-            font-family: var(--fonte-titulo);
-            color: var(--cor-primaria);
-            margin-bottom: 20px;
-            font-size: 1.3rem;
-        }
-
         #lightbox-espaco {
             position: fixed;
             inset: 0;
@@ -980,6 +950,7 @@
 </head>
 
 <body>
+    <script src="abertura.js"></script>
     <div id="toast">Aviso</div>
 
     <div id="lightbox-espaco" class="oculto" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
@@ -988,28 +959,6 @@
         <img id="lb-espaco-img" src="" alt="Imagem ampliada do 1Quarto Estúdio" />
         <button type="button" id="lb-espaco-next" class="lb-espaco-nav" aria-label="Próxima imagem">&#10095;</button>
         <div id="lb-espaco-legenda"></div>
-    </div>
-
-    <div id="modal-login" class="oculto">
-        <div class="login-box">
-            <h3>Área Restrita - Admin</h3>
-            <div class="grupo-form">
-                <label for="login-user">E-mail do Admin</label>
-                <input type="email" id="login-user" class="input-padrao" placeholder="umquarto.audiovisual@gmail.com">
-            </div>
-            <div class="grupo-form">
-                <label for="login-pass">Senha</label>
-                <input type="password" id="login-pass" class="input-padrao" placeholder="••••••••">
-            </div>
-            <div style="display: flex; gap: 10px; margin-top: 20px;">
-                <button type="button" id="btn-cancelar-login" class="btn-acao-roxa" style="flex: 1;">
-                    <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Cancelar
-                </button>
-                <button type="button" id="btn-efetuar-login" class="btn-acao-primaria" style="flex: 1;">
-                    <img src="imgs/logo1.png" class="btn-logo-anim" alt=""> Entrar
-                </button>
-            </div>
-        </div>
     </div>
 
     <header class="novo-cabecalho" id="cabecalho-principal">
@@ -1030,7 +979,8 @@
         </nav>
     </header>
 
-    <div class="admin-gaveta-wrapper">
+    <!-- GAVETA "+" (SÓ APARECE QUANDO LOGADO VIA PORTFÓLIO) -->
+    <div id="wrapper-gaveta-editar-espaco" class="admin-gaveta-wrapper oculto">
         <button type="button" id="btn-alternar-edicao" class="admin-gaveta-trigger" title="Editar Release & Espaço" aria-label="Editar Release e Espaço">
             <span class="admin-gaveta-sinal" aria-hidden="true">+</span>
             <span class="admin-gaveta-label">
@@ -1257,51 +1207,76 @@
             setTimeout(() => toast.classList.remove('mostrar'), 4200);
         }
 
+        function possuiTokenSupabaseNoStorage() {
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const chave = localStorage.key(i);
+                    if (chave && chave.startsWith('sb-') && chave.endsWith('-auth-token')) {
+                        const bruto = localStorage.getItem(chave);
+                        if (bruto) {
+                            const parsed = JSON.parse(bruto);
+                            if (parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token))) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            } catch {}
+            return false;
+        }
+
         function estaLogadoAdmin() {
-            return usuarioLogado;
+            if (typeof window.verificarSessaoAdminExterna === 'function') {
+                return Boolean(window.verificarSessaoAdminExterna());
+            }
+            if (usuarioLogado || possuiTokenSupabaseNoStorage()) {
+                return true;
+            }
+            return sessionStorage.getItem('admin_logado') === 'true' || localStorage.getItem('admin_1quarto_sessao') === 'ativo';
         }
 
         async function sincronizarSessaoSupabase() {
+            usuarioLogado = possuiTokenSupabaseNoStorage();
+            atualizarControlesSessao();
+
             if (!db) {
-                usuarioLogado = false;
-                atualizarControlesSessao();
+                renderizarGaleriaEspaco();
                 return;
             }
             try {
                 const { data } = await db.auth.getSession();
-                usuarioLogado = Boolean(data && data.session);
+                usuarioLogado = Boolean(data && data.session) || possuiTokenSupabaseNoStorage();
             } catch (e) {
-                usuarioLogado = false;
+                usuarioLogado = possuiTokenSupabaseNoStorage();
             }
             atualizarControlesSessao();
             renderizarGaleriaEspaco();
-        }
 
-        function abrirModalLogin() {
-            const modal = document.getElementById('modal-login');
-            modal.classList.remove('oculto');
-            setTimeout(() => document.getElementById('login-user').focus(), 50);
-        }
-
-        function fecharModalLogin() {
-            document.getElementById('modal-login').classList.add('oculto');
-            document.getElementById('login-user').value = '';
-            document.getElementById('login-pass').value = '';
+            db.auth.onAuthStateChange((_event, session) => {
+                usuarioLogado = Boolean(session) || possuiTokenSupabaseNoStorage();
+                atualizarControlesSessao();
+                renderizarGaleriaEspaco();
+            });
         }
 
         function atualizarControlesSessao() {
+            const wrapperEditar = document.getElementById('wrapper-gaveta-editar-espaco');
             const wrapperSair = document.getElementById('wrapper-gaveta-sair-admin');
             const painel = document.getElementById('painel-edicao');
             const barraVoltar = document.getElementById('barra-voltar-edicao');
+
             if (estaLogadoAdmin()) {
+                wrapperEditar.classList.remove('oculto');
                 wrapperSair.classList.remove('oculto');
                 if (modoEdicaoAtivo) {
                     painel.classList.remove('oculto');
                     barraVoltar.classList.remove('oculto');
                 } else {
+                    painel.classList.add('oculto');
                     barraVoltar.classList.add('oculto');
                 }
             } else {
+                wrapperEditar.classList.add('oculto');
                 wrapperSair.classList.add('oculto');
                 painel.classList.add('oculto');
                 barraVoltar.classList.add('oculto');
@@ -1320,6 +1295,10 @@
             if (db) {
                 try { await db.auth.signOut(); } catch (e) {}
             }
+            try {
+                sessionStorage.removeItem('admin_logado');
+                localStorage.removeItem('admin_1quarto_sessao');
+            } catch (e) {}
             usuarioLogado = false;
             modoEdicaoAtivo = false;
             atualizarControlesSessao();
@@ -1514,22 +1493,24 @@
         }
 
         window.removerMidiaEspaco = async function(id) {
-            if (!estaLogadoAdmin()) return mostrarAviso('Faça login como ADM primeiro.', true);
+            if (!estaLogadoAdmin()) return mostrarAviso('Acesso restrito ao modo administrativo.', true);
             const alvo = estadoEspaco.midias.find(m => m.id === id);
 
-            const { error } = await db.from('espaco_midias').delete().eq('id', id);
-            if (error) {
-                return mostrarAviso('Erro ao excluir item: ' + error.message, true);
-            }
+            if (db) {
+                const { error } = await db.from('espaco_midias').delete().eq('id', id);
+                if (error) {
+                    return mostrarAviso('Erro ao excluir item: ' + error.message, true);
+                }
 
-            if (alvo && alvo.tipo === 'pdf' && alvo.public_id) {
-                await db.storage.from(BUCKET_PDFS).remove([alvo.public_id]);
+                if (alvo && alvo.tipo === 'pdf' && alvo.public_id) {
+                    await db.storage.from(BUCKET_PDFS).remove([alvo.public_id]);
+                }
             }
 
             estadoEspaco.midias = estadoEspaco.midias.filter(m => m.id !== id);
             salvarCacheEspaco();
             renderizarGaleriaEspaco();
-            mostrarAviso('Item excluído da nuvem.');
+            mostrarAviso('Item excluído.');
         };
 
         function atualizarStatusArquivos(mensagemErro = '') {
@@ -1550,13 +1531,12 @@
         }
 
         function abrirPainelEdicao() {
+            if (!estaLogadoAdmin()) return;
             modoEdicaoAtivo = true;
             document.getElementById('inp-subtitulo-espaco').value = estadoEspaco.subtitulo;
             document.getElementById('inp-titulo-release').value = estadoEspaco.tituloRelease;
             document.getElementById('inp-texto-release').value = estadoEspaco.textoRelease;
             atualizarStatusArquivos();
-            document.getElementById('painel-edicao').classList.remove('oculto');
-            document.getElementById('barra-voltar-edicao').classList.remove('oculto');
             atualizarControlesSessao();
             renderizarGaleriaEspaco();
         }
@@ -1565,53 +1545,25 @@
             if (!estaLogadoAdmin() && db) {
                 try {
                     const { data } = await db.auth.getSession();
-                    usuarioLogado = Boolean(data && data.session);
+                    usuarioLogado = Boolean(data && data.session) || possuiTokenSupabaseNoStorage();
                 } catch (e) {
-                    usuarioLogado = false;
+                    usuarioLogado = possuiTokenSupabaseNoStorage();
                 }
             }
 
-            if (estaLogadoAdmin()) {
-                if (modoEdicaoAtivo) {
-                    fecharPainelEdicao();
-                } else {
-                    abrirPainelEdicao();
-                }
+            if (!estaLogadoAdmin()) {
+                atualizarControlesSessao();
+                return;
+            }
+
+            if (modoEdicaoAtivo) {
+                fecharPainelEdicao();
             } else {
-                abrirModalLogin();
+                abrirPainelEdicao();
             }
         });
 
         document.getElementById('btn-voltar-edicao-espaco').addEventListener('click', fecharPainelEdicao);
-        document.getElementById('btn-cancelar-login').addEventListener('click', fecharModalLogin);
-
-        document.getElementById('login-pass').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') document.getElementById('btn-efetuar-login').click();
-        });
-
-        document.getElementById('btn-efetuar-login').addEventListener('click', async () => {
-            if (!db) {
-                return mostrarAviso('Biblioteca do Supabase não carregou. Verifique sua conexão.', true);
-            }
-            const email = document.getElementById('login-user').value.trim();
-            const password = document.getElementById('login-pass').value.trim();
-
-            if (!email || !password) {
-                return mostrarAviso('Informe e-mail e senha cadastrados no Supabase Auth.', true);
-            }
-
-            const { data, error } = await db.auth.signInWithPassword({ email, password });
-            if (error || !data.session) {
-                return mostrarAviso('Falha no login: verifique e-mail e senha.', true);
-            }
-
-            usuarioLogado = true;
-            fecharModalLogin();
-            atualizarControlesSessao();
-            mostrarAviso('Login efetuado com sucesso!');
-            abrirPainelEdicao();
-        });
-
         document.getElementById('btn-gaveta-sair-admin').addEventListener('click', encerrarSessaoAdmin);
 
         document.getElementById('inp-arquivo-midia').addEventListener('change', e => {
@@ -1620,7 +1572,7 @@
         });
 
         document.getElementById('btn-salvar-espaco').addEventListener('click', async () => {
-            if (!estaLogadoAdmin()) return mostrarAviso('Acesso restrito ao ADM.', true);
+            if (!estaLogadoAdmin()) return mostrarAviso('Acesso restrito ao modo administrativo.', true);
             if (!db) return mostrarAviso('Supabase indisponível no momento.', true);
 
             const btnSalvar = document.getElementById('btn-salvar-espaco');
@@ -1739,11 +1691,17 @@
         });
 
         document.getElementById('btn-restaurar-espaco').addEventListener('click', async () => {
-            if (!estaLogadoAdmin()) return mostrarAviso('Acesso restrito ao ADM.', true);
+            if (!estaLogadoAdmin()) return mostrarAviso('Acesso restrito ao modo administrativo.', true);
             document.getElementById('inp-subtitulo-espaco').value = dadosPadraoEspaco.subtitulo;
             document.getElementById('inp-titulo-release').value = dadosPadraoEspaco.tituloRelease;
             document.getElementById('inp-texto-release').value = dadosPadraoEspaco.textoRelease;
             mostrarAviso('Campos restaurados no formulário. Clique em Salvar para gravar no banco.');
+        });
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'admin_1quarto_sessao' || (e.key && e.key.startsWith('sb-'))) {
+                sincronizarSessaoSupabase();
+            }
         });
 
         (function configurarNavegacaoCabecalho() {

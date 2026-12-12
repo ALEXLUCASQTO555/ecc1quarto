@@ -423,6 +423,124 @@
             margin-bottom: 1.5rem;
         }
 
+        /* BARRA DE PESQUISA IGUAL À DO PORTFÓLIO */
+        .barra-pesquisa-wrapper {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .barra-pesquisa-box {
+            display: flex;
+            align-items: center;
+            background-color: rgba(10, 18, 10, 0.92);
+            border: 2px solid var(--roxo);
+            border-radius: 10px;
+            padding: 4px 12px 4px 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .barra-pesquisa-box:focus-within {
+            border-color: var(--neon);
+            box-shadow: 0 0 15px rgba(0, 255, 51, 0.28);
+        }
+
+        .barra-pesquisa-icone {
+            color: var(--neon);
+            font-size: 1.15rem;
+            margin-right: 10px;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        #inp-pesquisa-loja {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--texto-principal);
+            font-family: var(--fonte-corpo);
+            font-size: 1rem;
+            padding: 10px 6px;
+            min-width: 0;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        #inp-pesquisa-loja::-webkit-search-decoration,
+        #inp-pesquisa-loja::-webkit-search-cancel-button,
+        #inp-pesquisa-loja::-webkit-search-results-button,
+        #inp-pesquisa-loja::-webkit-search-results-decoration {
+            -webkit-appearance: none;
+            appearance: none;
+            display: none;
+        }
+
+        #inp-pesquisa-loja::-ms-clear,
+        #inp-pesquisa-loja::-ms-reveal {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        #inp-pesquisa-loja:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        #inp-pesquisa-loja::placeholder {
+            color: #a3b3a3;
+        }
+
+        .btn-limpar-pesquisa {
+            background: rgba(156, 39, 176, 0.3);
+            color: #ffffff;
+            border: 1px solid var(--roxo);
+            border-radius: 6px;
+            width: 32px;
+            height: 32px;
+            font-size: 1.15rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-limpar-pesquisa:hover,
+        .btn-limpar-pesquisa:focus-visible {
+            background-color: var(--neon);
+            color: #000000;
+            border-color: var(--neon);
+        }
+
+        .status-pesquisa {
+            font-family: var(--fonte-mono);
+            font-size: 0.85rem;
+            color: #c2d1c2;
+            text-align: center;
+            min-height: 1.2rem;
+        }
+
+        .estado-vazio-busca {
+            grid-column: 1 / -1;
+            background-color: var(--bg-card);
+            border: 1px solid var(--roxo);
+            border-radius: 10px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--fonte-mono);
+        }
+
         /* PAINEL DE EDIÇÃO DA LOJA (SÓ ACESSÍVEL QUANDO LOGADO) */
         .painel-edicao-loja {
             width: 100%;
@@ -822,6 +940,7 @@
 </head>
 
 <body>
+    <script src="abertura.js"></script>
     <div id="toast">Aviso</div>
 
     <!-- CABEÇALHO PADRONIZADO -->
@@ -872,6 +991,27 @@
         <div>
             <h1 class="titulo-secao">Loja 1Quarto</h1>
             <p class="subtitulo-secao">Adquira itens oficiais do selo, merch independente, beats exclusivos e apoie a cultura da Zona Sul.</p>
+        </div>
+
+        <div class="barra-pesquisa-wrapper">
+            <div class="barra-pesquisa-box">
+                <span class="barra-pesquisa-icone" aria-hidden="true">⌕</span>
+                <label for="inp-pesquisa-loja" class="oculto">Buscar produtos na loja por nome, categoria ou descrição</label>
+                <input
+                    type="search"
+                    id="inp-pesquisa-loja"
+                    placeholder="Buscar produto, vestuário, álbum, beat ou palavra-chave..."
+                    autocomplete="off"
+                >
+                <button
+                    type="button"
+                    id="btn-limpar-pesquisa-loja"
+                    class="btn-limpar-pesquisa oculto"
+                    title="Limpar pesquisa"
+                    aria-label="Limpar pesquisa"
+                >&times;</button>
+            </div>
+            <p id="status-pesquisa-loja" class="status-pesquisa" aria-live="polite"></p>
         </div>
 
         <!-- PAINEL DE ALIMENTAÇÃO / EDIÇÃO (LIBERADO APENAS QUANDO LOGADO) -->
@@ -1047,6 +1187,7 @@
         }
 
         let produtosLoja = carregarProdutosIniciais();
+        let termoPesquisaLoja = '';
         let painelEdicaoAberto = false;
         let imagemUploadDataUrl = '';
         let sessaoSupabaseLojaAtiva = false;
@@ -1081,6 +1222,54 @@
             toast.className = isErro ? 'erro mostrar' : 'mostrar';
             setTimeout(() => toast.classList.remove('mostrar'), 3500);
         }
+
+        function normalizarTextoBusca(texto) {
+            return String(texto || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function produtoCorrespondePesquisa(prod, termo) {
+            const termoLimpo = normalizarTextoBusca(termo);
+            if (!termoLimpo) return true;
+
+            const baseBusca = normalizarTextoBusca(
+                [prod.titulo, prod.tag, prod.desc, prod.preco].filter(Boolean).join(' ')
+            );
+
+            const palavras = termoLimpo.split(/\s+/).filter(Boolean);
+            return palavras.every((palavra) => baseBusca.includes(palavra));
+        }
+
+        function atualizarStatusPesquisaLoja(totalFiltrado) {
+            const inpPesquisa = document.getElementById('inp-pesquisa-loja');
+            const btnLimpar = document.getElementById('btn-limpar-pesquisa-loja');
+            const statusEl = document.getElementById('status-pesquisa-loja');
+            if (!inpPesquisa || !btnLimpar || !statusEl) return;
+
+            const temTexto = Boolean(inpPesquisa.value.trim());
+            btnLimpar.classList.toggle('oculto', !temTexto);
+
+            if (!temTexto) {
+                statusEl.textContent = `${totalFiltrado} ${totalFiltrado === 1 ? 'produto exibido' : 'produtos exibidos'}`;
+            } else {
+                statusEl.textContent = `${totalFiltrado} ${totalFiltrado === 1 ? 'resultado encontrado' : 'resultados encontrados'} para "${inpPesquisa.value.trim()}"`;
+            }
+        }
+
+        window.limparPesquisaLoja = function() {
+            const inpPesquisa = document.getElementById('inp-pesquisa-loja');
+            termoPesquisaLoja = '';
+            if (inpPesquisa) {
+                inpPesquisa.value = '';
+                renderizarProdutosLoja();
+                inpPesquisa.focus();
+            } else {
+                renderizarProdutosLoja();
+            }
+        };
 
         function possuiTokenSupabaseNoStorage() {
             try {
@@ -1177,7 +1366,27 @@
             const fragment = document.createDocumentFragment();
             const podeEditar = estaLogadoAdmin() && painelEdicaoAberto;
 
-            produtosLoja.forEach((prod, index) => {
+            const itensExibidos = produtosLoja
+                .map((prod, index) => ({ prod, index }))
+                .filter(({ prod }) => produtoCorrespondePesquisa(prod, termoPesquisaLoja));
+
+            atualizarStatusPesquisaLoja(itensExibidos.length);
+
+            if (itensExibidos.length === 0) {
+                if (termoPesquisaLoja.trim()) {
+                    grid.innerHTML = `
+                        <div class="estado-vazio-busca">
+                            <p>Nenhum produto encontrado para "<strong>${escaparHtml(termoPesquisaLoja.trim())}</strong>".</p>
+                            <button type="button" class="btn-acao-roxa" onclick="limparPesquisaLoja()">Limpar pesquisa</button>
+                        </div>
+                    `;
+                } else {
+                    grid.innerHTML = `<p style="color:#d0d0d0; grid-column:1/-1; text-align:center; font-family:var(--fonte-mono);">Nenhum produto disponível no momento.</p>`;
+                }
+                return;
+            }
+
+            itensExibidos.forEach(({ prod, index }) => {
                 const card = document.createElement('div');
                 card.className = 'produto-card';
 
@@ -1322,6 +1531,19 @@
             renderizarProdutosLoja();
             mostrarAviso('Produtos padrão da loja restaurados.');
         });
+
+        document.getElementById('inp-pesquisa-loja').addEventListener('input', (e) => {
+            termoPesquisaLoja = e.target.value;
+            renderizarProdutosLoja();
+        });
+
+        document.getElementById('inp-pesquisa-loja').addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && e.target.value) {
+                window.limparPesquisaLoja();
+            }
+        });
+
+        document.getElementById('btn-limpar-pesquisa-loja').addEventListener('click', window.limparPesquisaLoja);
 
         window.addEventListener('storage', (e) => {
             if (e.key === 'admin_1quarto_sessao' || e.key === 'loja_1quarto_produtos' || (e.key && e.key.startsWith('sb-'))) {

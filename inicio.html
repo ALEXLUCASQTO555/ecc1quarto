@@ -672,6 +672,8 @@
     <!-- ACESSIBILIDADE: SKIP LINK -->
     <a href="#main-content" style="position: absolute; left: -9999px; z-index: 9999; padding: 1em; background: var(--cor-primaria); color: #000; text-decoration: none; font-weight: bold;" onfocus="this.style.left='20px'; this.style.top='20px';" onblur="this.style.left='-9999px';">Pular para o conteúdo principal</a>
 
+    <script src="abertura.js"></script>
+
     <!-- CABEÇALHO DA HOME INTEGRADO -->
     <header class="novo-cabecalho" id="cabecalho-principal">
         <a href="inicio.html" class="logo-container" aria-label="Página inicial do 1Quarto Estúdio">
@@ -723,10 +725,10 @@
 
                     <div class="botoes-home-wrapper">
                         <a href="https://wa.me/5511984215545" target="_blank" rel="noopener noreferrer" class="whatsapp-button" aria-label="Fale Conosco no WhatsApp oficial em nova aba">
-                            💬 Fale Conosco
+                           Fale Conosco
                         </a>
                         <a href="o-espaco.html" class="btn-espaco" aria-label="Conhecer a página O Espaço">
-                            &nbsp;&nbsp;🏛️ Conhecer O Espaço&nbsp;&nbsp;
+                            &nbsp;&nbsp; Conhecer O Espaço&nbsp;&nbsp;
                         </a>
                     </div>
                 </div>
@@ -735,45 +737,45 @@
 
         <!-- GRID UNIFICADO COM TODOS OS 6 BANNERS NA MESMA ÁREA -->
         <section class="feature-grid" id="portfolio">
-            <a href="o-espaco.html" class="grid-item" aria-label="Tudo que a arte permitir - Conhecer o espaço">
-                <img src="imgs/oquefazemos.png" alt="O que fazemos?" onerror="this.src='imgs/banner2.JPG'" />
+            <a href="o-espaco.html" class="grid-item">
+                <img src="imgs/oquefazemos.png" alt="O que fazemos no ECC 1 quarto estúdio?" onerror="this.src='imgs/banner2.JPG'" />
                 <div class="caption">
-                    <h2>Tudo que a arte permitir</h2>
+                    <h2>1Quarto do tamanho da Zona Sul.</h2>
                 </div>
             </a>
 
-            <a href="portfolio.html?cat=musicas" class="grid-item" aria-label="Sonoridade imersiva para qualquer gênero - Ver portfólio de músicas">
-                <img src="imgs/musicas.png" alt="Música" onerror="this.src='imgs/banner2.JPG'" />
+            <a href="portfolio.html?cat=musicas" class="grid-item">
+                <img src="imgs/musicas.png" alt="Música. Captação, Mixagem, Masterização, Arranjos, Bites, Ensaios." onerror="this.src='imgs/banner2.JPG'" />
                 <div class="caption">
-                    <h2>Sonoridade imersiva para qualquer gênero</h2>
+                    <h2>Sonoridade imersiva para qualquer gênero.</h2>
                 </div>
             </a>
 
-            <a href="portfolio.html?cat=audiovisual" class="grid-item" aria-label="Cenas criativas, impacto garantido - Ver portfólio de audiovisual">
-                <img src="imgs/audiovisual.png" alt="Audiovisual" onerror="this.src='imgs/artesvisuais.png'" />
+            <a href="portfolio.html?cat=audiovisual" class="grid-item">
+                <img src="imgs/audiovisual.png" alt="Audiovisual. Roteiro, Produção, Direção, Edição, Trilha Sonora, Fóley." onerror="this.src='imgs/artesvisuais.png'" />
                 <div class="caption">
-                    <h2>Cenas criativas, impacto garantido</h2>
+                    <h2>Cenas criativas, impacto garantido.</h2>
                 </div>
             </a>
 
-            <a href="portfolio.html?cat=projetos" class="grid-item" aria-label="Sua ideia, nossa execução - Ver projetos">
-                <img src="imgs/projetos.png" alt="Projetos" onerror="this.src='imgs/lives.png'" />
+            <a href="portfolio.html?cat=projetos" class="grid-item">
+                <img src="imgs/projetos.png" alt="Projetos. Conceito, Elaboração, execução e registro." onerror="this.src='imgs/lives.png'" />
                 <div class="caption">
                     <h2>Sua ideia, nossa execução.</h2>
                 </div>
             </a>
 
-            <a href="portfolio.html?modo=artista" class="grid-item" aria-label="Acompanhe os trabalhos - Conhecer nossos artistas e criativos">
-                <img src="imgs/artistas.png" alt="Artistas" onerror="this.src='imgs/banner3.JPG'" />
+            <a href="portfolio.html?modo=artista" class="grid-item">
+                <img src="imgs/artistas.png" alt="Artistas. Conheça os talentos que fazem parte do selo e da nossa rede." onerror="this.src='imgs/banner3.JPG'" />
                 <div class="caption">
-                    <h2>Acompanhe os trabalhos</h2>
+                    <h2>Acompanhe os trabalhos.</h2>
                 </div>
             </a>
 
-            <a href="https://wa.me/5511984215545" target="_blank" rel="noopener noreferrer" class="grid-item" aria-label="Dá um salve no Whats - Fale com a gente no WhatsApp em nova aba">
-                <img src="imgs/faleconosco.png" alt="Fale Conosco" onerror="this.src='imgs/banner3.JPG'" />
+            <a href="https://wa.me/5511984215545" target="_blank" rel="noopener noreferrer" class="grid-item">
+                <img src="imgs/faleconosco.png" alt="Fale conosco e vamos iniciar seu projeto! Preços a partir de 100 reais, consulte nos para orçamentos detalhados." onerror="this.src='imgs/banner3.JPG'" />
                 <div class="caption">
-                    <h2>Dá um salve no Whats</h2>
+                    <h2>Dá um salve no Whats.</h2>
                 </div>
             </a>
         </section>
@@ -982,7 +984,7 @@
             });
         })();
 
-        /* LEITURA EM VOZ ALTA ALINHADA AO VLIBRAS SEM SOBREPOSIÇÃO (IGUAL A O ESPAÇO) */
+        /* LEITURA EM VOZ ALTA ALINHADA AO VLIBRAS SEM SOBREPOSIÇÃO (COM PAUSA ENTRE BLOCOS E SEM DUPLICAÇÃO) */
         (function configurarLeitorVozAlinhado() {
             const widgetVoz = document.getElementById('widget-leitor-voz');
             const btnToggle = document.getElementById('btn-toggle-leitor-voz');
@@ -1019,6 +1021,119 @@
             const suportaVoz = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
             let elementoDestacado = null;
 
+            function garantirPontuacaoFinal(trecho) {
+                const t = String(trecho || '').replace(/\s+/g, ' ').trim();
+                if (!t) return '';
+                return /[.!?…:;]$/.test(t) ? t : t + '.';
+            }
+
+            function extrairBlocosDeLeitura(raiz) {
+                if (!raiz) return [];
+                const blocos = [];
+                const imagensJaLidas = new Set();
+
+                function coletarTextoDoContainer(container) {
+                    const itens = [];
+                    const walker = document.createTreeWalker(
+                        container,
+                        NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+                        {
+                            acceptNode(node) {
+                                const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+                                if (!el) return NodeFilter.FILTER_REJECT;
+                                if (el.closest('.oculto, script, style, noscript, [aria-hidden="true"]')) {
+                                    return NodeFilter.FILTER_REJECT;
+                                }
+                                if (node.nodeType === Node.ELEMENT_NODE) {
+                                    if (node.tagName === 'IMG') {
+                                        const descImg = (node.alt || node.getAttribute('aria-label') || '').trim();
+                                        if (descImg && !imagensJaLidas.has(node)) {
+                                            return NodeFilter.FILTER_ACCEPT;
+                                        }
+                                    }
+                                    return NodeFilter.FILTER_SKIP;
+                                }
+                                return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                            }
+                        }
+                    );
+
+                    let atual;
+                    while ((atual = walker.nextNode())) {
+                        if (atual.nodeType === Node.ELEMENT_NODE && atual.tagName === 'IMG') {
+                            imagensJaLidas.add(atual);
+                            const descImg = atual.alt || atual.getAttribute('aria-label') || '';
+                            const formatado = garantirPontuacaoFinal(descImg);
+                            if (formatado) itens.push(formatado);
+                        } else if (atual.nodeType === Node.TEXT_NODE) {
+                            const formatado = garantirPontuacaoFinal(atual.nodeValue);
+                            if (formatado) itens.push(formatado);
+                        }
+                    }
+
+                    return itens.join(' ').replace(/\s+/g, ' ').trim();
+                }
+
+                const cards = raiz.querySelectorAll('.grid-item');
+
+                cards.forEach((card) => {
+                    const textoCard = coletarTextoDoContainer(card);
+                    if (textoCard) blocos.push(textoCard);
+                });
+
+                const textoRestante = coletarTextoDoContainer(raiz);
+                if (textoRestante) {
+                    const semCards = [];
+                    const walkerResto = document.createTreeWalker(
+                        raiz,
+                        NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+                        {
+                            acceptNode(node) {
+                                const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+                                if (!el) return NodeFilter.FILTER_REJECT;
+                                if (el.closest('.grid-item, .oculto, script, style, noscript, [aria-hidden="true"]')) {
+                                    return NodeFilter.FILTER_REJECT;
+                                }
+                                if (node.nodeType === Node.ELEMENT_NODE) {
+                                    if (node.tagName === 'IMG') {
+                                        const descImg = (node.alt || node.getAttribute('aria-label') || '').trim();
+                                        if (descImg && !imagensJaLidas.has(node)) {
+                                            return NodeFilter.FILTER_ACCEPT;
+                                        }
+                                    }
+                                    return NodeFilter.FILTER_SKIP;
+                                }
+                                return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                            }
+                        }
+                    );
+
+                    let atualResto;
+                    while ((atualResto = walkerResto.nextNode())) {
+                        if (atualResto.nodeType === Node.ELEMENT_NODE && atualResto.tagName === 'IMG') {
+                            imagensJaLidas.add(atualResto);
+                            const fmt = garantirPontuacaoFinal(atualResto.alt || atualResto.getAttribute('aria-label') || '');
+                            if (fmt) semCards.push(fmt);
+                        } else if (atualResto.nodeType === Node.TEXT_NODE) {
+                            const fmt = garantirPontuacaoFinal(atualResto.nodeValue);
+                            if (fmt) semCards.push(fmt);
+                        }
+                    }
+
+                    const bannerSection = raiz.querySelector('.banner-section');
+                    const textoBanner = bannerSection ? coletarTextoDoContainer(bannerSection) : '';
+                    if (textoBanner) {
+                        blocos.unshift(textoBanner);
+                    }
+                    const extras = semCards.filter((item) => !textoBanner.includes(item));
+                    if (extras.length) {
+                        blocos.push(extras.join(' ').trim());
+                    }
+                }
+
+                return blocos.filter(Boolean);
+            }
+
             function limparDestaque() {
                 if (elementoDestacado) {
                     elementoDestacado.classList.remove('trecho-lendo-destaque');
@@ -1033,10 +1148,8 @@
                 limparDestaque();
             }
 
-            function falarTexto(texto, alvoVisual = null) {
-                if (!suportaVoz) return;
-                const limpo = String(texto || '').replace(/\s+/g, ' ').trim();
-                if (!limpo) return;
+            function falarBlocos(blocos, alvoVisual = null) {
+                if (!suportaVoz || !Array.isArray(blocos) || !blocos.length) return;
 
                 pararFala();
                 if (alvoVisual) {
@@ -1044,12 +1157,23 @@
                     elementoDestacado = alvoVisual;
                 }
 
-                const fala = new SpeechSynthesisUtterance(limpo);
-                fala.lang = 'pt-BR';
-                fala.rate = 1;
-                fala.onend = limparDestaque;
-                fala.onerror = limparDestaque;
-                window.speechSynthesis.speak(fala);
+                blocos.forEach((bloco, indice) => {
+                    const textoBloco = garantirPontuacaoFinal(bloco);
+                    if (!textoBloco) return;
+
+                    const fala = new SpeechSynthesisUtterance(textoBloco);
+                    fala.lang = 'pt-BR';
+                    fala.rate = 0.96;
+
+                    if (indice === blocos.length - 1) {
+                        fala.onend = limparDestaque;
+                        fala.onerror = limparDestaque;
+                    } else {
+                        fala.onerror = limparDestaque;
+                    }
+
+                    window.speechSynthesis.speak(fala);
+                });
             }
 
             function obterTextoSelecionadoUsuario() {
@@ -1076,11 +1200,11 @@
             btnIniciar.addEventListener('click', () => {
                 const selecionado = obterTextoSelecionadoUsuario();
                 if (selecionado) {
-                    falarTexto(selecionado);
+                    falarBlocos([garantirPontuacaoFinal(selecionado)]);
                     return;
                 }
                 const mainEl = document.querySelector('main');
-                falarTexto(mainEl ? mainEl.innerText : '', mainEl);
+                falarBlocos(extrairBlocosDeLeitura(mainEl), mainEl);
             });
 
             btnParar.addEventListener('click', pararFala);
@@ -1147,3 +1271,4 @@
     </script>
 </body>
 </html>
+```[cite: 1, 2]
