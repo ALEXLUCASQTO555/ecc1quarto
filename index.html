@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>1Quarto Estúdio</title>
+  <link rel="icon" type="image/png" href="/imgs/logo1.png" />
+
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="1Quarto Estúdio" />
+  <meta property="og:title" content="1Quarto Estúdio" />
+  <meta property="og:description" content="Espaço de Criação Coletiva independente em São Paulo - Zona Sul." />
+  <meta property="og:image" content="https://ecc1quarto.com.br/imgs/logo1.png" />
+  <meta property="og:image:secure_url" content="https://ecc1quarto.com.br/imgs/logo1.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:url" content="https://ecc1quarto.com.br/" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    #video-abertura {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      transform: scale(0.92);
+      transform-origin: center center;
+      display: block;
+      background: #000000;
+    }
+  </style>
+</head>
+<body>
+  <video
+    id="video-abertura"
+    playsinline
+    webkit-playsinline
+    muted
+    autoplay
+    preload="auto"
+  >
+    <source src="/imgs/abertura-logo.mp4.mp4" type="video/mp4">
+    <source src="https://raw.githubusercontent.com/ALEXLUCASQTO555/ecc1quarto/main/imgs/abertura-logo.mp4.mp4" type="video/mp4">
+  </video>
+
+  <script>
+    (function () {
+      const CHAVE_SESSAO = 'abertura_1quarto_exibida_v1';
+      const video = document.getElementById('video-abertura');
+      const DURACAO_FINAL = 1.5;
+      let indo = false;
+      let posicionado = false;
+
+      function irParaInicio() {
+        if (indo) return;
+        indo = true;
+        try {
+          sessionStorage.setItem(CHAVE_SESSAO, '1');
+        } catch (_) {}
+        window.location.replace('/inicio/');
+      }
+
+      try {
+        if (sessionStorage.getItem(CHAVE_SESSAO) === '1') {
+          irParaInicio();
+          return;
+        }
+        sessionStorage.setItem(CHAVE_SESSAO, '1');
+      } catch (_) {}
+
+      function iniciarTrechoFinal() {
+        if (!video || posicionado) return;
+        const duracao = video.duration;
+        if (!Number.isFinite(duracao) || duracao <= 0) return;
+
+        posicionado = true;
+        const pontoInicial = Math.max(0, duracao - DURACAO_FINAL);
+
+        const tocar = () => {
+          const p = video.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => setTimeout(irParaInicio, 1500));
+          }
+        };
+
+        try {
+          video.currentTime = pontoInicial;
+        } catch (_) {}
+
+        video.addEventListener('seeked', tocar, { once: true });
+        setTimeout(tocar, 200);
+      }
+
+      if (video) {
+        video.addEventListener('loadedmetadata', iniciarTrechoFinal);
+        video.addEventListener('durationchange', iniciarTrechoFinal);
+        video.addEventListener('ended', irParaInicio);
+        video.addEventListener('error', () => setTimeout(irParaInicio, 400));
+
+        if (video.readyState >= 1) {
+          iniciarTrechoFinal();
+        }
+      }
+
+      setTimeout(irParaInicio, 6000);
+    })();
+  </script>
+</body>
+</html>
