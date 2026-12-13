@@ -82,25 +82,68 @@
 
         .oculto { display: none !important; }
 
+        /* TOAST PERSISTENTE, COPIÁVEL E COM PAUSA NO HOVER */
         #toast {
             position: fixed;
             bottom: 20px;
             left: 50%;
-            transform: translateX(-50%) translateY(100px);
+            transform: translateX(-50%) translateY(140%);
             background-color: var(--roxo);
             color: #fff;
-            padding: 12px 24px;
-            border-radius: 8px;
+            padding: 12px 18px;
+            border-radius: 10px;
             font-weight: bold;
             font-family: var(--fonte-mono);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            transition: transform 0.3s ease;
-            z-index: 9999;
-            max-width: 92vw;
-            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.75);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.28s ease, opacity 0.28s ease;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 99999;
+            max-width: min(92vw, 680px);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: left;
+            user-select: text;
+            -webkit-user-select: text;
         }
-        #toast.mostrar { transform: translateX(-50%) translateY(0); }
-        #toast.erro { background-color: var(--erro); }
+        #toast.mostrar {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #toast.erro {
+            background-color: #2b090e;
+            border: 2px solid var(--erro);
+            color: #ffdddd;
+        }
+        #toast-texto {
+            flex: 1;
+            line-height: 1.45;
+            word-break: break-word;
+            user-select: text;
+            -webkit-user-select: text;
+            cursor: text;
+        }
+        #toast-fechar {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            width: 26px;
+            height: 26px;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #toast-fechar:hover {
+            background: rgba(255,255,255,0.3);
+        }
 
         #lightbox-espaco {
             position: fixed;
@@ -455,6 +498,18 @@
             z-index: 986 !important;
         }
 
+        /* OCULTA VLIBRAS QUANDO O VISUALIZADOR DE FOTOS ESTIVER ABERTO */
+        body.visualizador-aberto div[vw],
+        body.visualizador-aberto div[vw].enabled,
+        body.visualizador-aberto [vw-access-button],
+        body.visualizador-aberto [vw-plugin-wrapper] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+        }
+
         .leitor-voz-widget {
             position: fixed;
             top: calc(var(--altura-header) + 170px);
@@ -492,7 +547,7 @@
         }
 
         .leitor-voz-btn {
-            background: rgba(156, 39, 176, 0.28);
+            background: rgba(160, 32, 240, 0.28);
             border: 1px solid var(--cor-secundaria);
             color: #ffffff;
             border-radius: 7px;
@@ -950,7 +1005,10 @@
 
 <body>
     <script src="/abertura.js"></script>
-    <div id="toast">Aviso</div>
+    <div id="toast" role="status" aria-live="polite">
+        <span id="toast-texto">Aviso</span>
+        <button type="button" id="toast-fechar" aria-label="Fechar aviso" title="Fechar aviso">&times;</button>
+    </div>
 
     <div id="lightbox-espaco" class="oculto" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
         <button type="button" id="lb-espaco-fechar" aria-label="Fechar imagem ampliada">&times;</button>
@@ -973,7 +1031,7 @@
                 <li><a href="/o-espaco/" class="ativo" aria-current="page">O Espaço</a></li>
                 <li><a href="/localizacao/">Localização</a></li>
                 <li><a href="/contato/">Contato</a></li>
-                <li><a href="/loja/">Loja</a></li>
+                <li><a href="/loja/">Serviços</a></li>
             </ul>
         </nav>
     </header>
@@ -1073,7 +1131,7 @@
             </section>
 
             <section class="galeria-section">
-                <h3>Documentos &amp; Portfólio em PDF / Imagens</h3>
+                <h3>Imagens</h3>
                 <div class="galeria-grid" id="galeriaEspacoGrid"></div>
             </section>
         </div>
@@ -1167,6 +1225,98 @@
         let arquivosSelecionadosEspaco = [];
         let indiceLightboxAtual = 0;
 
+        /* CONTROLE DO TOAST (PERSISTENTE NO UPLOAD, COPIÁVEL E PAUSA NO MOUSE) */
+        let timerToast = null;
+        let toastPersistente = false;
+        let mouseSobreToast = false;
+
+        function fecharToast() {
+            const toast = document.getElementById('toast');
+            if (timerToast) {
+                clearTimeout(timerToast);
+                timerToast = null;
+            }
+            toastPersistente = false;
+            if (toast) toast.classList.remove('mostrar');
+        }
+
+        function agendarFechamentoToast(duracaoMs) {
+            if (timerToast) {
+                clearTimeout(timerToast);
+                timerToast = null;
+            }
+            if (toastPersistente || mouseSobreToast) return;
+            timerToast = setTimeout(() => {
+                if (!toastPersistente && !mouseSobreToast) {
+                    fecharToast();
+                }
+            }, duracaoMs);
+        }
+
+        function mostrarAviso(msg, isErro = false, opcoes = {}) {
+            const toast = document.getElementById('toast');
+            const textoEl = document.getElementById('toast-texto');
+            if (!toast || !textoEl) return;
+
+            if (timerToast) {
+                clearTimeout(timerToast);
+                timerToast = null;
+            }
+
+            toastPersistente = Boolean(opcoes.persistente);
+            textoEl.textContent = msg;
+            toast.classList.toggle('erro', Boolean(isErro));
+            toast.classList.add('mostrar');
+
+            if (!toastPersistente) {
+                const duracao = isErro ? 9000 : 4200;
+                agendarFechamentoToast(duracao);
+            }
+        }
+
+        (function configurarEventosToast() {
+            const toast = document.getElementById('toast');
+            const btnFechar = document.getElementById('toast-fechar');
+            if (!toast) return;
+
+            toast.addEventListener('mouseenter', () => {
+                mouseSobreToast = true;
+                if (timerToast) {
+                    clearTimeout(timerToast);
+                    timerToast = null;
+                }
+            });
+
+            toast.addEventListener('mouseleave', () => {
+                mouseSobreToast = false;
+                if (!toastPersistente && toast.classList.contains('mostrar')) {
+                    const isErro = toast.classList.contains('erro');
+                    agendarFechamentoToast(isErro ? 6000 : 3000);
+                }
+            });
+
+            if (btnFechar) {
+                btnFechar.addEventListener('click', fecharToast);
+            }
+        })();
+
+        /* CONTROLE DE VISIBILIDADE DO VLIBRAS QUANDO O VISUALIZADOR DE FOTOS ABRE */
+        function alternarVisualizadorAberto(aberto) {
+            document.body.classList.toggle('visualizador-aberto', Boolean(aberto));
+            const alvos = document.querySelectorAll('[vw], [vw-access-button], [vw-plugin-wrapper]');
+            alvos.forEach((el) => {
+                if (aberto) {
+                    el.style.setProperty('display', 'none', 'important');
+                    el.style.setProperty('visibility', 'hidden', 'important');
+                    el.style.setProperty('opacity', '0', 'important');
+                } else {
+                    el.style.removeProperty('display');
+                    el.style.removeProperty('visibility');
+                    el.style.removeProperty('opacity');
+                }
+            });
+        }
+
         function lerCacheEspaco() {
             try {
                 const raw = localStorage.getItem(CHAVE_CACHE_ESPACO);
@@ -1193,13 +1343,6 @@
                     midias: estadoEspaco.midias
                 }));
             } catch (e) {}
-        }
-
-        function mostrarAviso(msg, isErro = false) {
-            const toast = document.getElementById('toast');
-            toast.textContent = msg;
-            toast.className = isErro ? 'erro mostrar' : 'mostrar';
-            setTimeout(() => toast.classList.remove('mostrar'), 4200);
         }
 
         function possuiTokenSupabaseNoStorage() {
@@ -1337,11 +1480,13 @@
             indiceLightboxAtual = idx;
             renderizarSlideLightbox();
             document.getElementById('lightbox-espaco').classList.remove('oculto');
+            alternarVisualizadorAberto(true);
         };
 
         function fecharLightboxEspaco() {
             document.getElementById('lightbox-espaco').classList.add('oculto');
             document.getElementById('lb-espaco-img').src = '';
+            alternarVisualizadorAberto(false);
         }
 
         document.getElementById('lb-espaco-fechar').addEventListener('click', fecharLightboxEspaco);
@@ -1615,7 +1760,11 @@
             try {
                 for (let i = 0; i < totalArquivos; i++) {
                     const file = filaPendente[i];
-                    mostrarAviso(`Carregando ${i + 1} de ${totalArquivos}: ${file.name}...`);
+                    mostrarAviso(
+                        `Carregando ${i + 1} de ${totalArquivos}: ${file.name}... Aguarde até concluir.`,
+                        false,
+                        { persistente: true }
+                    );
 
                     const ehPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
                     const nomeSemExtensao = file.name.replace(/\.[^/.]+$/, '');
@@ -1658,6 +1807,7 @@
                 }
 
                 if (houveAlteracaoTexto || itensNovosSalvos.length > 0) {
+                    mostrarAviso('Salvando alterações no banco de dados...', false, { persistente: true });
                     const { error: erroConfig } = await db
                         .from('site_config')
                         .upsert({
@@ -1687,9 +1837,9 @@
                 atualizarStatusArquivos();
 
                 if (!houveAlteracaoTexto && !itensNovosSalvos.length) {
-                    mostrarAviso('Nenhuma alteração ou arquivo novo para salvar.');
+                    mostrarAviso('Nenhuma alteração ou arquivo novo para salvar.', false, { persistente: false });
                 } else {
-                    mostrarAviso('Alterações salvas com sucesso!');
+                    mostrarAviso('Alterações salvas com sucesso!', false, { persistente: false });
                 }
             } catch (err) {
                 const restantes = filaPendente.slice(itensNovosSalvos.length);
@@ -1704,7 +1854,7 @@
 
                 const msgErro = err.message || 'Erro ao carregar arquivo. Revise ou remova a imagem com falha antes de salvar.';
                 atualizarStatusArquivos(`Atenção: ${msgErro} Selecione novamente o(s) arquivo(s) pendente(s) ou remova para salvar.`);
-                mostrarAviso(`${msgErro} Nada digitado foi descartado.`, true);
+                mostrarAviso(`${msgErro} Nada digitado foi descartado.`, true, { persistente: false });
             } finally {
                 btnSalvar.disabled = false;
             }
