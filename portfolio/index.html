@@ -1317,17 +1317,26 @@
         .replace(/'/g, '&#39;');
     }
 
+    function limparUrlMidia(url) {
+      const bruta = String(url || '').trim();
+      const semSufixoErro = bruta
+        .split('%22,%22error')[0]
+        .split('","error')[0]
+        .split('&quot;,&quot;error')[0];
+      return semSufixoErro.replace(/^["']+|["']+$/g, '').trim();
+    }
+
     function normalizarRegistro(item) {
       const arquivosNormalizados = Array.isArray(item.arquivos)
         ? item.arquivos.map((arq, idx) => {
             if (typeof arq === 'string') {
-              return { id: `arq_${idx}`, name: `Arquivo_${idx + 1}`, type: 'image', url: arq };
+              return { id: `arq_${idx}`, name: `Arquivo_${idx + 1}`, type: 'image', url: limparUrlMidia(arq) };
             }
             return {
               id: arq.id || `arq_${idx}`,
               name: arq.name || `Arquivo_${idx + 1}`,
               type: arq.type || 'image',
-              url: arq.url || ''
+              url: limparUrlMidia(arq.url || '')
             };
           })
         : Array.isArray(item.imagens)
@@ -1335,7 +1344,7 @@
               id: `img_${idx}`,
               name: `Imagem_${idx + 1}`,
               type: 'image',
-              url
+              url: limparUrlMidia(url)
             }))
           : [];
 
@@ -1348,7 +1357,7 @@
         descCurta: item.descCurta ?? item.desc_curta ?? '',
         descCompleta: item.descCompleta ?? item.desc_completa ?? '',
         linkExterno: item.linkExterno ?? item.link_externo ?? '',
-        capaUrl: item.capaUrl ?? item.capa_url ?? '',
+        capaUrl: limparUrlMidia(item.capaUrl ?? item.capa_url ?? ''),
         arquivos: arquivosNormalizados,
         ordem: typeof item.ordem === 'number' ? item.ordem : 0
       };
@@ -1370,11 +1379,11 @@
       try {
         const versaoCacheLeve = projetos.map(p => ({
           ...p,
-          capaUrl: p.capaUrl && p.capaUrl.startsWith('data:') ? '' : p.capaUrl,
+          capaUrl: p.capaUrl && p.capaUrl.startsWith('data:') ? '' : limparUrlMidia(p.capaUrl),
           arquivos: Array.isArray(p.arquivos)
             ? p.arquivos.map(a => ({
                 ...a,
-                url: a.url && a.url.startsWith('data:') ? '' : a.url
+                url: a.url && a.url.startsWith('data:') ? '' : limparUrlMidia(a.url)
               }))
             : []
         }));
@@ -1425,11 +1434,12 @@
     }
 
     function otimizarUrlCloudinary(url) {
-      if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
-        return url;
+      const limpa = limparUrlMidia(url);
+      if (!limpa || !limpa.includes('res.cloudinary.com') || !limpa.includes('/image/upload/')) {
+        return limpa;
       }
-      if (url.includes('/upload/f_auto,q_auto:best/')) return url;
-      return url.replace('/image/upload/', '/image/upload/f_auto,q_auto:best/');
+      if (limpa.includes('/upload/f_auto,q_auto:best/')) return limpa;
+      return limpa.replace('/image/upload/', '/image/upload/f_auto,q_auto:best/');
     }
 
     async function uploadArquivoCloudinary(file, tipoArquivo) {
@@ -1444,11 +1454,24 @@
         body: formData
       });
 
+      const textoBruto = await resp.text();
       if (!resp.ok) {
-        throw new Error(`Falha ao enviar ${file.name} para o Cloudinary.`);
+        throw new Error(`Falha ao enviar ${file.name} para o Cloudinary (HTTP ${resp.status}).`);
       }
-      const json = await resp.json();
-      return resourceType === 'image' ? otimizarUrlCloudinary(json.secure_url) : json.secure_url;
+
+      let json = {};
+      try {
+        json = JSON.parse(textoBruto);
+      } catch {
+        throw new Error(`Resposta inválida do Cloudinary ao enviar ${file.name}.`);
+      }
+
+      const urlLimpa = limparUrlMidia(json.secure_url || json.url);
+      if (!urlLimpa) {
+        throw new Error(`URL não retornada pelo Cloudinary para ${file.name}.`);
+      }
+
+      return resourceType === 'image' ? otimizarUrlCloudinary(urlLimpa) : urlLimpa;
     }
 
     function normalizarTexto(texto) {
@@ -1607,7 +1630,8 @@
     }
 
     window.abrirModalPdf = function(url) {
-      document.getElementById('frame-pdf').src = url;
+      const urlLimpa = limparUrlMidia(url);
+      document.getElementById('frame-pdf').src = urlLimpa;
       document.getElementById('modal-pdf').classList.remove('oculto');
       alternarVisualizadorAberto(true);
     };
@@ -1905,9 +1929,11 @@
         const elLink = document.getElementById('inp-link-externo');
         if (elLink) elLink.value = proj.linkExterno || '';
 
-        capaFileUrl = proj.capaUrl;
+        capaFileUrl = limparUrlMidia(proj.capaUrl);
         capaArquivoPendente = null;
-        stagingFiles = Array.isArray(proj.arquivos) ? proj.arquivos.map(a => ({ ...a })) : [];
+        stagingFiles = Array.isArray(proj.arquivos)
+          ? proj.arquivos.map(a => ({ ...a, url: limparUrlMidia(a.url) }))
+          : [];
         renderStaging();
         mudarTela('form');
       };
@@ -1925,7 +1951,7 @@
         areaEmbed.classList.add('oculto');
       }
 
-      arquivosProjetoAtual = proj.arquivos || [];
+      arquivosProjetoAtual = (proj.arquivos || []).map(a => ({ ...a, url: limparUrlMidia(a.url) }));
       indiceFotoAtual = 0;
       renderizarRevistaGaleria();
       mudarTela('detalhes');
@@ -1950,7 +1976,8 @@
 
       const itemAtual = arquivosProjetoAtual[indiceFotoAtual];
       const tipo = classificarTipoArquivo(itemAtual);
-      const urlMidia = tipo === 'image' ? otimizarUrlCloudinary(itemAtual.url) : itemAtual.url;
+      const urlLimpaAtual = limparUrlMidia(itemAtual.url);
+      const urlMidia = tipo === 'image' ? otimizarUrlCloudinary(urlLimpaAtual) : urlLimpaAtual;
 
       let palcoMidiaHtml = '';
       if (tipo === 'video') {
@@ -1958,7 +1985,7 @@
       } else if (tipo === 'audio') {
         palcoMidiaHtml = `<div class="palco-audio-container"><div class="palco-audio-icone">🎵</div><div class="palco-audio-nome">${escaparHtml(itemAtual.name)}</div><audio src="${escaparHtml(urlMidia)}" controls></audio></div>`;
       } else if (tipo === 'pdf') {
-        palcoMidiaHtml = `<div class="palco-audio-container"><div class="palco-audio-icone">📄</div><div class="palco-audio-nome">${escaparHtml(itemAtual.name)}</div><button type="button" class="btn-neon" onclick="abrirModalPdf('${escaparHtml(urlMidia)}')" aria-label="Ler arquivo PDF em tela cheia"><img src="/imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Ler Arquivo PDF</button></div>`;
+        palcoMidiaHtml = `<div class="palco-audio-container"><div class="palco-audio-icone">📄</div><div class="palco-audio-nome">${escaparHtml(itemAtual.name)}</div><button type="button" class="btn-neon" onclick="abrirModalPdf('${escaparHtml(urlLimpaAtual)}')" aria-label="Ler arquivo PDF em tela cheia"><img src="/imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Ler Arquivo PDF</button></div>`;
       } else {
         palcoMidiaHtml = `<img src="${escaparHtml(urlMidia)}" alt="${escaparHtml(itemAtual.name)}" onclick="abrirLightbox('${escaparHtml(urlMidia)}')">`;
       }
@@ -1966,7 +1993,8 @@
       let thumbsHtml = arquivosProjetoAtual.map((arq, idx) => {
         const ativoCls = idx === indiceFotoAtual ? 'ativo' : '';
         const t = classificarTipoArquivo(arq);
-        const thumbUrl = t === 'image' ? otimizarUrlCloudinary(arq.url) : arq.url;
+        const arqUrlLimpa = limparUrlMidia(arq.url);
+        const thumbUrl = t === 'image' ? otimizarUrlCloudinary(arqUrlLimpa) : arqUrlLimpa;
         let thumbMedia = '';
         if (t === 'video') {
           thumbMedia = `<video src="${escaparHtml(thumbUrl)}"></video><span class="badge-midia-mini">VÍDEO</span>`;
@@ -2055,10 +2083,10 @@
 
       if (!titulo) return mostrarAviso('O Título/Nome é obrigatório!', true);
 
-      let capaUrlFinal = capaFileUrl;
+      let capaUrlFinal = limparUrlMidia(capaFileUrl);
       if (!capaUrlFinal && projetoEditandoId) {
         const anterior = projetos.find(p => String(p.id) === String(projetoEditandoId));
-        if (anterior) capaUrlFinal = anterior.capaUrl;
+        if (anterior) capaUrlFinal = limparUrlMidia(anterior.capaUrl);
       }
       if (!capaUrlFinal) {
         return mostrarAviso('A Capa/Miniatura é obrigatória!', true);
@@ -2093,7 +2121,7 @@
         for (let i = 0; i < stagingFiles.length; i++) {
           const item = stagingFiles[i];
           const tipoItem = classificarTipoArquivo(item);
-          let urlFinal = item.url;
+          let urlFinal = limparUrlMidia(item.url);
 
           if (item._arquivoPendente && CLOUDINARY_CLOUD && CLOUDINARY_PRESET) {
             enviadosCount += 1;
@@ -2109,7 +2137,7 @@
             id: item.id,
             name: item.name,
             type: tipoItem,
-            url: urlFinal
+            url: limparUrlMidia(urlFinal)
           });
         }
 
@@ -2123,9 +2151,9 @@
           desc_curta: document.getElementById('inp-desc-curta').value.trim(),
           desc_completa: document.getElementById('inp-desc-completa').value.trim(),
           link_externo: linkExterno,
-          capa_url: capaUrlFinal,
+          capa_url: limparUrlMidia(capaUrlFinal),
           arquivos: arquivosProcessados,
-          imagens: arquivosProcessados.filter(a => a.type === 'image').map(a => a.url),
+          imagens: arquivosProcessados.filter(a => a.type === 'image').map(a => limparUrlMidia(a.url)),
           ordem: projetos.length
         };
 
@@ -2533,3 +2561,4 @@
   </script>
 </body>
 </html>
+```[cite: 2]
