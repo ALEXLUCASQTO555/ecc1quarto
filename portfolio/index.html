@@ -266,7 +266,6 @@
       z-index: 986 !important;
     }
 
-    /* OCULTA VLIBRAS QUANDO O VISUALIZADOR DE FOTOS OU MODAL PDF ESTIVER ABERTO */
     body.visualizador-aberto div[vw],
     body.visualizador-aberto div[vw].enabled,
     body.visualizador-aberto [vw-access-button],
@@ -538,7 +537,7 @@
       border: none; border-radius: 6px; font-weight: bold; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
       font-family: var(--fonte-mono); box-shadow: 0 0 8px rgba(0,255,51,0.3); transition: all 0.3s ease;
-      font-size: 0.9rem;
+      font-size: 0.9rem; text-decoration: none;
     }
     .btn-neon:hover,
     .btn-neon:focus-visible { background-color: #00cc29; transform: translateY(-2px); box-shadow: 0 0 15px rgba(0,255,51,0.5); }
@@ -577,6 +576,29 @@
       opacity: 1;
       margin-right: 6px;
       filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 6px rgba(0, 0, 0, 0.95)) contrast(1.2);
+    }
+
+    .btn-copiar-link {
+      background-color: rgba(156, 39, 176, 0.22);
+      color: #ffffff;
+      border: 1px solid var(--roxo);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: var(--fonte-mono);
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-copiar-link:hover,
+    .btn-copiar-link:focus-visible {
+      background-color: var(--roxo);
+      color: #ffffff;
+      transform: translateY(-2px);
     }
 
     .btn-laranja { background-color: var(--laranja-edit); color: #000; padding: 10px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-family: var(--fonte-mono); display: inline-flex; align-items: center; gap: 6px; }
@@ -790,7 +812,7 @@
     .detalhes-thumb { width: 100%; height: 100%; object-fit: contain; background-color: #050a05; }
     .detalhes-info { min-width: 0; flex: 1; }
     .detalhes-info h2 { overflow-wrap: break-word; }
-    .detalhes-acoes { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+    .detalhes-acoes { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; align-items: center; }
     .detalhes-texto { font-size: 16px; line-height: 1.8; color: #ececec; background: var(--bg-card); padding: 30px; border-radius: 12px; margin-bottom: 30px; white-space: pre-wrap; word-break: break-word; }
 
     .embed-container { position: relative; width: 420px; max-width: 100%; height: 240px; background: #000; border-radius: 10px; overflow: hidden; border: 2px solid var(--neon); margin-bottom: 30px; transition: all 0.4s ease; z-index: 10; }
@@ -1177,6 +1199,9 @@
       <button type="button" class="btn-roxo btn-voltar-vitrine" aria-label="Voltar à vitrine principal">
         <img src="/imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> ⬅ Voltar à Vitrine
       </button>
+      <button type="button" id="btn-copiar-link-detalhes" class="btn-copiar-link" aria-label="Copiar link direto deste registro">
+        🔗 Copiar link direto
+      </button>
       <button type="button" id="btn-editar-projeto" class="btn-laranja oculto" aria-label="Editar registro atual">
         <img src="/imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> ✏️ Editar Registro
       </button>
@@ -1275,6 +1300,7 @@
     let termoPesquisa = '';
     let scrollVitrineSalvo = 0;
     let usuarioLogado = false;
+    let registroDetalheAtual = null;
 
     const projetosPadrao = [
       {
@@ -1324,6 +1350,85 @@
         .split('","error')[0]
         .split('&quot;,&quot;error')[0];
       return semSufixoErro.replace(/^["']+|["']+$/g, '').trim();
+    }
+
+    function criarSlugBase(titulo) {
+      const limpo = String(titulo || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      return limpo || 'item';
+    }
+
+    function obterSlugUnico(proj, listaBase = projetos) {
+      const base = criarSlugBase(proj.titulo);
+      const mesmos = (listaBase || []).filter(
+        p => (p.modo || 'projeto') === (proj.modo || 'projeto') && criarSlugBase(p.titulo) === base
+      );
+      if (mesmos.length <= 1) return base;
+      const sufixo = String(proj.id || '').replace(/[^a-zA-Z0-9]/g, '').slice(-6) || 'id';
+      return `${base}-${sufixo.toLowerCase()}`;
+    }
+
+    function montarUrlIndividual(proj) {
+      const slug = obterSlugUnico(proj);
+      const param = (proj.modo || 'projeto') === 'artista' ? 'artista' : 'trabalho';
+      const url = new URL('/portfolio/', window.location.origin);
+      url.searchParams.set(param, encodeURIComponent(slug));
+      return decodeURIComponent(url.toString());
+    }
+
+    function atualizarUrlDetalhe(proj) {
+      if (!proj || !window.history || !window.history.replaceState) return;
+      const slug = obterSlugUnico(proj);
+      const param = (proj.modo || 'projeto') === 'artista' ? 'artista' : 'trabalho';
+      const url = new URL(window.location.href);
+      url.searchParams.delete('item');
+      url.searchParams.delete('trabalho');
+      url.searchParams.delete('artista');
+      url.searchParams.set(param, slug);
+      window.history.replaceState(null, '', url.pathname + url.search);
+    }
+
+    function limparParametroItemUrl() {
+      if (!window.history || !window.history.replaceState) return;
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('item') || url.searchParams.has('trabalho') || url.searchParams.has('artista')) {
+        url.searchParams.delete('item');
+        url.searchParams.delete('trabalho');
+        url.searchParams.delete('artista');
+        window.history.replaceState(null, '', url.pathname + url.search);
+      }
+    }
+
+    window.copiarLinkItem = async function(id) {
+      const proj = projetos.find(p => String(p.id) === String(id));
+      if (!proj) return;
+      const linkDireto = montarUrlIndividual(proj);
+      try {
+        await navigator.clipboard.writeText(linkDireto);
+        mostrarAviso(`Link copiado: ${linkDireto}`);
+      } catch (_) {
+        mostrarAviso(`Copie o link: ${linkDireto}`, false, { persistente: true });
+      }
+    };
+
+    function encontrarProjetoPorParametrosUrl(params) {
+      const rawTrabalho = decodeURIComponent(params.get('trabalho') || '').trim().toLowerCase();
+      const rawArtista = decodeURIComponent(params.get('artista') || '').trim().toLowerCase();
+      const rawItem = decodeURIComponent(params.get('item') || '').trim().toLowerCase();
+
+      const alvo = rawTrabalho || rawArtista || rawItem;
+      if (!alvo) return null;
+
+      return projetos.find(p => {
+        if (String(p.id).toLowerCase() === alvo) return true;
+        if (obterSlugUnico(p).toLowerCase() === alvo) return true;
+        if (criarSlugBase(p.titulo) === alvo) return true;
+        return false;
+      }) || null;
     }
 
     function normalizarRegistro(item) {
@@ -1653,6 +1758,8 @@
       Object.values(telas).forEach(t => { if (t) t.classList.add('oculto'); });
       if (telas[id]) telas[id].classList.remove('oculto');
       if (id === 'vitrine') {
+        registroDetalheAtual = null;
+        limparParametroItemUrl();
         renderVitrine();
         requestAnimationFrame(() => {
           window.scrollTo({ top: scrollVitrineSalvo, behavior: 'instant' });
@@ -1667,6 +1774,12 @@
         projetoEditandoId = null;
         mudarTela('vitrine');
       });
+    });
+
+    document.getElementById('btn-copiar-link-detalhes').addEventListener('click', () => {
+      if (registroDetalheAtual) {
+        window.copiarLinkItem(registroDetalheAtual.id);
+      }
     });
 
     document.getElementById('btn-gaveta-sair-admin').addEventListener('click', encerrarSessaoAdmin);
@@ -1876,6 +1989,7 @@
         const capaSrc = otimizarUrlCloudinary(proj.capaUrl);
         let capaHtml = capaSrc ? `<img src="${escaparHtml(capaSrc)}" alt="${escaparHtml(proj.titulo)}" loading="lazy">` : '🎬';
         let dataFormatada = proj.data ? new Date(proj.data + 'T00:00:00').toLocaleDateString('pt-BR') : '';
+        const linkIndividual = montarUrlIndividual(proj);
 
         div.innerHTML = `
           <div class="cartao-capa">${capaHtml}</div>
@@ -1885,8 +1999,11 @@
             <h3 class="cartao-titulo">${escaparHtml(proj.titulo)}</h3>
             <p class="cartao-desc">${escaparHtml(proj.descCurta)}</p>
             <div class="cartao-acoes">
-              <button type="button" class="btn-neon" onclick="abrirDetalhes('${escaparHtml(proj.id)}')" aria-label="Ver detalhes de ${escaparHtml(proj.titulo)}">
+              <a href="${escaparHtml(linkIndividual)}" class="btn-neon" onclick="event.preventDefault(); abrirDetalhes('${escaparHtml(proj.id)}');" aria-label="Ver detalhes de ${escaparHtml(proj.titulo)}">
                 <img src="/imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Ver Detalhes
+              </a>
+              <button type="button" class="btn-copiar-link" onclick="copiarLinkItem('${escaparHtml(proj.id)}')" title="Copiar link direto" aria-label="Copiar link direto de ${escaparHtml(proj.titulo)}">
+                🔗 Link
               </button>
             </div>
           </div>
@@ -1900,6 +2017,10 @@
     window.abrirDetalhes = function(id) {
       const proj = projetos.find(p => String(p.id) === String(id));
       if (!proj) return;
+
+      registroDetalheAtual = proj;
+      modoAtual = proj.modo || 'projeto';
+      atualizarUrlDetalhe(proj);
 
       document.getElementById('det-thumb').src = otimizarUrlCloudinary(proj.capaUrl) || '';
       document.getElementById('det-categoria').textContent = proj.categoria.toUpperCase().replace('_', ' ');
@@ -2418,6 +2539,13 @@
 
         await sincronizarSessaoSupabase();
         await carregarPortfolioNuvem();
+
+        const itemAlvo = encontrarProjetoPorParametrosUrl(params);
+        if (itemAlvo) {
+          abrirDetalhes(itemAlvo.id);
+          return;
+        }
+
         renderVitrine();
 
         if (forcarTopo) {
@@ -2561,4 +2689,3 @@
   </script>
 </body>
 </html>
-```[cite: 2]
