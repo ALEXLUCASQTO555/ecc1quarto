@@ -727,6 +727,29 @@
             border-color: var(--cor-primaria);
         }
 
+        .preview-upload-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+            padding: 8px 10px;
+            background: rgba(15, 25, 15, 0.9);
+            border: 1px dashed var(--cor-primaria);
+            border-radius: 8px;
+            font-family: var(--fonte-mono);
+            font-size: 0.8rem;
+            color: #c2d1c2;
+        }
+
+        .preview-upload-box img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--cor-primaria);
+            flex-shrink: 0;
+        }
+
         .btn-acao-primaria {
             background-color: var(--cor-primaria);
             color: #000000;
@@ -754,6 +777,12 @@
             width: 22px;
             opacity: 1;
             filter: drop-shadow(0 0 2px #000000) drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+        }
+        .btn-acao-primaria:disabled,
+        .btn-acao-roxa:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .btn-acao-roxa {
@@ -1051,9 +1080,9 @@
         @media (max-width: 700px) {
             :root { --altura-header: 142px; --secao-largura: 94vw; }
             .novo-cabecalho { padding: 10px 12px; gap: 8px; }
-            .logo-img { height: 38px; }
-            .logo-texto { font-size: 20px; }
-            .logo-texto span.num-um { font-size: 22px; }
+            .logo-img { height: 44px; }
+            .logo-texto { font-size: 23px; }
+            .logo-texto span.num-um { font-size: 25px; }
             .header-nav .nav-list { flex-wrap: wrap; justify-content: center; gap: 0.55rem 0.85rem; }
             .header-nav a { font-size: 0.82rem; letter-spacing: 0.5px; }
             main { margin: 1.8rem auto; gap: 1.8rem; }
@@ -1184,8 +1213,12 @@
 
             <div class="form-grid-loja">
                 <div class="grupo-form">
-                    <label for="inp-prod-img-arquivo">Upload de Imagem</label>
+                    <label for="inp-prod-img-arquivo">Upload de Imagem (Otimização Automática)</label>
                     <input type="file" id="inp-prod-img-arquivo" class="input-padrao" accept="image/*">
+                    <div id="preview-upload-box" class="preview-upload-box oculto">
+                        <img id="preview-upload-img" src="" alt="Pré-visualização da imagem">
+                        <span id="preview-upload-info">Imagem pronta</span>
+                    </div>
                 </div>
 
                 <div class="grupo-form">
@@ -1290,6 +1323,8 @@
         const SUPABASE_KEY_LOJA = 'sb_publishable_UfA29o2ShTAkaNz4haeX8w_N1DTEbXz';
         const sbLoja = window.supabase ? window.supabase.createClient(SUPABASE_URL_LOJA, SUPABASE_KEY_LOJA) : null;
 
+        const BUCKET_LOJA = 'loja-imagens';
+        const TABELA_LOJA = 'loja_produtos';
         const WHATSAPP_BASE = 'https://wa.me/5511984215545';
         const IMAGEM_PADRAO_PRODUTO = '/imgs/banner1.JPG';
 
@@ -1335,6 +1370,9 @@
         let termoPesquisaLoja = '';
         let painelEdicaoAberto = false;
         let imagemUploadDataUrl = '';
+        let imagemUploadBlob = null;
+        let imagemUploadExt = 'webp';
+        let processandoImagem = false;
         let sessaoSupabaseLojaAtiva = false;
 
         /* CONTROLE DO TOAST (PERSISTENTE NO UPLOAD, COPIÁVEL E PAUSA NO MOUSE) */
@@ -1415,6 +1453,98 @@
                 btnFechar.addEventListener('click', fecharToast);
             }
         })();
+
+        /* OTIMIZAÇÃO E COMPRESSÃO RÁPIDA DE IMAGEM (EVITA TRAVAMENTO E ESTOURO DE TAMANHO) */
+        function otimizarImagemArquivo(file, maxLargura = 900, qualidade = 0.8) {
+            return new Promise((resolve, reject) => {
+                const urlTemp = URL.createObjectURL(file);
+                const img = new Image();
+
+                const timeoutId = setTimeout(() => {
+                    URL.revokeObjectURL(urlTemp);
+                    reject(new Error('Tempo esgotado ao decodificar a imagem.'));
+                }, 12000);
+
+                img.onload = () => {
+                    clearTimeout(timeoutId);
+                    try {
+                        let largura = img.naturalWidth || img.width || 800;
+                        let altura = img.naturalHeight || img.height || 600;
+
+                        if (largura > maxLargura) {
+                            altura = Math.round((altura * maxLargura) / largura);
+                            largura = maxLargura;
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = largura;
+                        canvas.height = altura;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, largura, altura);
+
+                        let dataUrl = canvas.toDataURL('image/webp', qualidade);
+                        let mime = 'image/webp';
+                        let ext = 'webp';
+
+                        if (!dataUrl.startsWith('data:image/webp')) {
+                            dataUrl = canvas.toDataURL('image/jpeg', qualidade);
+                            mime = 'image/jpeg';
+                            ext = 'jpg';
+                        }
+
+                        canvas.toBlob((blob) => {
+                            URL.revokeObjectURL(urlTemp);
+                            resolve({
+                                dataUrl,
+                                blob,
+                                mime,
+                                ext,
+                                largura,
+                                altura,
+                                tamanhoKB: Math.round((blob ? blob.size : dataUrl.length * 0.75) / 1024)
+                            });
+                        }, mime, qualidade);
+                    } catch (err) {
+                        URL.revokeObjectURL(urlTemp);
+                        reject(err);
+                    }
+                };
+
+                img.onerror = () => {
+                    clearTimeout(timeoutId);
+                    URL.revokeObjectURL(urlTemp);
+                    reject(new Error('Formato de imagem inválido ou corrompido.'));
+                };
+
+                img.src = urlTemp;
+            });
+        }
+
+        async function enviarImagemParaSupabase(blob, ext) {
+            if (!sbLoja || !blob) return null;
+            try {
+                const nomeArquivo = `produto_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+                const uploadPromise = sbLoja.storage
+                    .from(BUCKET_LOJA)
+                    .upload(nomeArquivo, blob, {
+                        contentType: ext === 'webp' ? 'image/webp' : 'image/jpeg',
+                        cacheControl: '3600',
+                        upsert: false
+                    });
+
+                const timeoutPromise = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error('Timeout no upload para o Supabase Storage')), 10000)
+                );
+
+                const { error } = await Promise.race([uploadPromise, timeoutPromise]);
+                if (error) return null;
+
+                const { data } = sbLoja.storage.from(BUCKET_LOJA).getPublicUrl(nomeArquivo);
+                return data && data.publicUrl ? data.publicUrl : null;
+            } catch {
+                return null;
+            }
+        }
 
         function escaparHtml(texto) {
             return String(texto ?? '')
@@ -1560,6 +1690,53 @@
             mostrarAviso('Sessão administrativa encerrada.');
         }
 
+        async function carregarProdutosDoSupabase() {
+            if (!sbLoja) return;
+            try {
+                const { data, error } = await sbLoja
+                    .from(TABELA_LOJA)
+                    .select('*')
+                    .order('ordem', { ascending: true });
+
+                if (!error && Array.isArray(data) && data.length > 0) {
+                    produtosLoja = data.map((item) => ({
+                        id: item.id,
+                        tag: item.tag || 'Item Oficial',
+                        titulo: item.titulo,
+                        desc: item.descricao || '',
+                        preco: item.preco || 'Sob consulta',
+                        img: item.imagem_url || IMAGEM_PADRAO_PRODUTO,
+                        whatsappUrl: item.whatsapp_url || montarLinkWhatsApp(item.titulo, '')
+                    }));
+                    try {
+                        localStorage.setItem('loja_1quarto_produtos', JSON.stringify(produtosLoja));
+                    } catch {}
+                    renderizarProdutosLoja();
+                }
+            } catch {}
+        }
+
+        async function sincronizarProdutosComSupabase() {
+            if (!sbLoja || !estaLogadoAdmin()) return false;
+            try {
+                await sbLoja.from(TABELA_LOJA).delete().neq('id', '');
+                const registros = produtosLoja.map((p, idx) => ({
+                    id: String(p.id || 'prod_' + idx),
+                    ordem: idx,
+                    tag: p.tag || 'Item Oficial',
+                    titulo: p.titulo || 'Item 1Quarto',
+                    descricao: p.desc || '',
+                    preco: p.preco || 'Sob consulta',
+                    imagem_url: p.img || IMAGEM_PADRAO_PRODUTO,
+                    whatsapp_url: p.whatsappUrl || montarLinkWhatsApp(p.titulo, '')
+                }));
+                const { error } = await sbLoja.from(TABELA_LOJA).insert(registros);
+                return !error;
+            } catch {
+                return false;
+            }
+        }
+
         async function verificarSessaoSupabaseLoja() {
             sessaoSupabaseLojaAtiva = possuiTokenSupabaseNoStorage();
             atualizarVisibilidadeAdminLoja();
@@ -1596,12 +1773,23 @@
             return `${WHATSAPP_BASE}?text=${encodeURIComponent(texto)}`;
         }
 
-        function salvarProdutosNoStorage(silencioso = false) {
+        async function salvarProdutosNoStorage(silencioso = false) {
+            let salvouLocal = false;
             try {
                 localStorage.setItem('loja_1quarto_produtos', JSON.stringify(produtosLoja));
-                if (!silencioso) mostrarAviso('Loja salva com sucesso!');
-            } catch {
-                if (!silencioso) mostrarAviso('Alterações aplicadas na sessão (imagens grandes podem exceder o limite local).', true);
+                salvouLocal = true;
+            } catch {}
+
+            const salvouNuvem = await sincronizarProdutosComSupabase();
+
+            if (!silencioso) {
+                if (salvouNuvem) {
+                    mostrarAviso('Loja salva e publicada online com sucesso!');
+                } else if (salvouLocal) {
+                    mostrarAviso('Loja salva localmente neste navegador!');
+                } else {
+                    mostrarAviso('Limite de armazenamento local atingido. Use URLs externas ou configure o bucket "loja-imagens" no Supabase.', true);
+                }
             }
         }
 
@@ -1677,10 +1865,10 @@
             grid.replaceChildren(fragment);
         }
 
-        window.removerProdutoLoja = function(index) {
+        window.removerProdutoLoja = async function(index) {
             if (!estaLogadoAdmin()) return;
             produtosLoja.splice(index, 1);
-            salvarProdutosNoStorage(true);
+            await salvarProdutosNoStorage(true);
             renderizarProdutosLoja();
             mostrarAviso('Produto removido da loja.');
         };
@@ -1698,30 +1886,71 @@
         document.getElementById('btn-gaveta-sair-loja').addEventListener('click', encerrarSessaoAdminLoja);
         document.getElementById('btn-painel-sair-loja').addEventListener('click', encerrarSessaoAdminLoja);
 
-        document.getElementById('inp-prod-img-arquivo').addEventListener('change', (e) => {
+        function limparPreviewUpload() {
+            const box = document.getElementById('preview-upload-box');
+            const img = document.getElementById('preview-upload-img');
+            const info = document.getElementById('preview-upload-info');
+            if (box) box.classList.add('oculto');
+            if (img) img.src = '';
+            if (info) info.textContent = '';
+            imagemUploadDataUrl = '';
+            imagemUploadBlob = null;
+            imagemUploadExt = 'webp';
+        }
+
+        document.getElementById('inp-prod-img-arquivo').addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file) {
-                imagemUploadDataUrl = '';
+                limparPreviewUpload();
                 return;
             }
-            mostrarAviso(`Processando imagem ${file.name}... Aguarde até concluir.`, false, { persistente: true });
-            const reader = new FileReader();
-            reader.onload = () => {
-                imagemUploadDataUrl = reader.result;
-                document.getElementById('inp-prod-img-url').value = file.name;
-                mostrarAviso(`Imagem "${file.name}" carregada.`, false, { persistente: false });
-            };
-            reader.onerror = () => {
-                imagemUploadDataUrl = '';
-                mostrarAviso(`Falha ao ler a imagem "${file.name}".`, true, { persistente: false });
-            };
-            reader.readAsDataURL(file);
+
+            if (!file.type.startsWith('image/')) {
+                e.target.value = '';
+                limparPreviewUpload();
+                mostrarAviso('Selecione apenas arquivos de imagem (JPG, PNG, WEBP).', true);
+                return;
+            }
+
+            const btnAdd = document.getElementById('btn-adicionar-produto');
+            processandoImagem = true;
+            if (btnAdd) btnAdd.disabled = true;
+            mostrarAviso(`Otimizando "${file.name}"...`, false, { persistente: true });
+
+            try {
+                const otimizada = await otimizarImagemArquivo(file, 900, 0.8);
+                imagemUploadDataUrl = otimizada.dataUrl;
+                imagemUploadBlob = otimizada.blob;
+                imagemUploadExt = otimizada.ext;
+
+                const box = document.getElementById('preview-upload-box');
+                const imgPreview = document.getElementById('preview-upload-img');
+                const infoPreview = document.getElementById('preview-upload-info');
+                if (box && imgPreview && infoPreview) {
+                    imgPreview.src = otimizada.dataUrl;
+                    infoPreview.textContent = `${file.name} (${otimizada.largura}x${otimizada.altura}px • ~${otimizada.tamanhoKB} KB)`;
+                    box.classList.remove('oculto');
+                }
+
+                mostrarAviso(`Imagem "${file.name}" otimizada (~${otimizada.tamanhoKB} KB) e pronta!`, false, { persistente: false });
+            } catch (err) {
+                e.target.value = '';
+                limparPreviewUpload();
+                mostrarAviso(`Erro ao processar "${file.name}": ${err && err.message ? err.message : 'arquivo incompatível'}.`, true, { persistente: false });
+            } finally {
+                processandoImagem = false;
+                if (btnAdd) btnAdd.disabled = false;
+            }
         });
 
-        document.getElementById('btn-adicionar-produto').addEventListener('click', () => {
+        document.getElementById('btn-adicionar-produto').addEventListener('click', async () => {
             if (!estaLogadoAdmin()) {
                 atualizarVisibilidadeAdminLoja();
                 return;
+            }
+
+            if (processandoImagem) {
+                return mostrarAviso('Aguarde a otimização da imagem terminar.', true);
             }
 
             const titulo = document.getElementById('inp-prod-titulo').value.trim();
@@ -1738,7 +1967,17 @@
                 return mostrarAviso('Informe o preço do produto!', true);
             }
 
-            const imagemFinal = imagemUploadDataUrl || imgUrlDigitada || IMAGEM_PADRAO_PRODUTO;
+            const btnAdd = document.getElementById('btn-adicionar-produto');
+            if (btnAdd) btnAdd.disabled = true;
+
+            let imagemFinal = imgUrlDigitada || IMAGEM_PADRAO_PRODUTO;
+
+            if (imagemUploadBlob || imagemUploadDataUrl) {
+                mostrarAviso('Enviando imagem do produto...', false, { persistente: true });
+                const urlSupabase = await enviarImagemParaSupabase(imagemUploadBlob, imagemUploadExt);
+                imagemFinal = urlSupabase || imagemUploadDataUrl || IMAGEM_PADRAO_PRODUTO;
+            }
+
             const precoFinal = formatarPreco(precoBruto);
 
             produtosLoja.push({
@@ -1751,7 +1990,7 @@
                 whatsappUrl: montarLinkWhatsApp(titulo, whatsCustom)
             });
 
-            salvarProdutosNoStorage(true);
+            await salvarProdutosNoStorage(true);
             renderizarProdutosLoja();
 
             document.getElementById('inp-prod-titulo').value = '';
@@ -1761,26 +2000,28 @@
             document.getElementById('inp-prod-img-arquivo').value = '';
             document.getElementById('inp-prod-img-url').value = '';
             document.getElementById('inp-prod-whatsapp-msg').value = '';
-            imagemUploadDataUrl = '';
+            limparPreviewUpload();
 
-            mostrarAviso('Produto adicionado à loja!');
+            if (btnAdd) btnAdd.disabled = false;
+            mostrarAviso('Produto adicionado à loja!', false, { persistente: false });
         });
 
-        document.getElementById('btn-salvar-loja').addEventListener('click', () => {
+        document.getElementById('btn-salvar-loja').addEventListener('click', async () => {
             if (!estaLogadoAdmin()) {
                 atualizarVisibilidadeAdminLoja();
                 return;
             }
-            salvarProdutosNoStorage(false);
+            await salvarProdutosNoStorage(false);
         });
 
-        document.getElementById('btn-restaurar-loja').addEventListener('click', () => {
+        document.getElementById('btn-restaurar-loja').addEventListener('click', async () => {
             if (!estaLogadoAdmin()) {
                 atualizarVisibilidadeAdminLoja();
                 return;
             }
             localStorage.removeItem('loja_1quarto_produtos');
             produtosLoja = [...produtosPadraoLoja];
+            await sincronizarProdutosComSupabase();
             renderizarProdutosLoja();
             mostrarAviso('Produtos padrão da loja restaurados.');
         });
@@ -1819,7 +2060,7 @@
             }
         }
 
-        /* NAVEGAÇÃO DO CABEÇALHO UNIFICADA (1 CLIQUE MEMORIZADO / CLICAR NA MESMA PÁGINA VAI AO TOPO / 2 CLIQUES VAI AO TOPO E ZERA) */
+        /* NAVEGAÇÃO DO CABEÇALHO UNIFICADA */
         (function configurarNavegacaoCabecalho() {
             const pagAtual = resolverRotaLimpa(window.location.pathname || '/loja/');
 
@@ -1917,6 +2158,7 @@
             window.addEventListener('DOMContentLoaded', async () => {
                 renderizarProdutosLoja();
                 await verificarSessaoSupabaseLoja();
+                await carregarProdutosDoSupabase();
 
                 const params = new URLSearchParams(window.location.search);
                 if (params.get('topo') === '1') {
