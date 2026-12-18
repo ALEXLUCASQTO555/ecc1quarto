@@ -848,7 +848,6 @@
     .revista-thumb-item:hover, .revista-thumb-item.ativo { border-color: var(--neon); }
     .revista-legenda { font-family: var(--fonte-mono); font-size: 13px; color: #d0d0d0; text-align: center; margin-top: 12px; overflow-wrap: break-word; }
 
-    /* REPRODUTOR / APRESENTAÇÃO DEDICADA PARA PDFS */
     .pdf-apresentacao-container {
       background-color: var(--bg-card);
       border-radius: 12px;
@@ -1127,7 +1126,6 @@
     </nav>
   </header>
 
-  <!-- VOZ ALINHADO LOGO ABAIXO DO VLIBRAS -->
   <div class="leitor-voz-widget" id="widget-leitor-voz" aria-label="Controle de leitura em voz alta">
     <button
       type="button"
@@ -1142,7 +1140,6 @@
     </div>
   </div>
 
-  <!-- GAVETA RETRÁTIL "+" VERDE NA PONTA DIREITA ABAIXO DO CABEÇALHO -->
   <div class="admin-gaveta-wrapper">
     <button type="button" id="btn-ir-alimentar" class="admin-gaveta-trigger" title="Alimentar Portfólio" aria-label="Alimentar Portfólio (área administrativa)">
       <span class="admin-gaveta-sinal" aria-hidden="true">+</span>
@@ -1152,7 +1149,6 @@
     </button>
   </div>
 
-  <!-- GAVETA RETRÁTIL "-" VERMELHA ABAIXO DO "+" -->
   <div class="admin-sair-gaveta-wrapper oculto" id="wrapper-gaveta-sair-admin">
     <button type="button" id="btn-gaveta-sair-admin" class="admin-sair-gaveta-trigger" title="Sair do Admin" aria-label="Sair do modo administrativo">
       <span class="admin-sair-gaveta-sinal" aria-hidden="true">-</span>
@@ -1255,7 +1251,7 @@
           <div class="caixa-destaque" style="margin-bottom: 0;">
             <label for="inp-capa" id="label-capa-form">Capa do Trabalho (Obrigatória)</label>
             <input type="file" id="inp-capa" class="input-padrao" accept="image/*">
-            <span class="aviso-upload" id="aviso-capa-form">ℹ️ Enviada para o Cloudinary quando disponível (ou salva localmente se offline).</span>
+            <span class="aviso-upload" id="aviso-capa-form">ℹ️ Enviada para o Supabase Storage (ou salva localmente se offline).</span>
           </div>
           <div class="caixa-destaque" style="margin-top: 15px; margin-bottom: 0;">
             <label for="inp-arquivos" id="label-arquivos-form">Arquivos do Trabalho (Obrigatório para a categoria Projetos)</label>
@@ -1331,7 +1327,6 @@
               Desenvolvido por 1Quarto Estúdio.
           </div>
 
-          <!-- SELOS PRONTOS NA PASTA imgs/ E OCULTOS AUTOMATICAMENTE SE AINDA NÃO HOUVER IMAGEM -->
           <div class="selos-rodape">
               <a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer" aria-label="Selo de conformidade com as diretrizes WCAG 2.1">
                   <img src="/imgs/selo-wcag.png" alt="WCAG 2.1 A Conforme" onerror="if(this.closest('a')) this.closest('a').style.display='none';" />
@@ -1370,8 +1365,7 @@
 
     const SUPABASE_URL = 'https://iakcjzcheztimyknzxsp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_UfA29o2ShTAkaNz4haeX8w_N1DTEbXz';
-    const CLOUDINARY_CLOUD = 'wv2y4smk';
-    const CLOUDINARY_PRESET = '1quarto_upload';
+    const SUPABASE_STORAGE_BUCKET = 'portfolio';
 
     const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
@@ -1429,6 +1423,10 @@
         .split('","error')[0]
         .split('&quot;,&quot;error')[0];
       return semSufixoErro.replace(/^["']+|["']+$/g, '').trim();
+    }
+
+    function normalizarUrlMidia(url) {
+      return limparUrlMidia(url);
     }
 
     function criarSlugBase(titulo) {
@@ -1622,45 +1620,44 @@
       mostrarAviso('Sessão administrativa encerrada.');
     }
 
-    function otimizarUrlCloudinary(url) {
-      const limpa = limparUrlMidia(url);
-      if (!limpa || !limpa.includes('res.cloudinary.com') || !limpa.includes('/image/upload/')) {
-        return limpa;
-      }
-      if (limpa.includes('/upload/f_auto,q_auto:best/')) return limpa;
-      return limpa.replace('/image/upload/', '/image/upload/f_auto,q_auto:best/');
+    function sanitizarNomeArquivo(nome) {
+      return String(nome || 'arquivo')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9._-]/g, '_');
     }
 
-    async function uploadArquivoCloudinary(file, tipoArquivo) {
-      const resourceType = tipoArquivo === 'video' ? 'video' : (tipoArquivo === 'image' ? 'image' : 'raw');
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('upload_preset', CLOUDINARY_PRESET);
-      formData.append('folder', '1quarto/portfolio');
-
-      const resp = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/${resourceType}/upload`, {
-        method: 'POST',
-        body: formData
-      });
-
-      const textoBruto = await resp.text();
-      if (!resp.ok) {
-        throw new Error(`Falha ao enviar ${file.name} para o Cloudinary (HTTP ${resp.status}).`);
+    async function uploadArquivoSupabase(file, tipoArquivo = 'image') {
+      if (!db) {
+        throw new Error('Cliente do Supabase não inicializado.');
       }
 
-      let json = {};
-      try {
-        json = JSON.parse(textoBruto);
-      } catch {
-        throw new Error(`Resposta inválida do Cloudinary ao enviar ${file.name}.`);
+      const nomeSeguro = sanitizarNomeArquivo(file.name);
+      const subpasta = tipoArquivo === 'pdf' ? 'pdfs' : (tipoArquivo === 'video' ? 'videos' : (tipoArquivo === 'audio' ? 'audios' : 'imagens'));
+      const caminho = `portfolio/${subpasta}/${Date.now()}_${crypto.randomUUID().slice(0, 8)}_${nomeSeguro}`;
+
+      const { data, error } = await db.storage
+        .from(SUPABASE_STORAGE_BUCKET)
+        .upload(caminho, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type || (tipoArquivo === 'pdf' ? 'application/pdf' : 'application/octet-stream')
+        });
+
+      if (error) {
+        throw new Error(`Falha ao enviar ${file.name} para o Supabase Storage: ${error.message}`);
       }
 
-      const urlLimpa = limparUrlMidia(json.secure_url || json.url);
+      const { data: urlData } = db.storage
+        .from(SUPABASE_STORAGE_BUCKET)
+        .getPublicUrl(data.path);
+
+      const urlLimpa = limparUrlMidia(urlData && urlData.publicUrl);
       if (!urlLimpa) {
-        throw new Error(`URL não retornada pelo Cloudinary para ${file.name}.`);
+        throw new Error(`URL pública não retornada pelo Supabase Storage para ${file.name}.`);
       }
 
-      return resourceType === 'image' ? otimizarUrlCloudinary(urlLimpa) : urlLimpa;
+      return urlLimpa;
     }
 
     function normalizarTexto(texto) {
@@ -1718,7 +1715,6 @@
     let capaArquivoPendente = null;
     let projetoEditandoId = null;
 
-    // Estado separado: mídia geral (imagens/vídeos/áudios) vs apresentação de PDFs
     let indiceFotoAtual = 0;
     let midiasGeraisAtual = [];
     let indicePdfAtual = 0;
@@ -1730,7 +1726,6 @@
       detalhes: document.getElementById('tela-detalhes')
     };
 
-    /* CONTROLE DO TOAST (PERSISTENTE NO UPLOAD, COPIÁVEL E PAUSA NO MOUSE) */
     let timerToast = null;
     let toastPersistente = false;
     let mouseSobreToast = false;
@@ -1805,7 +1800,6 @@
       }
     })();
 
-    /* CONTROLE DE VISIBILIDADE DO VLIBRAS QUANDO LIGHTBOX / PDF ABRE */
     function alternarVisualizadorAberto(aberto) {
       document.body.classList.toggle('visualizador-aberto', Boolean(aberto));
       const alvos = document.querySelectorAll('[vw], [vw-access-button], [vw-plugin-wrapper]');
@@ -1970,7 +1964,6 @@
       const blocoLink = document.getElementById('bloco-link');
       const inputArq = document.getElementById('inp-arquivos');
 
-      // Ambas as abas aceitam imagens, vídeos, áudios E PDFs
       inputArq.accept = "image/*,video/*,audio/*,.pdf,application/pdf";
 
       if (modoAtual === 'projeto') {
@@ -2120,7 +2113,7 @@
       filtrados.forEach(proj => {
         const div = document.createElement('div');
         div.className = 'cartao';
-        const capaSrc = otimizarUrlCloudinary(proj.capaUrl);
+        const capaSrc = normalizarUrlMidia(proj.capaUrl);
         let capaHtml = capaSrc ? `<img src="${escaparHtml(capaSrc)}" alt="${escaparHtml(proj.titulo)}" loading="lazy">` : '🎬';
         let dataFormatada = proj.data ? new Date(proj.data + 'T00:00:00').toLocaleDateString('pt-BR') : '';
         const linkIndividual = montarUrlIndividual(proj);
@@ -2156,7 +2149,7 @@
       modoAtual = proj.modo || 'projeto';
       atualizarUrlDetalhe(proj);
 
-      document.getElementById('det-thumb').src = otimizarUrlCloudinary(proj.capaUrl) || '';
+      document.getElementById('det-thumb').src = normalizarUrlMidia(proj.capaUrl) || '';
       document.getElementById('det-categoria').textContent = proj.categoria.toUpperCase().replace('_', ' ');
       document.getElementById('det-titulo').textContent = proj.titulo;
       document.getElementById('det-desc-completa').textContent = proj.descCompleta || proj.descCurta;
@@ -2213,12 +2206,10 @@
         url: limparUrlMidia(a.url)
       }));
 
-      // 1) Visualizador focado em imagens / mídias gerais (sem PDFs)
       midiasGeraisAtual = todosArquivos.filter(a => classificarTipoArquivo(a) !== 'pdf');
       indiceFotoAtual = 0;
       renderizarRevistaGaleria();
 
-      // 2) Reprodutor / apresentação dedicada apenas aos PDFs na ordem cadastrada
       pdfsApresentacaoAtual = todosArquivos.filter(a => classificarTipoArquivo(a) === 'pdf');
       indicePdfAtual = 0;
       renderizarCatalogoPdfs();
@@ -2243,7 +2234,6 @@
       return 'image';
     }
 
-    /* VISUALIZADOR DE IMAGENS E MÍDIAS GERAIS */
     function renderizarRevistaGaleria() {
       document.querySelectorAll('video, audio').forEach(el => el.pause());
       const container = document.getElementById('area-revista-galeria');
@@ -2256,8 +2246,7 @@
 
       const itemAtual = midiasGeraisAtual[indiceFotoAtual];
       const tipo = classificarTipoArquivo(itemAtual);
-      const urlLimpaAtual = limparUrlMidia(itemAtual.url);
-      const urlMidia = tipo === 'image' ? otimizarUrlCloudinary(urlLimpaAtual) : urlLimpaAtual;
+      const urlMidia = normalizarUrlMidia(itemAtual.url);
 
       let palcoMidiaHtml = '';
       if (tipo === 'video') {
@@ -2271,8 +2260,7 @@
       let thumbsHtml = midiasGeraisAtual.map((arq, idx) => {
         const ativoCls = idx === indiceFotoAtual ? 'ativo' : '';
         const t = classificarTipoArquivo(arq);
-        const arqUrlLimpa = limparUrlMidia(arq.url);
-        const thumbUrl = t === 'image' ? otimizarUrlCloudinary(arqUrlLimpa) : arqUrlLimpa;
+        const thumbUrl = normalizarUrlMidia(arq.url);
         let thumbMedia = '';
         if (t === 'video') {
           thumbMedia = `<video src="${escaparHtml(thumbUrl)}"></video><span class="badge-midia-mini">VÍDEO</span>`;
@@ -2312,7 +2300,6 @@
       renderizarRevistaGaleria();
     };
 
-    /* REPRODUTOR / APRESENTAÇÃO DEDICADA PARA CATÁLOGOS E DOCUMENTOS PDF */
     function renderizarCatalogoPdfs() {
       const container = document.getElementById('area-apresentacao-pdf');
       if (!container) return;
@@ -2417,7 +2404,7 @@
     };
 
     window.abrirLightbox = function(url) {
-      document.getElementById('lb-main').src = otimizarUrlCloudinary(url);
+      document.getElementById('lb-main').src = normalizarUrlMidia(url);
       document.getElementById('lightbox').classList.remove('oculto');
       alternarVisualizadorAberto(true);
     };
@@ -2492,9 +2479,9 @@
       btnSalvar.disabled = true;
 
       try {
-        if (capaArquivoPendente && CLOUDINARY_CLOUD && CLOUDINARY_PRESET) {
-          mostrarAviso('Enviando capa para o Cloudinary... Aguarde até concluir.', false, { persistente: true });
-          capaUrlFinal = await uploadArquivoCloudinary(capaArquivoPendente, 'image');
+        if (capaArquivoPendente) {
+          mostrarAviso('Enviando capa para o Supabase Storage... Aguarde até concluir.', false, { persistente: true });
+          capaUrlFinal = await uploadArquivoSupabase(capaArquivoPendente, 'image');
         }
 
         const arquivosProcessados = [];
@@ -2506,14 +2493,14 @@
           const tipoItem = classificarTipoArquivo(item);
           let urlFinal = limparUrlMidia(item.url);
 
-          if (item._arquivoPendente && CLOUDINARY_CLOUD && CLOUDINARY_PRESET) {
+          if (item._arquivoPendente) {
             enviadosCount += 1;
             mostrarAviso(
-              `Enviando arquivo ${enviadosCount} de ${pendentes.length} (${item.name})... Não feche a página até terminar.`,
+              `Enviando arquivo ${enviadosCount} de ${pendentes.length} (${item.name}) para o Supabase... Não feche a página.`,
               false,
               { persistente: true }
             );
-            urlFinal = await uploadArquivoCloudinary(item._arquivoPendente, tipoItem);
+            urlFinal = await uploadArquivoSupabase(item._arquivoPendente, tipoItem);
           }
 
           arquivosProcessados.push({
@@ -2690,7 +2677,6 @@
       }
     }
 
-    /* NAVEGAÇÃO DO CABEÇALHO UNIFICADA (1 CLIQUE MEMORIZADO / CLICAR NA MESMA PÁGINA VAI AO TOPO / 2 CLIQUES VAI AO TOPO E ZERA) */
     (function configurarNavegacaoCabecalho() {
       const pagAtual = resolverRotaLimpa(window.location.pathname || '/portfolio/');
 
@@ -2776,7 +2762,6 @@
       });
     })();
 
-    /* MEMÓRIA DE POSIÇÃO DE ROLAGEM DA PÁGINA */
     (function configurarMemoriaScrollPagina() {
       const pagNormalizada = resolverRotaLimpa(window.location.pathname || '/portfolio/');
       const chaveScroll = 'scroll_1quarto_' + pagNormalizada;
@@ -2833,7 +2818,6 @@
       });
     })();
 
-    /* LEITURA EM VOZ ALTA ALINHADA AO VLIBRAS SEM SOBREPOSIÇÃO */
     (function configurarLeitorVozAlinhado() {
       const widgetVoz = document.getElementById('widget-leitor-voz');
       const btnToggle = document.getElementById('btn-toggle-leitor-voz');
@@ -2941,7 +2925,6 @@
     })();
   </script>
 
-  <!-- VLIBRAS SCRIPT -->
   <div vw class="enabled">
       <div vw-access-button class="active"></div>
       <div vw-plugin-wrapper>
