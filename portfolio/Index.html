@@ -2058,8 +2058,7 @@
         } else {
           const botoesCategorias = CATEGORIAS_ARTISTAS.map(c =>
             `<button type="button" class="btn-aba" data-filtro="${c.value}"><img src="/imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> ${c.label.replace('? Qual?', '')}</button>`
-          ).join('
-            ');
+          ).join('\n            ');
           containerAbas.innerHTML = `
             <button type="button" class="btn-aba" data-filtro="todos"><img src="/imgs/logo1.png" class="btn-logo-anim" alt="" aria-hidden="true"> Todos</button>
             ${botoesCategorias}
@@ -2177,6 +2176,7 @@
         document.getElementById('inp-titulo').value = proj.titulo;
         document.getElementById('inp-data').value = proj.data || '';
         document.getElementById('inp-categoria').value = proj.categoria;
+        atualizarVisibilidadeCampoOutro();
         document.getElementById('inp-desc-curta').value = proj.descCurta;
         document.getElementById('conta-curta').textContent = (proj.descCurta || '').length;
         document.getElementById('inp-desc-completa').value = proj.descCompleta || '';
